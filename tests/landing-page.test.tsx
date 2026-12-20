@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import HomePage from '../apps/web/src/app/page';
 import AboutPage from '../apps/web/src/app/about/page';
@@ -19,6 +19,10 @@ vi.mock('gsap', () => {
         fn();
         return { revert: noop };
       },
+      matchMedia: () => ({
+        add: (_query: string, fn: () => void) => fn(),
+        revert: noop,
+      }),
       set: noop,
       to: () => ({ kill: noop }),
       timeline: () => tlMock,
@@ -26,50 +30,59 @@ vi.mock('gsap', () => {
   };
 });
 
-describe('CivicLens Minimal Landing Page & About Us Navigation', () => {
-  it('renders only minimal navigation, hero section, and minimal footer', () => {
+describe('CivicLens Landing Page & About Us Navigation', () => {
+  it('renders hero copy, primary CTAs, interactive city map, and required landing sections', () => {
     const { container } = render(<HomePage />);
 
-    // Exact Hero heading and description
+    // Approved Hero eyebrow, heading, and description
+    expect(screen.getByText('SMARTER CITIES. BETTER COMMUNITIES.')).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { name: 'REPORT CIVIC PROBLEMS. GET THEM RESOLVED.' }),
+      screen.getByRole('heading', { level: 1, name: /Your City\.\s*Your Voice\.\s*Your Impact\./i }),
     ).toBeInTheDocument();
     expect(
-      screen.getByText('Report problems in your city and track their progress in one place.'),
+      screen.getByText(
+        'A smarter way to report civic issues, track their progress and help build cleaner, safer and better-connected communities.',
+      ),
     ).toBeInTheDocument();
 
-    // Only the two hero CTAs exist inside <main>
-    const main = container.querySelector('main');
-    expect(main).not.toBeNull();
-    const mainLinks = Array.from(main?.querySelectorAll('a') ?? []).map((a) => ({
-      text: a.textContent?.trim(),
-      href: a.getAttribute('href'),
-    }));
-    expect(mainLinks).toEqual([
-      { text: 'REPORT AN ISSUE', href: '/citizen/complaints/new' },
-      { text: 'SIGN IN', href: '/login' },
-    ]);
-
-    // Header & Footer contain About Us, Sign In, Register links
+    // Preserved navigation & CTA links
     const allHrefs = Array.from(container.querySelectorAll('a')).map((a) => a.getAttribute('href'));
+    expect(allHrefs).toContain('/citizen/complaints/new');
     expect(allHrefs).toContain('/about');
     expect(allHrefs).toContain('/login');
     expect(allHrefs).toContain('/register');
-    expect(allHrefs).toContain('/citizen/complaints/new');
-
-    // Old operational sections, cards, and portal links are completely absent
-    const pageText = container.textContent ?? '';
-    expect(pageText).not.toMatch(/OPERATIONAL SECTION/i);
-    expect(pageText).not.toMatch(/TRACKABLE ID/i);
-    expect(pageText).not.toMatch(/06 CATEGORIES/i);
-    expect(pageText).not.toMatch(/Supported Civic Issues/i);
-    expect(pageText).not.toMatch(/Citizen Features/i);
-    expect(pageText).not.toMatch(/How It Works/i);
-    expect(pageText).not.toMatch(/Live System Status/i);
-    expect(pageText).not.toMatch(/Department Officer/i);
-    expect(pageText).not.toMatch(/Administrator/i);
     expect(allHrefs).not.toContain('/dashboard');
     expect(allHrefs).not.toContain('/admin');
+
+    // Interactive hero city map marker switches tracking panel details
+    const waterMarker = screen.getByRole('button', {
+      name: /Inspect Water issue: Storm drain blockage/i,
+    });
+    fireEvent.click(waterMarker);
+    expect(screen.getByText('Storm drain blockage')).toBeInTheDocument();
+    expect(screen.getByText('Canal Road Junction')).toBeInTheDocument();
+
+    // Required sections after the hero
+    expect(screen.getByText('How CivicLens Works')).toBeInTheDocument();
+    expect(screen.getByText('Civic Issue Categories')).toBeInTheDocument();
+    expect(screen.getByText('Platform Features')).toBeInTheDocument();
+    const categoriesSection = screen.getByRole('region', {
+      name: /Six dedicated municipal departments\./i,
+    });
+    expect(within(categoriesSection).getByText('Roads & Infrastructure')).toBeInTheDocument();
+    expect(within(categoriesSection).getByText('Waste Management')).toBeInTheDocument();
+    expect(within(categoriesSection).getByText('Water & Drainage')).toBeInTheDocument();
+    expect(within(categoriesSection).getByText('Electricity & Streetlights')).toBeInTheDocument();
+    expect(within(categoriesSection).getByText('Public Spaces & Environment')).toBeInTheDocument();
+    expect(within(categoriesSection).getByText('Traffic & Public Safety')).toBeInTheDocument();
+    expect(screen.getByText('Issue Reporting')).toBeInTheDocument();
+    expect(screen.getByText('Complaint Tracking')).toBeInTheDocument();
+    expect(screen.getByText('AI-Assisted Prioritization')).toBeInTheDocument();
+    expect(screen.getByText('Department Coordination')).toBeInTheDocument();
+
+    // No fabricated review ratings or user statistics
+    const pageText = container.textContent ?? '';
+    expect(pageText).not.toMatch(/aggregateRating|4\.9|5\.0 stars|10,000\+|50,000\+/i);
   });
 
   it('renders dedicated /about page with factual purpose and no invented claims', () => {
