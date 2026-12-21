@@ -5,29 +5,32 @@
 :root,
 [data-theme='light'],
 [data-theme='dark'] {
-  --cl-primary: #6c4cf1;
-  --cl-primary-hover: #5b3be0;
+  --cl-primary: #5b45f5;
+  --cl-primary-hover: #4c36e0;
   --cl-primary-fg: #ffffff;
-  --cl-secondary: #3985f7;
+  --cl-secondary: #3957e8;
   --cl-coral: #ff6b6b;
-  --cl-success: #20b486;
+  --cl-success: #12b886;
+  --cl-success-ink: #087453;
   --cl-warning: #f5a623;
   --cl-critical: #e5484d;
 
-  --cl-bg: #f7f8fc;
+  --cl-bg: #f8f9fc;
   --cl-surface: #ffffff;
-  --cl-surface-muted: #f7f8fc;
-  --cl-border: #e8eaf2;
-  --cl-text: #20243a;
-  --cl-text-muted: #73788c;
+  --cl-surface-muted: #f4f6fb;
+  --cl-border: #e4e6f0;
+  --cl-text: #14172b;
+  --cl-text-muted: #5b6178;
+  --cl-text-subtle: #7c8299;
 
-  --cl-soft-purple: #eee9ff;
-  --cl-soft-blue: #eaf2ff;
-  --cl-soft-green: #e6f8f1;
+  --cl-soft-purple: #eeebff;
+  --cl-lavender-wash: #f2effd;
+  --cl-soft-blue: #eaf0ff;
+  --cl-soft-green: #ecfdf5;
   --cl-soft-orange: #fff3df;
   --cl-soft-red: #feecec;
 
-  --cl-focus-ring: #6c4cf1;
+  --cl-focus-ring: #5b45f5;
   --cl-radius: 12px;
   --cl-font-sans: var(--font-inter), 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --cl-transition: 150ms cubic-bezier(0.2, 0, 0, 1);

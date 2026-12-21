@@ -18,6 +18,7 @@ import { canAccessDepartmentDashboard, DEPARTMENT_SEED_DATA } from '@civiclens/b
 import type { CommandOperationalMetrics, OfficerWorkloadSummary } from '@civiclens/types';
 import { CommandShell } from '@/components/PortalShells';
 import { ComplaintDirectoryView } from '@/components/ComplaintWorkflowViews';
+import { PortalRealtimeRefresh } from '@/components/PortalRealtimeRefresh';
 import { createRequestSupabaseClient } from '@/lib/api-handler';
 import { requireServerPageAccess } from '@/lib/server-auth';
 
@@ -61,6 +62,7 @@ export default async function CentralCommandDashboardPage() {
       subtitle={`${session.user.fullName} • ${session.user.role === 'administrator' ? 'Administrator' : 'Department Officer'}`}
       badgeLabel={session.user.role === 'administrator' ? 'Administrator' : 'Officer'}
     >
+      <PortalRealtimeRefresh channelKey={`dashboard-${session.user.id}`} />
       <div className="mx-auto max-w-7xl space-y-8">
         <SectionHeader
           title="Operations & SLA Overview"
@@ -82,7 +84,7 @@ export default async function CentralCommandDashboardPage() {
               </CardHeader>
               <CardContent>
                 {authorizedDepartments.length === 0 ? (
-                  <p className="rounded-xl border border-[#E8EAF2] bg-[#F7F8FC] p-4 text-sm text-[#73788C]">
+                  <p className="rounded-xl border border-[#E4E6F0] bg-[#F8F9FC] p-4 text-sm text-[#5B6178]">
                     No active departments are currently assigned to your officer account. Contact an
                     administrator.
                   </p>
@@ -106,33 +108,33 @@ export default async function CentralCommandDashboardPage() {
                             <TableCell>
                               <Badge variant="purple">{dept.code}</Badge>
                             </TableCell>
-                            <TableCell className="font-semibold text-[#20243A]">
+                            <TableCell className="font-semibold text-[#14172B]">
                               {dept.name}
-                              <div className="text-xs font-normal text-[#73788C]">
+                              <div className="text-xs font-normal text-[#5B6178]">
                                 SLA {dept.slaTargetHours}h • {rowStat?.unassigned ?? 0} unassigned
                               </div>
                             </TableCell>
-                            <TableCell className="font-bold tabular-nums text-[#20243A]">
+                            <TableCell className="font-bold tabular-nums text-[#14172B]">
                               {rowStat?.open ?? 0}
                             </TableCell>
                             <TableCell>
                               {(rowStat?.atRisk ?? 0) > 0 ? (
                                 <Badge variant="warning">{rowStat?.atRisk ?? 0} At Risk</Badge>
                               ) : (
-                                <span className="text-xs font-medium text-[#73788C]">0</span>
+                                <span className="text-xs font-medium text-[#5B6178]">0</span>
                               )}
                             </TableCell>
                             <TableCell>
                               {(rowStat?.breached ?? 0) > 0 ? (
                                 <Badge variant="urgent">{rowStat?.breached ?? 0} Breached</Badge>
                               ) : (
-                                <span className="text-xs font-medium text-[#73788C]">0</span>
+                                <span className="text-xs font-medium text-[#5B6178]">0</span>
                               )}
                             </TableCell>
                             <TableCell>
                               <Link
                                 href={`/dashboard/${dept.slug}`}
-                                className="cl-focusable text-xs font-semibold text-[#6C4CF1] hover:underline"
+                                className="cl-focusable text-xs font-semibold text-[#5B45F5] hover:underline"
                               >
                                 Open →
                               </Link>
@@ -155,15 +157,15 @@ export default async function CentralCommandDashboardPage() {
               </CardHeader>
               <CardContent className="space-y-3">
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-xl border border-[#E8EAF2] bg-[#F7F8FC] p-3.5">
-                    <div className="text-xs font-semibold text-[#73788C]">Open Queue</div>
-                    <div className="mt-1 text-2xl font-bold tabular-nums text-[#20243A]">
+                  <div className="rounded-xl border border-[#E4E6F0] bg-[#F8F9FC] p-3.5">
+                    <div className="text-xs font-semibold text-[#5B6178]">Open Queue</div>
+                    <div className="mt-1 text-2xl font-bold tabular-nums text-[#14172B]">
                       {totalOpen}
                     </div>
                   </div>
-                  <div className="rounded-xl border border-[#E8EAF2] bg-[#EEE9FF] p-3.5">
-                    <div className="text-xs font-semibold text-[#6C4CF1]">Escalated</div>
-                    <div className="mt-1 text-2xl font-bold tabular-nums text-[#6C4CF1]">
+                  <div className="rounded-xl border border-[#E4E6F0] bg-[#EEEBFF] p-3.5">
+                    <div className="text-xs font-semibold text-[#5B45F5]">Escalated</div>
+                    <div className="mt-1 text-2xl font-bold tabular-nums text-[#5B45F5]">
                       {escalatedCount}
                     </div>
                   </div>
@@ -182,7 +184,7 @@ export default async function CentralCommandDashboardPage() {
                     </div>
                   </div>
                 </div>
-                <div className="rounded-xl bg-gradient-to-br from-[#6C4CF1] to-[#3985F7] p-4 text-white">
+                <div className="rounded-xl bg-gradient-to-br from-[#5B45F5] to-[#6D59F8] p-4 text-white">
                   <div className="text-xs font-medium text-white/80">
                     Critical / High Queue & Compliance
                   </div>
@@ -221,10 +223,10 @@ export default async function CentralCommandDashboardPage() {
                 <TableBody>
                   {workloads.slice(0, 12).map((w) => (
                     <TableRow key={`${w.departmentId}-${w.userId}`}>
-                      <TableCell className="font-semibold text-[#20243A]">
+                      <TableCell className="font-semibold text-[#14172B]">
                         {w.fullName}
                         {w.isPrimary ? (
-                          <span className="ml-2 rounded-full bg-[#EEE9FF] px-2 py-0.5 text-[11px] font-semibold text-[#6C4CF1]">
+                          <span className="ml-2 rounded-full bg-[#EEEBFF] px-2 py-0.5 text-[11px] font-semibold text-[#5B45F5]">
                             Primary
                           </span>
                         ) : null}
@@ -232,17 +234,17 @@ export default async function CentralCommandDashboardPage() {
                       <TableCell>
                         <Badge variant="neutral">{w.departmentCode}</Badge>
                       </TableCell>
-                      <TableCell className="font-bold tabular-nums text-[#20243A]">
+                      <TableCell className="font-bold tabular-nums text-[#14172B]">
                         {w.activeCount}
                       </TableCell>
                       <TableCell>
                         {w.overdueCount > 0 ? (
                           <Badge variant="urgent">{w.overdueCount} Overdue</Badge>
                         ) : (
-                          <span className="text-xs font-medium text-[#73788C]">0</span>
+                          <span className="text-xs font-medium text-[#5B6178]">0</span>
                         )}
                       </TableCell>
-                      <TableCell className="font-semibold tabular-nums text-[#20243A]">
+                      <TableCell className="font-semibold tabular-nums text-[#14172B]">
                         {w.resolved30dCount}
                       </TableCell>
                     </TableRow>

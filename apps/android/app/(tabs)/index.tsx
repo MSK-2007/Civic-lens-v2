@@ -6,6 +6,7 @@ import { DEPARTMENT_SEED_DATA } from '@civiclens/business-logic';
 import { ErrorBanner, InfoCard, ScreenShell } from '../../src/components/ScreenShell';
 import { useAuth } from '../../src/context/AuthContext';
 import { getAndroidApiClient } from '../../src/lib/api';
+import { useAndroidRealtimeRefresh } from '../../src/lib/useRealtimeRefresh';
 import { swissGeometry, swissPalette, swissStyles } from '../../src/theme/swiss';
 
 export default function AndroidHomeScreen() {
@@ -41,6 +42,18 @@ export default function AndroidHomeScreen() {
   useEffect(() => {
     void loadSummary();
   }, [loadSummary]);
+
+  useAndroidRealtimeRefresh({
+    channelName: `android-home-summary-${user?.id ?? 'anon'}`,
+    enabled: Boolean(user?.id),
+    watches: user?.id
+      ? [
+          { table: 'complaints', event: '*' },
+          { table: 'notifications', event: '*', filter: `recipient_id=eq.${user.id}` },
+        ]
+      : [],
+    onRefresh: loadSummary,
+  });
 
   return (
     <ScreenShell

@@ -156,11 +156,11 @@ export function NotificationsBellButton({
       >
         <span>Alerts</span>
         {unreadCount > 0 ? (
-          <span className="rounded-full bg-[#6C4CF1] px-2 py-0.5 text-[11px] font-bold text-white">
+          <span className="rounded-full bg-[#5B45F5] px-2 py-0.5 text-[11px] font-bold text-white">
             {unreadCount}
           </span>
         ) : (
-          <span className="rounded-full bg-[#F7F8FC] px-2 py-0.5 text-[11px] font-semibold text-[#73788C]">
+          <span className="rounded-full bg-[#F8F9FC] px-2 py-0.5 text-[11px] font-semibold text-[#5B6178]">
             0
           </span>
         )}
@@ -203,22 +203,22 @@ export function NotificationsBellButton({
               <div
                 key={n.id}
                 className={`rounded-xl border p-3.5 text-sm transition-colors ${
-                  n.isRead ? 'border-[#E8EAF2] bg-white' : 'border-[#D9cffc] bg-[#EEE9FF]/50'
+                  n.isRead ? 'border-[#E4E6F0] bg-white' : 'border-[#D9D1FF] bg-[#EEEBFF]/50'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
-                  <div className="font-bold text-[#20243A]">{n.title}</div>
+                  <div className="font-bold text-[#14172B]">{n.title}</div>
                   {!n.isRead ? <Badge variant="purple">Unread</Badge> : null}
                 </div>
-                <p className="mt-1 text-xs leading-relaxed text-[#73788C]">{n.body}</p>
-                <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#E8EAF2] pt-2 text-xs text-[#73788C]">
+                <p className="mt-1 text-xs leading-relaxed text-[#5B6178]">{n.body}</p>
+                <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#E4E6F0] pt-2 text-xs text-[#5B6178]">
                   <span>{formatTimestamp(n.createdAt)}</span>
                   <div className="flex items-center gap-3">
                     {n.complaintId ? (
                       <Link
                         href={getComplaintHrefForRole(role, n.complaintId)}
                         onClick={() => setOpen(false)}
-                        className="font-semibold text-[#6C4CF1] hover:underline"
+                        className="font-semibold text-[#5B45F5] hover:underline"
                       >
                         Open complaint →
                       </Link>
@@ -227,7 +227,7 @@ export function NotificationsBellButton({
                       <button
                         type="button"
                         onClick={() => void handleMarkRead(n.id)}
-                        className="cursor-pointer font-semibold text-[#20243A] hover:text-[#6C4CF1]"
+                        className="cursor-pointer font-semibold text-[#14172B] hover:text-[#5B45F5]"
                       >
                         Mark read
                       </button>

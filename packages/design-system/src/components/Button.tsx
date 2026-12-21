@@ -13,12 +13,13 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-[#6C4CF1] text-[#FFFFFF] border border-[#6C4CF1] shadow-sm shadow-[#6C4CF1]/20 hover:bg-[#5B3BE0] hover:border-[#5B3BE0]',
-  secondary: 'bg-[#EEE9FF] text-[#6C4CF1] border border-[#EEE9FF] hover:bg-[#E1D7FF]',
+    'bg-[#5B45F5] text-[#FFFFFF] border border-[#5B45F5] shadow-[0_1px_2px_rgba(91,69,245,0.25),0_8px_20px_-8px_rgba(91,69,245,0.45)] hover:bg-[#4C36E0] hover:border-[#4C36E0]',
+  secondary:
+    'bg-[#EEEBFF] text-[#4C36E0] border border-[#5B45F5]/15 hover:bg-[#E4DFFF] hover:text-[#4C36E0]',
   outline:
-    'bg-[#FFFFFF] text-[#20243A] border border-[#E8EAF2] hover:border-[#6C4CF1] hover:text-[#6C4CF1] hover:bg-[#F7F8FC]',
+    'bg-[#FFFFFF] text-[#14172B] border border-[#E4E6F0] shadow-[0_1px_2px_rgba(20,23,43,0.04)] hover:border-[#5B45F5]/35 hover:text-[#4C36E0] hover:bg-[#F4F2FF]',
   ghost:
-    'bg-transparent text-[#73788C] border border-transparent hover:bg-[#F7F8FC] hover:text-[#20243A]',
+    'bg-transparent text-[#5B6178] border border-transparent hover:bg-[#F4F2FF] hover:text-[#14172B]',
   danger: 'bg-[#E5484D] text-[#FFFFFF] border border-[#E5484D] shadow-sm hover:bg-[#D13B40]',
 };
 

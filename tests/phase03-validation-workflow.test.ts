@@ -136,7 +136,7 @@ describe('Phase 03 Validation, Workflow & Migration Security Invariants', () => 
       process.cwd(),
       'supabase/migrations/20261208000300_phase03_core_complaints.sql',
     );
-    const sql = fs.readFileSync(sqlPath, 'utf8');
+    const sql = fs.readFileSync(sqlPath, 'utf8').replace(/\r\n/g, '\n');
 
     expect(sql).toContain('CREATE SEQUENCE IF NOT EXISTS public.complaint_ref_seq');
     expect(sql).toContain('CREATE OR REPLACE FUNCTION public.create_complaint_with_history');

@@ -9,6 +9,7 @@ import {
   SectionHeader,
 } from '@civiclens/design-system';
 import { CommandShell } from '@/components/PortalShells';
+import { PortalRealtimeRefresh } from '@/components/PortalRealtimeRefresh';
 import type { CommandOperationalMetrics } from '@civiclens/types';
 import { createRequestSupabaseClient } from '@/lib/api-handler';
 import { requireServerPageAccess } from '@/lib/server-auth';
@@ -84,6 +85,7 @@ export default async function AdminPortalPage() {
       subtitle={`${session.user.fullName} (${session.user.email})`}
       badgeLabel="Administrator"
     >
+      <PortalRealtimeRefresh channelKey={`admin-${session.user.id}`} />
       <div className="mx-auto max-w-6xl space-y-8">
         <SectionHeader
           title="Platform Overview"
@@ -92,15 +94,15 @@ export default async function AdminPortalPage() {
         />
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-2xl border border-[#E8EAF2] bg-white p-5 shadow-xs">
-            <div className="text-xs font-semibold text-[#73788C]">Total Complaints</div>
-            <div className="cl-stat mt-1.5 text-[#20243A]">{totalComplaints}</div>
+          <div className="rounded-2xl border border-[#E4E6F0] bg-white p-5 shadow-xs">
+            <div className="text-xs font-semibold text-[#5B6178]">Total Complaints</div>
+            <div className="cl-stat mt-1.5 text-[#14172B]">{totalComplaints}</div>
           </div>
-          <div className="rounded-2xl border border-[#E8EAF2] bg-[#EAF2FF] p-5 shadow-xs">
+          <div className="rounded-2xl border border-[#E4E6F0] bg-[#EAF0FF] p-5 shadow-xs">
             <div className="text-xs font-semibold text-[#235DC2]">Open Unassigned</div>
             <div className="cl-stat mt-1.5 text-[#235DC2]">{unassignedCount}</div>
           </div>
-          <div className="rounded-2xl border border-[#E8EAF2] bg-[#FFF3DF] p-5 shadow-xs">
+          <div className="rounded-2xl border border-[#E4E6F0] bg-[#FFF3DF] p-5 shadow-xs">
             <div className="text-xs font-semibold text-[#A66300]">Active Escalated</div>
             <div className="cl-stat mt-1.5 text-[#A66300]">{escalatedCount}</div>
           </div>
@@ -122,14 +124,14 @@ export default async function AdminPortalPage() {
               {adminModules.map((mod) => (
                 <div
                   key={mod.href}
-                  className="flex flex-col justify-between rounded-2xl border border-[#E8EAF2] bg-[#F7F8FC]/60 p-5 transition-colors hover:bg-white hover:shadow-xs"
+                  className="flex flex-col justify-between rounded-2xl border border-[#E4E6F0] bg-[#F8F9FC]/60 p-5 transition-colors hover:bg-white hover:shadow-xs"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-base font-bold text-[#20243A]">{mod.title}</h3>
+                      <h3 className="text-base font-bold text-[#14172B]">{mod.title}</h3>
                       {mod.highlight ? <Badge variant="purple">Core</Badge> : null}
                     </div>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#73788C]">
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#5B6178]">
                       {mod.description}
                     </p>
                   </div>
@@ -137,8 +139,8 @@ export default async function AdminPortalPage() {
                     href={mod.href}
                     className={`cl-focusable mt-4 inline-flex min-h-10 items-center justify-between rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
                       mod.highlight
-                        ? 'bg-[#6C4CF1] text-white hover:bg-[#5B3CE0]'
-                        : 'border border-[#E8EAF2] bg-white text-[#20243A] hover:bg-[#EEE9FF] hover:text-[#6C4CF1]'
+                        ? 'bg-[#5B45F5] text-white hover:bg-[#4C36E0]'
+                        : 'border border-[#E4E6F0] bg-white text-[#14172B] hover:bg-[#EEEBFF] hover:text-[#5B45F5]'
                     }`}
                   >
                     <span>{mod.cta}</span>

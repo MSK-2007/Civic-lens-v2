@@ -3,11 +3,14 @@ import { useRouter } from 'expo-router';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import type { Notification } from '@civiclens/types';
 import { ErrorBanner, InfoCard, ScreenShell } from '../src/components/ScreenShell';
+import { useAuth } from '../src/context/AuthContext';
 import { getAndroidApiClient } from '../src/lib/api';
+import { useAndroidRealtimeRefresh } from '../src/lib/useRealtimeRefresh';
 import { swissGeometry, swissPalette, swissStyles } from '../src/theme/swiss';
 
 export default function NotificationsScreen() {
   const router = useRouter();
+  const { user } = useAuth();
   const [items, setItems] = useState<Notification[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -31,6 +34,15 @@ export default function NotificationsScreen() {
   useEffect(() => {
     void loadNotifications();
   }, [loadNotifications]);
+
+  useAndroidRealtimeRefresh({
+    channelName: `android-notifications-${user?.id ?? 'anon'}`,
+    enabled: Boolean(user?.id),
+    watches: user?.id
+      ? [{ table: 'notifications', event: '*', filter: `recipient_id=eq.${user.id}` }]
+      : [],
+    onRefresh: loadNotifications,
+  });
 
   const handleMarkRead = async (id: string) => {
     try {

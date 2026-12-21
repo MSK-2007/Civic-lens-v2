@@ -1,28 +1,32 @@
 import { StyleSheet } from 'react-native';
 
 export const swissPalette = {
-  // Core semantic palette
-  primary: '#6C4CF1',
-  secondaryBlue: '#3985F7',
+  // Core semantic palette (aligned with CivicLens unified design system)
+  primary: '#5B45F5',
+  primaryHover: '#4C36E0',
+  secondaryBlue: '#3957E8',
   coral: '#FF6B6B',
-  success: '#20B486',
+  success: '#12B886',
+  successInk: '#087453',
   warning: '#F5A623',
   critical: '#E5484D',
-  background: '#F7F8FC',
+  background: '#F8F9FC',
   surface: '#FFFFFF',
-  textPrimary: '#20243A',
-  textSecondary: '#73788C',
-  border: '#E8EAF2',
-  softPurple: '#EEE9FF',
-  softBlue: '#EAF2FF',
-  softGreen: '#E6F8F1',
+  textPrimary: '#14172B',
+  textSecondary: '#5B6178',
+  textSubtle: '#7C8299',
+  border: '#E4E6F0',
+  softPurple: '#EEEBFF',
+  lavenderWash: '#F2EFFD',
+  softBlue: '#EAF0FF',
+  softGreen: '#ECFDF5',
   softOrange: '#FFF3DF',
   softRed: '#FEECEC',
 
   // Compatibility aliases
   white: '#FFFFFF',
-  black: '#20243A',
-  muted: '#F7F8FC',
+  black: '#14172B',
+  muted: '#F8F9FC',
   red: '#E5484D',
 } as const;
 

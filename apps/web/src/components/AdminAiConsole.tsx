@@ -136,61 +136,61 @@ export function AdminAiConsole() {
             </CardHeader>
             <CardContent className="space-y-3 text-xs">
               <div className="grid gap-4 sm:grid-cols-4">
-                <div className="rounded-xl border border-[#E8EAF2] bg-[#F7F8FC] p-3.5">
-                  <div className="text-xs font-semibold text-[#73788C]">Generative Model</div>
-                  <div className="mt-1 font-mono text-sm font-bold text-[#20243A]">
+                <div className="rounded-xl border border-[#E4E6F0] bg-[#F8F9FC] p-3.5">
+                  <div className="text-xs font-semibold text-[#5B6178]">Generative Model</div>
+                  <div className="mt-1 font-mono text-sm font-bold text-[#14172B]">
                     {overview.aiStatus.model}
                   </div>
                 </div>
-                <div className="rounded-xl border border-[#E8EAF2] bg-[#F7F8FC] p-3.5">
-                  <div className="text-xs font-semibold text-[#73788C]">Embedding Model</div>
-                  <div className="mt-1 font-mono text-sm font-bold text-[#20243A]">
+                <div className="rounded-xl border border-[#E4E6F0] bg-[#F8F9FC] p-3.5">
+                  <div className="text-xs font-semibold text-[#5B6178]">Embedding Model</div>
+                  <div className="mt-1 font-mono text-sm font-bold text-[#14172B]">
                     {overview.aiStatus.embeddingModel}
                   </div>
                 </div>
-                <div className="rounded-xl border border-[#E8EAF2] bg-[#F7F8FC] p-3.5">
-                  <div className="text-xs font-semibold text-[#73788C]">Vector Dimensions</div>
-                  <div className="mt-1 font-mono text-sm font-bold text-[#20243A]">
+                <div className="rounded-xl border border-[#E4E6F0] bg-[#F8F9FC] p-3.5">
+                  <div className="text-xs font-semibold text-[#5B6178]">Vector Dimensions</div>
+                  <div className="mt-1 font-mono text-sm font-bold text-[#14172B]">
                     {overview.aiStatus.embeddingDimensions}D
                   </div>
                 </div>
-                <div className="rounded-xl border border-[#E8EAF2] bg-[#F7F8FC] p-3.5">
-                  <div className="text-xs font-semibold text-[#73788C]">Compatible</div>
-                  <div className="mt-1 font-mono text-sm font-bold text-[#20243A]">
+                <div className="rounded-xl border border-[#E4E6F0] bg-[#F8F9FC] p-3.5">
+                  <div className="text-xs font-semibold text-[#5B6178]">Compatible</div>
+                  <div className="mt-1 font-mono text-sm font-bold text-[#14172B]">
                     {overview.aiStatus.embeddingCompatible ? 'Yes' : 'No (Retired)'}
                   </div>
                 </div>
               </div>
-              <div className="rounded-xl border border-[#E8EAF2] bg-[#F7F8FC]/60 p-3 text-[#20243A]">
+              <div className="rounded-xl border border-[#E4E6F0] bg-[#F8F9FC]/60 p-3 text-[#14172B]">
                 {overview.aiStatus.message}
               </div>
             </CardContent>
           </Card>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-2xl border border-[#E8EAF2] bg-white p-5 shadow-xs">
-              <div className="text-xs font-semibold text-[#73788C]">AI Recommendations</div>
-              <div className="cl-stat mt-1.5 text-[#20243A]">{overview.recommendations.total}</div>
-              <div className="mt-1 text-xs font-medium text-[#73788C]">
+            <div className="rounded-2xl border border-[#E4E6F0] bg-white p-5 shadow-xs">
+              <div className="text-xs font-semibold text-[#5B6178]">AI Recommendations</div>
+              <div className="cl-stat mt-1.5 text-[#14172B]">{overview.recommendations.total}</div>
+              <div className="mt-1 text-xs font-medium text-[#5B6178]">
                 Pending Review: {overview.recommendations.pendingReview}
               </div>
             </div>
-            <div className="rounded-2xl border border-[#E8EAF2] bg-[#EEE9FF]/60 p-5 shadow-xs">
-              <div className="text-xs font-semibold text-[#6C4CF1]">Human Oversight</div>
-              <div className="cl-stat mt-1.5 text-[#6C4CF1]">
+            <div className="rounded-2xl border border-[#E4E6F0] bg-[#EEEBFF]/60 p-5 shadow-xs">
+              <div className="text-xs font-semibold text-[#5B45F5]">Human Oversight</div>
+              <div className="cl-stat mt-1.5 text-[#5B45F5]">
                 {overview.recommendations.accepted}
               </div>
-              <div className="mt-1 text-xs font-medium text-[#73788C]">
+              <div className="mt-1 text-xs font-medium text-[#5B6178]">
                 Accepted • {overview.recommendations.overridden} Overridden •{' '}
                 {overview.recommendations.rejected} Rejected
               </div>
             </div>
-            <div className="rounded-2xl border border-[#E8EAF2] bg-[#EAF2FF]/60 p-5 shadow-xs">
+            <div className="rounded-2xl border border-[#E4E6F0] bg-[#EAF0FF]/60 p-5 shadow-xs">
               <div className="text-xs font-semibold text-[#235DC2]">Semantic Vectors</div>
               <div className="cl-stat mt-1.5 text-[#235DC2]">
                 {overview.embeddings.totalEmbeddings}
               </div>
-              <div className="mt-1 text-xs font-medium text-[#73788C]">
+              <div className="mt-1 text-xs font-medium text-[#5B6178]">
                 Ready: {overview.embeddings.ready} • Failed: {overview.embeddings.failed}
               </div>
             </div>
@@ -290,12 +290,12 @@ export function AdminAiConsole() {
                     <TableCell>
                       <Link
                         href={`/admin/complaints/${item.complaintId}`}
-                        className="font-mono text-xs font-semibold text-[#6C4CF1] hover:underline"
+                        className="font-mono text-xs font-semibold text-[#5B45F5] hover:underline"
                       >
                         {item.complaintReferenceNumber ?? item.complaintId.slice(0, 8)}
                       </Link>
                       {item.complaintTitle ? (
-                        <div className="mt-0.5 text-xs text-[#73788C]">{item.complaintTitle}</div>
+                        <div className="mt-0.5 text-xs text-[#5B6178]">{item.complaintTitle}</div>
                       ) : null}
                     </TableCell>
                     <TableCell className="text-xs">
@@ -307,7 +307,7 @@ export function AdminAiConsole() {
                         {item.suggestedPriority ?? item.suggestedCategory ?? '—'}
                         {item.confidenceLabel ? ` (${item.confidenceLabel})` : ''}
                       </div>
-                      <div className="mt-0.5 line-clamp-2 max-w-sm text-[#73788C]">
+                      <div className="mt-0.5 line-clamp-2 max-w-sm text-[#5B6178]">
                         {item.errorMessage || item.explanation}
                       </div>
                     </TableCell>
@@ -356,14 +356,14 @@ export function AdminAiConsole() {
                 className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#F5C2C4] bg-[#FEECEC] p-3.5"
               >
                 <div>
-                  <span className="font-mono font-bold text-[#20243A]">{f.referenceNumber}</span> •{' '}
+                  <span className="font-mono font-bold text-[#14172B]">{f.referenceNumber}</span> •{' '}
                   <Badge variant="urgent">{f.source.toUpperCase()}</Badge> •{' '}
-                  <span className="font-mono text-[#73788C]">{f.modelIdentifier}</span>
+                  <span className="font-mono text-[#5B6178]">{f.modelIdentifier}</span>
                   <div className="mt-1 font-medium text-[#7A272B]">{f.errorMessage}</div>
                 </div>
                 <Link
                   href={`/admin/complaints/${f.complaintId}`}
-                  className="text-xs font-semibold text-[#6C4CF1] hover:underline"
+                  className="text-xs font-semibold text-[#5B45F5] hover:underline"
                 >
                   Open & Retry →
                 </Link>

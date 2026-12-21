@@ -201,23 +201,23 @@ body {
 
 /* Soft subtle background textures for public/card accents */
 .swiss-grid-pattern {
-  background-color: #f7f8fc;
+  background-color: #f8f9fc;
   background-image:
-    linear-gradient(to right, rgba(108, 76, 241, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(108, 76, 241, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(91, 69, 245, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(91, 69, 245, 0.05) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
 .swiss-dots {
-  background-color: #f7f8fc;
-  background-image: radial-gradient(rgba(108, 76, 241, 0.12) 1px, transparent 1px);
+  background-color: #f8f9fc;
+  background-image: radial-gradient(rgba(91, 69, 245, 0.12) 1px, transparent 1px);
   background-size: 16px 16px;
 }
 
 .swiss-diagonal {
-  background-color: #f7f8fc;
+  background-color: #f8f9fc;
 }
 
 .swiss-noise {
-  background-color: #f7f8fc;
+  background-color: #f8f9fc;
 }

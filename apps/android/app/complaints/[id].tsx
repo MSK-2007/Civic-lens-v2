@@ -21,6 +21,7 @@ import {
   SuccessBanner,
 } from '../../src/components/ScreenShell';
 import { getAndroidApiClient } from '../../src/lib/api';
+import { useAndroidRealtimeRefresh } from '../../src/lib/useRealtimeRefresh';
 import {
   normalizeAttachmentMimeType,
   uploadAndroidComplaintAttachment,
@@ -90,6 +91,18 @@ export default function ComplaintDetailScreen() {
   useEffect(() => {
     void loadDetail();
   }, [loadDetail]);
+
+  useAndroidRealtimeRefresh({
+    channelName: `android-complaint-detail-${id ?? 'none'}`,
+    enabled: Boolean(id),
+    watches: id
+      ? [
+          { table: 'complaints', event: '*', filter: `id=eq.${id}` },
+          { table: 'complaint_status_history', event: 'INSERT', filter: `complaint_id=eq.${id}` },
+        ]
+      : [],
+    onRefresh: loadDetail,
+  });
 
   const handleStatusUpdate = async () => {
     if (!id || !selectedStatus) return;

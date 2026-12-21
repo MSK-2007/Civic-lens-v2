@@ -22,7 +22,7 @@ export function ErrorState({
     <div
       role="alert"
       className={cn(
-        'rounded-2xl border border-[#F5C2C4] bg-[#FEECEC] p-6 text-[#20243A]',
+        'rounded-2xl border border-[#F5C2C4] bg-[#FEECEC] p-6 text-[#14172B]',
         className,
       )}
     >

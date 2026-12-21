@@ -50,10 +50,10 @@ export function Dropdown({ triggerLabel, items, align = 'left', className }: Dro
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
-        className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl border border-[#E8EAF2] bg-white px-4 py-2 text-sm font-semibold text-[#20243A] shadow-xs transition-colors hover:border-[#6C4CF1]/40 hover:bg-[#F7F8FC] focus:outline-none focus:ring-2 focus:ring-[#6C4CF1]/25"
+        className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl border border-[#E4E6F0] bg-white px-4 py-2 text-sm font-semibold text-[#14172B] shadow-xs transition-colors hover:border-[#5B45F5]/40 hover:bg-[#F8F9FC] focus:outline-none focus:ring-2 focus:ring-[#5B45F5]/25"
       >
         <span>{triggerLabel}</span>
-        <span aria-hidden="true" className="text-xs text-[#73788C]">
+        <span aria-hidden="true" className="text-xs text-[#5B6178]">
           {open ? '▲' : '▼'}
         </span>
       </button>
@@ -62,7 +62,7 @@ export function Dropdown({ triggerLabel, items, align = 'left', className }: Dro
         <div
           role="menu"
           className={cn(
-            'absolute z-40 mt-2 min-w-52 overflow-hidden rounded-xl border border-[#E8EAF2] bg-white p-1.5 shadow-lg',
+            'absolute z-40 mt-2 min-w-52 overflow-hidden rounded-xl border border-[#E4E6F0] bg-white p-1.5 shadow-lg',
             align === 'right' ? 'right-0' : 'left-0',
           )}
         >
@@ -81,7 +81,7 @@ export function Dropdown({ triggerLabel, items, align = 'left', className }: Dro
                 'disabled:cursor-not-allowed disabled:opacity-45',
                 item.danger
                   ? 'text-[#E5484D] hover:bg-[#FEECEC]'
-                  : 'text-[#20243A] hover:bg-[#EEE9FF] hover:text-[#6C4CF1]',
+                  : 'text-[#14172B] hover:bg-[#EEEBFF] hover:text-[#4C36E0]',
               )}
             >
               <span>{item.label}</span>

@@ -18,6 +18,7 @@ import {
 import { ErrorBanner, InfoCard, ScreenShell } from '../../src/components/ScreenShell';
 import { useAuth } from '../../src/context/AuthContext';
 import { getAndroidApiClient } from '../../src/lib/api';
+import { useAndroidRealtimeRefresh } from '../../src/lib/useRealtimeRefresh';
 import { swissGeometry, swissPalette, swissStyles } from '../../src/theme/swiss';
 
 const SLA_FILTER_CHIPS: Array<{ value: SlaState | 'all'; label: string }> = [
@@ -96,6 +97,12 @@ export default function ComplaintsListScreen() {
   useEffect(() => {
     void loadComplaints();
   }, [loadComplaints]);
+
+  useAndroidRealtimeRefresh({
+    channelName: `android-complaints-list-${role ?? 'citizen'}-${scope}`,
+    watches: [{ table: 'complaints', event: '*' }],
+    onRefresh: loadComplaints,
+  });
 
   return (
     <ScreenShell

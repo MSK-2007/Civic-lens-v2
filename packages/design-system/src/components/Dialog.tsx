@@ -43,41 +43,41 @@ export function Dialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#20243A]/45 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#14172B]/45 p-4 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="civiclens-dialog-title"
     >
       <div
         className={cn(
-          'w-full max-w-lg rounded-2xl border border-[#E8EAF2] bg-white text-[#20243A] shadow-xl',
+          'w-full max-w-lg rounded-2xl border border-[#E4E6F0] bg-white text-[#14172B] shadow-[0_28px_64px_-24px_rgba(20,23,43,0.28)]',
           className,
         )}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[#E8EAF2] px-6 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-[#E4E6F0] px-6 py-4">
           <div className="space-y-1">
             <h2
               id="civiclens-dialog-title"
-              className="text-lg font-bold tracking-tight text-[#20243A]"
+              className="text-lg font-bold tracking-[-0.015em] text-[#14172B]"
             >
               {title}
             </h2>
-            {description ? <p className="text-sm text-[#73788C]">{description}</p> : null}
+            {description ? <p className="text-sm text-[#5B6178]">{description}</p> : null}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E8EAF2] bg-[#F7F8FC] text-sm font-semibold text-[#73788C] transition-colors hover:bg-[#EEE9FF] hover:text-[#6C4CF1]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E4E6F0] bg-[#F8F9FC] text-sm font-semibold text-[#5B6178] transition-colors hover:bg-[#EEEBFF] hover:text-[#5B45F5]"
           >
             ✕
           </button>
         </div>
 
-        <div className="px-6 py-5 text-sm leading-relaxed text-[#20243A]">{children}</div>
+        <div className="px-6 py-5 text-sm leading-relaxed text-[#14172B]">{children}</div>
 
         {footer ? (
-          <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#E8EAF2] bg-[#F7F8FC] px-6 py-4 rounded-b-2xl">
+          <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#E4E6F0] bg-[#F8F9FC] px-6 py-4 rounded-b-2xl">
             {footer}
           </div>
         ) : null}

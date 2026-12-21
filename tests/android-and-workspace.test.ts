@@ -1,8 +1,12 @@
+// @vitest-environment jsdom
 import fs from 'node:fs';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { act, renderHook } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { expoSecureStoreAdapter } from '../apps/android/src/lib/secure-storage';
 import { getAndroidEnv } from '../apps/android/src/config/env';
+import * as androidSupabase from '../apps/android/src/lib/supabase';
+import { useAndroidRealtimeRefresh } from '../apps/android/src/lib/useRealtimeRefresh';
 import { mockSecureStoreMemory } from './mocks/expo-secure-store';
 
 describe('Android Foundation & Workspace Security', () => {
@@ -81,5 +85,75 @@ describe('Android Foundation & Workspace Security', () => {
     expect(turboJson.tasks).toHaveProperty('lint');
     expect(turboJson.tasks).toHaveProperty('typecheck');
     expect(turboJson.tasks).toHaveProperty('test');
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.useRealTimers();
+  });
+
+  it('subscribes to Android Realtime changes, debounces refreshes, cleans up on unmount, and handles errors gracefully', async () => {
+    vi.useFakeTimers();
+    let changeHandler: (() => void) | undefined;
+    const removeChannel = vi.fn(async () => 'ok');
+    const fakeChannel = {
+      on: vi.fn((_event: string, _filter: unknown, cb: () => void) => {
+        changeHandler = cb;
+        return fakeChannel;
+      }),
+      subscribe: vi.fn(() => fakeChannel),
+    };
+    const fakeClient = {
+      channel: vi.fn(() => fakeChannel),
+      removeChannel,
+    };
+
+    const spy = vi
+      .spyOn(androidSupabase, 'getAndroidSupabaseClient')
+      .mockReturnValue(fakeClient as unknown as ReturnType<typeof androidSupabase.getAndroidSupabaseClient>);
+
+    const onRefresh = vi.fn();
+    const { unmount } = renderHook(() =>
+      useAndroidRealtimeRefresh({
+        channelName: 'test-android-rt',
+        watches: [
+          { table: 'complaints', event: '*', filter: 'id=eq.123' },
+          { table: 'complaint_status_history', event: 'INSERT', filter: 'complaint_id=eq.123' },
+        ],
+        onRefresh,
+      }),
+    );
+
+    expect(fakeClient.channel).toHaveBeenCalledTimes(1);
+    expect(fakeChannel.on).toHaveBeenCalledTimes(2);
+    expect(fakeChannel.subscribe).toHaveBeenCalledTimes(1);
+
+    act(() => {
+      changeHandler?.();
+      changeHandler?.();
+    });
+    expect(onRefresh).not.toHaveBeenCalled();
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(260);
+    });
+    expect(onRefresh).toHaveBeenCalledTimes(1);
+
+    unmount();
+    expect(removeChannel).toHaveBeenCalledWith(fakeChannel);
+
+    // Graceful degradation when Supabase client throws
+    spy.mockImplementation(() => {
+      throw new Error('Not configured');
+    });
+    expect(() =>
+      renderHook(() =>
+        useAndroidRealtimeRefresh({
+          channelName: 'test-android-rt-err',
+          watches: [{ table: 'complaints', event: '*' }],
+          onRefresh,
+        }),
+      ),
+    ).not.toThrow();
   });
 });

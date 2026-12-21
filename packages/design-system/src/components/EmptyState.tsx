@@ -16,11 +16,11 @@ export function EmptyState({ title, description, action, className }: EmptyState
         className,
       )}
     >
-      <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#EEE9FF] text-lg font-bold text-[#6C4CF1]">
+      <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#EEEBFF] text-lg font-bold text-[#5B45F5]">
         —
       </div>
-      <h3 className="text-base font-bold text-[#20243A]">{title}</h3>
-      <p className="mt-1.5 max-w-md text-sm text-[#73788C]">{description}</p>
+      <h3 className="text-base font-bold text-[#14172B]">{title}</h3>
+      <p className="mt-1.5 max-w-md text-sm text-[#5B6178]">{description}</p>
       {action ? <div className="mt-5">{action}</div> : null}
     </div>
   );

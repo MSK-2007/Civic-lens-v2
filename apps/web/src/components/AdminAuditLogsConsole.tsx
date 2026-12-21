@@ -145,7 +145,7 @@ export function AdminAuditLogsConsole() {
           <CardHeader>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <CardTitle>Activity Events ({result.total})</CardTitle>
-              <span className="text-xs font-semibold text-[#73788C]">
+              <span className="text-xs font-semibold text-[#5B6178]">
                 Page {result.page} of {result.totalPages}
               </span>
             </div>
@@ -155,20 +155,20 @@ export function AdminAuditLogsConsole() {
               {result.items.map((log) => (
                 <div
                   key={log.id}
-                  className="rounded-xl border border-[#E8EAF2] bg-[#F7F8FC] p-4 text-xs"
+                  className="rounded-xl border border-[#E4E6F0] bg-[#F8F9FC] p-4 text-xs"
                 >
-                  <div className="flex items-center justify-between gap-2 border-b border-[#E8EAF2] pb-2">
+                  <div className="flex items-center justify-between gap-2 border-b border-[#E4E6F0] pb-2">
                     <Badge variant={log.action.includes('escalated') ? 'urgent' : 'purple'}>
                       {log.action}
                     </Badge>
-                    <span className="font-semibold text-[#73788C]">
+                    <span className="font-semibold text-[#5B6178]">
                       {log.actorRole ?? 'system'}
                     </span>
                   </div>
-                  <div className="mt-2 text-xs text-[#73788C]">
+                  <div className="mt-2 text-xs text-[#5B6178]">
                     {new Date(log.createdAt).toLocaleString()}
                   </div>
-                  <pre className="mt-2 overflow-x-auto rounded-lg border border-[#E8EAF2] bg-white p-2.5 font-mono text-[11px] text-[#20243A]">
+                  <pre className="mt-2 overflow-x-auto rounded-lg border border-[#E4E6F0] bg-white p-2.5 font-mono text-[11px] text-[#14172B]">
                     {JSON.stringify(log.metadata)}
                   </pre>
                 </div>
@@ -188,7 +188,7 @@ export function AdminAuditLogsConsole() {
                 <TableBody>
                   {result.items.map((log) => (
                     <TableRow key={log.id}>
-                      <TableCell className="whitespace-nowrap text-xs text-[#73788C]">
+                      <TableCell className="whitespace-nowrap text-xs text-[#5B6178]">
                         {new Date(log.createdAt).toLocaleString()}
                       </TableCell>
                       <TableCell>
@@ -196,10 +196,10 @@ export function AdminAuditLogsConsole() {
                           {log.action}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-xs font-semibold capitalize text-[#20243A]">
+                      <TableCell className="text-xs font-semibold capitalize text-[#14172B]">
                         {log.actorRole ?? 'system'}
                       </TableCell>
-                      <TableCell className="font-mono text-xs break-all text-[#73788C]">
+                      <TableCell className="font-mono text-xs break-all text-[#5B6178]">
                         {JSON.stringify(log.metadata)}
                       </TableCell>
                     </TableRow>
@@ -208,7 +208,7 @@ export function AdminAuditLogsConsole() {
               </Table>
             </div>
 
-            <div className="flex items-center justify-between border-t border-[#E8EAF2] pt-4">
+            <div className="flex items-center justify-between border-t border-[#E4E6F0] pt-4">
               <Button
                 variant="outline"
                 size="sm"

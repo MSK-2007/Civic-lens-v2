@@ -10,8 +10,8 @@ export function Card({ className, muted = false, ...props }: CardProps) {
   return (
     <div
       className={cn(
-        'rounded-2xl border border-[#E8EAF2] text-left text-[#20243A] shadow-sm',
-        muted ? 'bg-[#F7F8FC]' : 'bg-[#FFFFFF]',
+        'rounded-2xl border border-[#E4E6F0] text-left text-[#14172B] shadow-[0_12px_32px_-20px_rgba(20,23,43,0.12)]',
+        muted ? 'bg-[#F8F9FC]' : 'bg-[#FFFFFF]',
         className,
       )}
       {...props}
@@ -22,7 +22,7 @@ export function Card({ className, muted = false, ...props }: CardProps) {
 export function CardHeader({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn('flex flex-col gap-1 border-b border-[#E8EAF2] px-6 py-4', className)}
+      className={cn('flex flex-col gap-1 border-b border-[#E4E6F0] px-6 py-4', className)}
       {...props}
     />
   );
@@ -30,12 +30,12 @@ export function CardHeader({ className, ...props }: HTMLAttributes<HTMLDivElemen
 
 export function CardTitle({ className, ...props }: HTMLAttributes<HTMLHeadingElement>) {
   return (
-    <h3 className={cn('text-base font-bold tracking-tight text-[#20243A]', className)} {...props} />
+    <h3 className={cn('text-base font-bold tracking-[-0.015em] text-[#14172B]', className)} {...props} />
   );
 }
 
 export function CardDescription({ className, ...props }: HTMLAttributes<HTMLParagraphElement>) {
-  return <p className={cn('text-sm font-normal text-[#73788C]', className)} {...props} />;
+  return <p className={cn('text-sm font-normal text-[#5B6178]', className)} {...props} />;
 }
 
 export function CardContent({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
@@ -46,7 +46,7 @@ export function CardFooter({ className, ...props }: HTMLAttributes<HTMLDivElemen
   return (
     <div
       className={cn(
-        'flex flex-wrap items-center gap-3 rounded-b-2xl border-t border-[#E8EAF2] bg-[#F7F8FC] px-6 py-4',
+        'flex flex-wrap items-center gap-3 rounded-b-2xl border-t border-[#E4E6F0] bg-[#F8F9FC] px-6 py-4',
         className,
       )}
       {...props}

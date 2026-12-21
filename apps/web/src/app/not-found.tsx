@@ -10,7 +10,7 @@ export default function NotFound() {
         action={
           <Link
             href="/"
-            className="cl-focusable inline-flex min-h-11 items-center rounded-xl bg-[#6C4CF1] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#5B3CE0]"
+            className="cl-focusable inline-flex min-h-11 items-center rounded-xl bg-[#5B45F5] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#4C36E0]"
           >
             Back to Home →
           </Link>

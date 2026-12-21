@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { gsap } from 'gsap';
+import { GradientASCII } from './GradientASCII';
 import { LandingHeroVisual } from './LandingHeroVisual';
 
 const HEADLINE_LINES = [
@@ -88,37 +89,31 @@ export function LandingHero() {
     <section
       ref={sectionRef}
       aria-labelledby="hero-headline"
-      className="relative overflow-hidden bg-[#F8F9FC] pt-10 pb-20 sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28"
+      className="relative overflow-hidden bg-[#10142B] pt-10 pb-20 text-[#FFFFFF] sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28"
     >
-      {/* Subtle technical grid faded cleanly at the edges */}
-      <div aria-hidden="true" className="cl-hero-grid pointer-events-none absolute inset-0" />
+      {/* Immersive WebGL2 GradientASCII hero backdrop with graceful CSS fallback */}
+      <div aria-hidden="true" className="absolute inset-0">
+        <GradientASCII
+          shape="horizon"
+          cellSize={18}
+          density={0.8}
+          glow={0.3}
+          flow={0.5}
+          speed={0.5}
+          mouseInteraction
+          clickEffect="wave"
+          colors={['#10142B', '#7657FF', '#38BDF8', '#D9D5FF', '#FFFFFF']}
+        />
+      </div>
 
-      {/* Restrained ambient lavender/indigo glows */}
+      {/* Subtle architectural corner ticks */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-28 left-1/4 h-[28rem] w-[40rem] -translate-x-1/2 rounded-full bg-[#5B45F5]/[0.085] blur-[110px]"
+        className="pointer-events-none absolute top-10 left-8 hidden h-3 w-3 border-t border-l border-[#D9D5FF]/30 lg:block"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-16 -right-24 h-[26rem] w-[30rem] rounded-full bg-[#8D7DFF]/[0.11] blur-[110px]"
-      />
-
-      {/* Delicate architectural corner ticks & floating geometric accents */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-10 left-8 hidden h-3 w-3 border-t border-l border-[#5B45F5]/35 lg:block"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-10 right-8 hidden h-3 w-3 border-t border-r border-[#5B45F5]/35 lg:block"
-      />
-      <div
-        aria-hidden="true"
-        className="cl-animate-float-slow pointer-events-none absolute bottom-20 left-[8%] hidden h-2 w-2 rounded-full bg-[#5B45F5]/30 lg:block"
-      />
-      <div
-        aria-hidden="true"
-        className="cl-animate-float-alt pointer-events-none absolute top-28 left-[41%] hidden h-1.5 w-1.5 rounded-full bg-[#12B886]/55 lg:block"
+        className="pointer-events-none absolute top-10 right-8 hidden h-3 w-3 border-t border-r border-[#D9D5FF]/30 lg:block"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
@@ -127,17 +122,17 @@ export function LandingHero() {
           <div className="lg:col-span-5">
             <div
               ref={eyebrowRef}
-              className="inline-flex items-center gap-2 rounded-full border border-[#5B45F5]/18 bg-[#EEEBFF]/80 px-3.5 py-1.5 shadow-[0_1px_2px_rgba(91,69,245,0.06)] backdrop-blur"
+              className="inline-flex items-center gap-2 rounded-full border border-[#D9D5FF]/25 bg-[#10142B]/65 px-3.5 py-1.5 shadow-[0_4px_20px_rgba(16,20,43,0.35)] backdrop-blur-md"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#12B886]" aria-hidden="true" />
-              <span className="text-[11px] font-semibold tracking-[0.09em] text-[#4C36E0] uppercase">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8]" aria-hidden="true" />
+              <span className="text-[11px] font-semibold tracking-[0.09em] text-[#D9D5FF] uppercase">
                 SMARTER CITIES. BETTER COMMUNITIES.
               </span>
             </div>
 
             <h1
               id="hero-headline"
-              className="mt-6 text-[clamp(2.85rem,5.6vw,4.6rem)] leading-[0.99] font-extrabold tracking-[-0.04em] text-[#14172B]"
+              className="mt-6 text-[clamp(2.85rem,5.6vw,4.6rem)] leading-[0.99] font-extrabold tracking-[-0.04em] text-[#FFFFFF]"
             >
               {HEADLINE_LINES.map((line, lineIdx) => (
                 <span key={lineIdx} className="block overflow-hidden pb-1">
@@ -152,7 +147,7 @@ export function LandingHero() {
                         }}
                         className={`inline-block ${idx > 0 ? 'ml-[0.22em]' : ''} ${
                           isAccentLine
-                            ? 'bg-gradient-to-r from-[#5B45F5] via-[#6D59F8] to-[#8C7DFF] bg-clip-text text-transparent'
+                            ? 'bg-gradient-to-r from-[#D9D5FF] via-[#7657FF] to-[#38BDF8] bg-clip-text text-transparent'
                             : ''
                         }`}
                       >
@@ -166,7 +161,7 @@ export function LandingHero() {
 
             <p
               ref={descRef}
-              className="mt-6 max-w-[44ch] text-[17px] leading-[1.65] font-normal text-[#5B6178]"
+              className="mt-6 max-w-[44ch] text-[17px] leading-[1.65] font-normal text-[#D9D5FF]"
             >
               A smarter way to report civic issues, track their progress and help build cleaner,
               safer and better-connected communities.
@@ -178,7 +173,7 @@ export function LandingHero() {
             >
               <Link
                 href="/citizen/complaints/new"
-                className="cl-focusable group inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#5B45F5] px-6 text-[14px] font-semibold text-[#FFFFFF] shadow-[0_1px_2px_rgba(91,69,245,0.25),0_12px_28px_-10px_rgba(91,69,245,0.55)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#4C36E0] active:translate-y-0"
+                className="cl-focusable group inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#7657FF] px-6 text-[14px] font-semibold text-[#FFFFFF] shadow-[0_1px_2px_rgba(16,20,43,0.4),0_14px_30px_-10px_rgba(118,87,255,0.65)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#5B45F5] active:translate-y-0"
               >
                 <span>Report an Issue</span>
                 <svg
@@ -200,7 +195,7 @@ export function LandingHero() {
               </Link>
               <Link
                 href="/about"
-                className="cl-focusable inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-[#14172B]/12 bg-[#FFFFFF] px-6 text-[14px] font-semibold text-[#14172B] shadow-[0_1px_2px_rgba(20,23,43,0.04)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[#5B45F5]/35 hover:bg-[#F4F2FF] hover:text-[#4C36E0] active:translate-y-0"
+                className="cl-focusable inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-[#D9D5FF]/30 bg-[#10142B]/55 px-6 text-[14px] font-semibold text-[#FFFFFF] backdrop-blur-md transition-all duration-150 hover:-translate-y-0.5 hover:border-[#38BDF8]/60 hover:bg-[#7657FF]/25 active:translate-y-0"
               >
                 <span>Explore CivicLens</span>
               </Link>

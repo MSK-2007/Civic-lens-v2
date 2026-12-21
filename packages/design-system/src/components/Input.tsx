@@ -17,7 +17,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="flex w-full flex-col gap-1.5 text-left">
         {label ? (
-          <label htmlFor={inputId} className="text-sm font-semibold text-[#20243A]">
+          <label htmlFor={inputId} className="text-sm font-semibold text-[#14172B]">
             {label}
           </label>
         ) : null}
@@ -27,10 +27,10 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : helperText ? helperId : undefined}
           className={cn(
-            'cl-mechanical min-h-11 w-full rounded-xl border bg-[#FFFFFF] px-3.5 py-2.5 text-sm font-normal text-[#20243A] placeholder:text-[#73788C]/75',
-            'focus:border-[#6C4CF1] focus:ring-2 focus:ring-[#6C4CF1]/15 focus:outline-none',
-            error ? 'border-[#E5484D] bg-[#FEECEC]/30' : 'border-[#E8EAF2]',
-            'disabled:cursor-not-allowed disabled:bg-[#F7F8FC] disabled:text-[#73788C]',
+            'cl-mechanical min-h-11 w-full rounded-xl border bg-[#FFFFFF] px-3.5 py-2.5 text-sm font-normal text-[#14172B] placeholder:text-[#7C8299]',
+            'focus:border-[#5B45F5] focus:ring-2 focus:ring-[#5B45F5]/15 focus:outline-none',
+            error ? 'border-[#E5484D] bg-[#FEECEC]/30' : 'border-[#E4E6F0]',
+            'disabled:cursor-not-allowed disabled:bg-[#F8F9FC] disabled:text-[#5B6178]',
             className,
           )}
           {...props}
@@ -40,7 +40,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             {error}
           </p>
         ) : helperText ? (
-          <p id={helperId} className="text-xs text-[#73788C]">
+          <p id={helperId} className="text-xs text-[#5B6178]">
             {helperText}
           </p>
         ) : null}
