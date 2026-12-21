@@ -50,10 +50,10 @@ export function Dropdown({ triggerLabel, items, align = 'left', className }: Dro
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
-        className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl border border-[#E4E6F0] bg-white px-4 py-2 text-sm font-semibold text-[#14172B] shadow-xs transition-colors hover:border-[#5B45F5]/40 hover:bg-[#F8F9FC] focus:outline-none focus:ring-2 focus:ring-[#5B45F5]/25"
+        className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xl border border-white/[0.12] bg-[#141418] px-4 py-2 text-sm font-semibold text-[#FAFAFA] transition-colors hover:border-white/30 hover:bg-[#1C1C22] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/30"
       >
         <span>{triggerLabel}</span>
-        <span aria-hidden="true" className="text-xs text-[#5B6178]">
+        <span aria-hidden="true" className="text-xs text-[#A1A1AA]">
           {open ? '▲' : '▼'}
         </span>
       </button>
@@ -62,7 +62,7 @@ export function Dropdown({ triggerLabel, items, align = 'left', className }: Dro
         <div
           role="menu"
           className={cn(
-            'absolute z-40 mt-2 min-w-52 overflow-hidden rounded-xl border border-[#E4E6F0] bg-white p-1.5 shadow-lg',
+            'absolute z-40 mt-2 min-w-52 overflow-hidden rounded-xl border border-white/[0.12] bg-[#18181D] p-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.8)]',
             align === 'right' ? 'right-0' : 'left-0',
           )}
         >
@@ -80,8 +80,8 @@ export function Dropdown({ triggerLabel, items, align = 'left', className }: Dro
                 'flex min-h-10 w-full cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors',
                 'disabled:cursor-not-allowed disabled:opacity-45',
                 item.danger
-                  ? 'text-[#E5484D] hover:bg-[#FEECEC]'
-                  : 'text-[#14172B] hover:bg-[#EEEBFF] hover:text-[#4C36E0]',
+                  ? 'text-[#FCA5A5] hover:bg-[#EF4444]/15'
+                  : 'text-[#FAFAFA] hover:bg-white/[0.08] hover:text-[#FFFFFF]',
               )}
             >
               <span>{item.label}</span>

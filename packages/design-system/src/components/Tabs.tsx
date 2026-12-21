@@ -23,7 +23,7 @@ export function Tabs({ items, defaultTabId, className }: TabsProps) {
     <div className={cn('w-full space-y-4', className)}>
       <div
         role="tablist"
-        className="inline-flex flex-wrap gap-1.5 rounded-xl border border-[#E4E6F0] bg-[#F8F9FC] p-1"
+        className="inline-flex flex-wrap gap-1.5 rounded-xl border border-white/[0.08] bg-[#111114] p-1"
       >
         {items.map((item) => {
           const isActive = item.id === activeTab?.id;
@@ -37,8 +37,8 @@ export function Tabs({ items, defaultTabId, className }: TabsProps) {
               className={cn(
                 'min-h-9 cursor-pointer rounded-lg px-4 py-1.5 text-sm font-semibold transition-all',
                 isActive
-                  ? 'bg-white text-[#5B45F5] shadow-xs'
-                  : 'text-[#5B6178] hover:text-[#14172B]',
+                  ? 'bg-[#FFFFFF] text-[#09090B]'
+                  : 'text-[#A1A1AA] hover:text-[#FAFAFA]',
               )}
             >
               {item.label}
@@ -48,7 +48,7 @@ export function Tabs({ items, defaultTabId, className }: TabsProps) {
       </div>
 
       {activeTab ? (
-        <div role="tabpanel" className="rounded-2xl border border-[#E4E6F0] bg-white p-6 shadow-xs">
+        <div role="tabpanel" className="rounded-2xl border border-white/[0.08] bg-[#141418] p-6">
           {activeTab.content}
         </div>
       ) : null}

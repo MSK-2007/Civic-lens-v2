@@ -323,7 +323,7 @@ export function ComplaintSubmissionForm({
           {statusMessage ? (
             <div
               role="status"
-              className="rounded-xl border border-[#BFEBD9] bg-[#ECFDF5] p-3.5 text-sm font-semibold text-[#087453]"
+              className="rounded-xl border border-[#10B981]/30 bg-[#10B981]/15 p-3.5 text-sm font-semibold text-[#6EE7B7]"
             >
               {statusMessage}
             </div>
@@ -388,11 +388,11 @@ export function ComplaintSubmissionForm({
             }}
           />
 
-          <div className="space-y-3 rounded-2xl border border-[#E4E6F0] bg-[#F8F9FC] p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E4E6F0] pb-2.5">
+          <div className="space-y-3 rounded-2xl border border-white/[0.08] bg-[#09090B] p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-2.5">
               <div>
-                <div className="text-sm font-bold text-[#14172B]">GPS Coordinates</div>
-                <div className="text-xs text-[#5B6178]">
+                <div className="text-sm font-bold text-[#FAFAFA]">GPS Coordinates</div>
+                <div className="text-xs text-[#A1A1AA]">
                   Capture browser geolocation or enter WGS84 latitude/longitude directly.
                 </div>
               </div>
@@ -428,13 +428,13 @@ export function ComplaintSubmissionForm({
             </div>
           </div>
 
-          <div className="space-y-3 rounded-2xl border border-[#E4E6F0] bg-white p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E4E6F0] pb-2.5">
+          <div className="space-y-3 rounded-2xl border border-white/[0.08] bg-[#141418] p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-2.5">
               <div>
-                <div className="text-sm font-bold text-[#14172B]">
+                <div className="text-sm font-bold text-[#FAFAFA]">
                   Photo & Document Evidence ({pendingFiles.length}/{MAX_ATTACHMENTS_PER_COMPLAINT})
                 </div>
-                <div className="text-xs text-[#5B6178]">
+                <div className="text-xs text-[#A1A1AA]">
                   Private storage upload • Allowed: JPEG, PNG, WEBP, PDF up to 25 MiB each.
                 </div>
               </div>
@@ -443,7 +443,7 @@ export function ComplaintSubmissionForm({
                 multiple
                 accept={ALLOWED_ATTACHMENT_MIME_TYPES.join(',')}
                 onChange={(e) => handleFileChange(e.target.files)}
-                className="min-h-10 cursor-pointer rounded-xl border border-[#E4E6F0] bg-[#F8F9FC] p-2 text-xs font-medium text-[#14172B]"
+                className="min-h-10 cursor-pointer rounded-xl border border-white/[0.08] bg-[#09090B] p-2 text-xs font-medium text-[#FAFAFA]"
               />
             </div>
 
@@ -452,11 +452,11 @@ export function ComplaintSubmissionForm({
                 {pendingFiles.map((item, idx) => (
                   <div
                     key={`${item.file.name}-${idx}`}
-                    className="flex flex-col gap-2 rounded-xl border border-[#E4E6F0] bg-[#F8F9FC] p-3 sm:flex-row sm:items-center"
+                    className="flex flex-col gap-2 rounded-xl border border-white/[0.08] bg-[#09090B] p-3 sm:flex-row sm:items-center"
                   >
                     <div className="flex-1 text-xs">
-                      <div className="font-semibold text-[#14172B]">{item.file.name}</div>
-                      <div className="font-mono text-[11px] text-[#5B6178]">
+                      <div className="font-semibold text-[#FAFAFA]">{item.file.name}</div>
+                      <div className="font-mono text-[11px] text-[#A1A1AA]">
                         {item.file.type} • {formatBytes(item.file.size)}
                       </div>
                     </div>
@@ -470,7 +470,7 @@ export function ComplaintSubmissionForm({
                         );
                       }}
                       placeholder="Optional caption"
-                      className="min-h-10 rounded-xl border border-[#E4E6F0] bg-white px-3 text-xs text-[#14172B] focus:border-[#5B45F5] focus:outline-none"
+                      className="min-h-10 rounded-xl border border-white/[0.08] bg-[#141418] px-3 text-xs text-[#FAFAFA] focus:border-[#3B82F6] focus:outline-none"
                     />
                     <Button
                       type="button"
@@ -489,7 +489,7 @@ export function ComplaintSubmissionForm({
           <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-end">
             <Link
               href="/citizen/complaints"
-              className="cl-focusable inline-flex min-h-11 items-center justify-center rounded-xl border border-[#E4E6F0] bg-white px-5 py-2.5 text-sm font-semibold text-[#14172B] transition-colors hover:bg-[#F8F9FC]"
+              className="cl-focusable inline-flex min-h-11 items-center justify-center rounded-xl border border-white/[0.08] bg-[#141418] px-5 py-2.5 text-sm font-semibold text-[#FAFAFA] transition-colors hover:bg-[#09090B]"
             >
               Cancel
             </Link>
@@ -794,7 +794,7 @@ export function ComplaintDirectoryView({
               {showCreateButton ? (
                 <Link
                   href="/citizen/complaints/new"
-                  className="cl-focusable inline-flex min-h-10 items-center rounded-xl bg-[#5B45F5] px-4 py-2 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#4C36E0]"
+                  className="cl-focusable inline-flex min-h-10 items-center rounded-xl bg-[#2563EB] px-4 py-2 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#3B82F6]"
                 >
                   + Report New Issue
                 </Link>
@@ -901,11 +901,11 @@ export function ComplaintDirectoryView({
                       if (e.target.checked) setUnassignedOnly(false);
                       setPage(1);
                     }}
-                    className="h-4 w-4 rounded border border-[#D4D7E5] accent-[#5B45F5]"
+                    className="h-4 w-4 rounded border border-[#D4D7E5] accent-[#2563EB]"
                   />
                   <span>Assigned to me</span>
                 </label>
-                <label className="flex cursor-pointer items-center gap-2 font-medium text-[#14172B]">
+                <label className="flex cursor-pointer items-center gap-2 font-medium text-[#FAFAFA]">
                   <input
                     type="checkbox"
                     checked={unassignedOnly}
@@ -914,11 +914,11 @@ export function ComplaintDirectoryView({
                       if (e.target.checked) setAssignedToMe(false);
                       setPage(1);
                     }}
-                    className="h-4 w-4 rounded border border-[#D4D7E5] accent-[#5B45F5]"
+                    className="h-4 w-4 rounded border border-[#D4D7E5] accent-[#2563EB]"
                   />
                   <span>Unassigned only</span>
                 </label>
-                <label className="flex cursor-pointer items-center gap-2 font-medium text-[#14172B]">
+                <label className="flex cursor-pointer items-center gap-2 font-medium text-[#FAFAFA]">
                   <input
                     type="checkbox"
                     checked={escalatedOnly}
@@ -926,7 +926,7 @@ export function ComplaintDirectoryView({
                       setEscalatedOnly(e.target.checked);
                       setPage(1);
                     }}
-                    className="h-4 w-4 rounded border border-[#D4D7E5] accent-[#5B45F5]"
+                    className="h-4 w-4 rounded border border-[#D4D7E5] accent-[#2563EB]"
                   />
                   <span>Escalated only</span>
                 </label>
@@ -938,7 +938,7 @@ export function ComplaintDirectoryView({
           {batchMessage ? (
             <div
               role="status"
-              className="rounded-xl border border-[#BFEBD9] bg-[#ECFDF5] p-3 text-xs font-semibold text-[#087453]"
+              className="rounded-xl border border-[#10B981]/30 bg-[#10B981]/15 p-3 text-xs font-semibold text-[#6EE7B7]"
             >
               {batchMessage}
             </div>
@@ -947,16 +947,16 @@ export function ComplaintDirectoryView({
           {mode !== 'citizen' && selectedIds.length > 0 ? (
             <form
               onSubmit={(e) => void handleBatchAssign(e)}
-              className="space-y-3 rounded-2xl border border-[#D9D1FF] bg-[#EEEBFF]/50 p-4"
+              className="space-y-3 rounded-2xl border border-[#D9D1FF] bg-[#2563EB]/15/50 p-4"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D9D1FF] pb-2">
-                <span className="text-xs font-bold text-[#5B45F5]">
+                <span className="text-xs font-bold text-[#3B82F6]">
                   Batch Assignment • {selectedIds.length} / 20 selected
                 </span>
                 <button
                   type="button"
                   onClick={() => setSelectedIds([])}
-                  className="text-xs font-semibold text-[#5B45F5] hover:underline"
+                  className="text-xs font-semibold text-[#3B82F6] hover:underline"
                 >
                   Clear Selection
                 </button>
@@ -1006,7 +1006,7 @@ export function ComplaintDirectoryView({
                 </div>
               </div>
               {eligibleBatchOfficers.length === 0 && selectedDepartmentIds.length > 1 ? (
-                <p className="rounded-xl border border-[#F3D7A5] bg-[#FFF3DF] px-3 py-2 text-xs font-medium text-[#A66300]">
+                <p className="rounded-xl border border-[#F59E0B]/30 bg-[#F59E0B]/15 px-3 py-2 text-xs font-medium text-[#FCD34D]">
                   Selected complaints span multiple departments without a common assigned officer.
                   Narrow your selection to one department to batch-assign cleanly.
                 </p>
@@ -1030,7 +1030,7 @@ export function ComplaintDirectoryView({
                 showCreateButton ? (
                   <Link
                     href="/citizen/complaints/new"
-                    className="cl-focusable inline-flex min-h-11 items-center rounded-xl bg-[#5B45F5] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#4C36E0]"
+                    className="cl-focusable inline-flex min-h-11 items-center rounded-xl bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#3B82F6]"
                   >
                     Report First Issue
                   </Link>
@@ -1056,25 +1056,25 @@ export function ComplaintDirectoryView({
                   return (
                     <div
                       key={`mobile-${item.complaint.id}`}
-                      className="rounded-2xl border border-[#E4E6F0] bg-white p-4 shadow-xs"
+                      className="rounded-2xl border border-white/[0.08] bg-[#141418] p-4 shadow-xs"
                     >
-                      <div className="flex items-start justify-between gap-2 border-b border-[#E4E6F0] pb-2.5">
-                        <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#5B45F5]">
+                      <div className="flex items-start justify-between gap-2 border-b border-white/[0.08] pb-2.5">
+                        <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#3B82F6]">
                           {canSelect ? (
                             <input
                               type="checkbox"
                               aria-label={`Select ${item.complaint.referenceNumber}`}
                               checked={checked}
                               onChange={() => toggleSelection(item.complaint.id)}
-                              className="h-4 w-4 rounded border border-[#D4D7E5] accent-[#5B45F5]"
+                              className="h-4 w-4 rounded border border-[#D4D7E5] accent-[#2563EB]"
                             />
                           ) : null}
                           <span>{item.complaint.referenceNumber}</span>
                         </div>
                         <Badge variant="neutral">{item.department.code}</Badge>
                       </div>
-                      <div className="mt-2.5 font-bold text-[#14172B]">{item.complaint.title}</div>
-                      <div className="mt-1 text-xs text-[#5B6178]">
+                      <div className="mt-2.5 font-bold text-[#FAFAFA]">{item.complaint.title}</div>
+                      <div className="mt-1 text-xs text-[#A1A1AA]">
                         {item.complaint.location.address ||
                           `${item.complaint.location.latitude.toFixed(4)}, ${item.complaint.location.longitude.toFixed(4)}`}
                       </div>
@@ -1090,13 +1090,13 @@ export function ComplaintDirectoryView({
                           <Badge variant="urgent">ESC L{escalationLevel}</Badge>
                         ) : null}
                       </div>
-                      <div className="mt-3 flex items-center justify-between border-t border-[#E4E6F0] pt-3">
-                        <span className="text-xs font-medium text-[#5B6178]">
+                      <div className="mt-3 flex items-center justify-between border-t border-white/[0.08] pt-3">
+                        <span className="text-xs font-medium text-[#A1A1AA]">
                           {item.currentAssigneeName ?? 'Unassigned'}
                         </span>
                         <Link
                           href={`${detailBasePath}/${item.complaint.id}`}
-                          className="cl-focusable inline-flex min-h-9 items-center rounded-xl bg-[#5B45F5] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#4C36E0]"
+                          className="cl-focusable inline-flex min-h-9 items-center rounded-xl bg-[#2563EB] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#3B82F6]"
                         >
                           View →
                         </Link>
@@ -1144,24 +1144,24 @@ export function ComplaintDirectoryView({
                                   aria-label={`Select ${item.complaint.referenceNumber}`}
                                   checked={checked}
                                   onChange={() => toggleSelection(item.complaint.id)}
-                                  className="h-4 w-4 cursor-pointer rounded border border-[#D4D7E5] accent-[#5B45F5]"
+                                  className="h-4 w-4 cursor-pointer rounded border border-[#D4D7E5] accent-[#2563EB]"
                                 />
                               ) : (
-                                <span className="font-mono text-xs text-[#5B6178]">—</span>
+                                <span className="font-mono text-xs text-[#A1A1AA]">—</span>
                               )}
                             </TableCell>
                           ) : null}
-                          <TableCell className="font-mono text-xs font-bold text-[#5B45F5]">
+                          <TableCell className="font-mono text-xs font-bold text-[#3B82F6]">
                             {item.complaint.referenceNumber}
-                            <div className="mt-0.5 font-sans text-[11px] font-normal text-[#5B6178]">
+                            <div className="mt-0.5 font-sans text-[11px] font-normal text-[#A1A1AA]">
                               {formatDateTime(item.complaint.createdAt)}
                             </div>
                           </TableCell>
                           <TableCell>
-                            <div className="font-semibold text-[#14172B]">
+                            <div className="font-semibold text-[#FAFAFA]">
                               {item.complaint.title}
                             </div>
-                            <div className="text-xs text-[#5B6178]">
+                            <div className="text-xs text-[#A1A1AA]">
                               {item.complaint.location.address ||
                                 `${item.complaint.location.latitude.toFixed(4)}, ${item.complaint.location.longitude.toFixed(4)}`}
                               {item.attachmentCount > 0 ? ` • ${item.attachmentCount} file(s)` : ''}
@@ -1188,20 +1188,20 @@ export function ComplaintDirectoryView({
                               <Badge variant={slaBadgeVariant(slaEval.state)}>
                                 {slaEval.label}
                               </Badge>
-                              <span className="font-mono text-[10px] text-[#5B6178]">
+                              <span className="font-mono text-[10px] text-[#A1A1AA]">
                                 {formatSlaCountdown(slaEval)}
                               </span>
                             </div>
                           </TableCell>
-                          <TableCell className="text-xs font-semibold text-[#14172B]">
+                          <TableCell className="text-xs font-semibold text-[#FAFAFA]">
                             {item.currentAssigneeName ?? (
-                              <span className="font-normal text-[#5B6178]">Unassigned</span>
+                              <span className="font-normal text-[#A1A1AA]">Unassigned</span>
                             )}
                           </TableCell>
                           <TableCell>
                             <Link
                               href={`${detailBasePath}/${item.complaint.id}`}
-                              className="cl-focusable text-xs font-semibold text-[#5B45F5] hover:underline"
+                              className="cl-focusable text-xs font-semibold text-[#3B82F6] hover:underline"
                             >
                               Manage →
                             </Link>
@@ -1213,7 +1213,7 @@ export function ComplaintDirectoryView({
                 </Table>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E4E6F0] pt-4 text-xs font-semibold text-[#5B6178]">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-4 text-xs font-semibold text-[#A1A1AA]">
                 <span>
                   Page {result.page} of {result.totalPages} ({result.total} total)
                 </span>
@@ -1493,7 +1493,7 @@ export function ComplaintDetailWorkbench({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href={backHref}
-          className="cl-focusable inline-flex min-h-10 items-center rounded-xl border border-[#E4E6F0] bg-white px-4 py-2 text-sm font-semibold text-[#14172B] transition-colors hover:bg-[#EEEBFF] hover:text-[#5B45F5]"
+          className="cl-focusable inline-flex min-h-10 items-center rounded-xl border border-white/[0.08] bg-[#141418] px-4 py-2 text-sm font-semibold text-[#FAFAFA] transition-colors hover:bg-[#2563EB]/15 hover:text-[#3B82F6]"
         >
           ← Back to Complaints
         </Link>
@@ -1510,7 +1510,7 @@ export function ComplaintDetailWorkbench({
       {actionMsg ? (
         <div
           role="status"
-          className="rounded-xl border border-[#BFEBD9] bg-[#ECFDF5] p-3.5 text-sm font-semibold text-[#087453]"
+          className="rounded-xl border border-[#10B981]/30 bg-[#10B981]/15 p-3.5 text-sm font-semibold text-[#6EE7B7]"
         >
           {actionMsg}
         </div>
@@ -1518,7 +1518,7 @@ export function ComplaintDetailWorkbench({
 
       <Card>
         <CardHeader>
-          <div className="font-mono text-xs font-semibold text-[#5B45F5]">
+          <div className="font-mono text-xs font-semibold text-[#3B82F6]">
             {complaint.referenceNumber} • Filed {formatDateTime(complaint.createdAt)}
           </div>
           <CardTitle>{complaint.title}</CardTitle>
@@ -1528,12 +1528,12 @@ export function ComplaintDetailWorkbench({
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4 text-sm">
-          <p className="whitespace-pre-wrap leading-relaxed text-[#14172B]">
+          <p className="whitespace-pre-wrap leading-relaxed text-[#FAFAFA]">
             {complaint.description}
           </p>
 
           {escalationLevel > 0 ? (
-            <div className="rounded-xl border border-[#F5C2C4] bg-[#FEECEC] p-3.5 text-xs font-semibold text-[#B4232A]">
+            <div className="rounded-xl border border-[#EF4444]/30 bg-[#EF4444]/15 p-3.5 text-xs font-semibold text-[#FCA5A5]">
               <div>
                 Escalated Level {escalationLevel}/5 •{' '}
                 {complaint.escalatedAt ? formatDateTime(complaint.escalatedAt) : 'Active'}
@@ -1544,33 +1544,33 @@ export function ComplaintDetailWorkbench({
             </div>
           ) : null}
 
-          <div className="grid gap-4 rounded-xl border border-[#E4E6F0] bg-[#F8F9FC] p-4 sm:grid-cols-3">
+          <div className="grid gap-4 rounded-xl border border-white/[0.08] bg-[#09090B] p-4 sm:grid-cols-3">
             <div>
-              <div className="text-xs font-semibold text-[#5B6178]">Location</div>
-              <div className="mt-1 font-semibold text-[#14172B]">
+              <div className="text-xs font-semibold text-[#A1A1AA]">Location</div>
+              <div className="mt-1 font-semibold text-[#FAFAFA]">
                 {complaint.location.address || 'No street address provided'}
               </div>
               {complaint.location.ward ? (
-                <div className="text-xs text-[#5B6178]">{complaint.location.ward}</div>
+                <div className="text-xs text-[#A1A1AA]">{complaint.location.ward}</div>
               ) : null}
-              <div className="mt-1 font-mono text-xs text-[#5B6178]">
+              <div className="mt-1 font-mono text-xs text-[#A1A1AA]">
                 {complaint.location.latitude.toFixed(6)}, {complaint.location.longitude.toFixed(6)}
               </div>
             </div>
             <div>
-              <div className="text-xs font-semibold text-[#5B6178]">Reporter</div>
-              <div className="mt-1 font-semibold text-[#14172B]">{reporter.fullName}</div>
+              <div className="text-xs font-semibold text-[#A1A1AA]">Reporter</div>
+              <div className="mt-1 font-semibold text-[#FAFAFA]">{reporter.fullName}</div>
               {reporter.email ? (
-                <div className="font-mono text-xs break-all text-[#5B6178]">{reporter.email}</div>
+                <div className="font-mono text-xs break-all text-[#A1A1AA]">{reporter.email}</div>
               ) : null}
             </div>
             <div>
-              <div className="text-xs font-semibold text-[#5B6178]">Current Assignee</div>
-              <div className="mt-1 font-semibold text-[#14172B]">
+              <div className="text-xs font-semibold text-[#A1A1AA]">Current Assignee</div>
+              <div className="mt-1 font-semibold text-[#FAFAFA]">
                 {activeAssignment ? activeAssignment.assigneeName : 'Unassigned'}
               </div>
               {activeAssignment ? (
-                <div className="font-mono text-xs text-[#5B6178]">
+                <div className="font-mono text-xs text-[#A1A1AA]">
                   Assigned {formatDateTime(activeAssignment.assignedAt)}
                 </div>
               ) : null}
@@ -1713,7 +1713,7 @@ export function ComplaintDetailWorkbench({
                       />
                     </div>
                     {isMaxLevelUnchanged ? (
-                      <p className="rounded-xl border border-[#F3D7A5] bg-[#FFF3DF] px-3 py-2 text-xs font-medium text-[#A66300]">
+                      <p className="rounded-xl border border-[#F59E0B]/30 bg-[#F59E0B]/15 px-3 py-2 text-xs font-medium text-[#FCD34D]">
                         Maximum escalation level 5/5 reached. Select a different Priority Override
                         to record another escalation.
                       </p>
@@ -1761,29 +1761,29 @@ export function ComplaintDetailWorkbench({
               {attachments.map((att) => (
                 <div
                   key={att.id}
-                  className="space-y-2 rounded-xl border border-[#E4E6F0] bg-[#F8F9FC] p-3.5 text-xs"
+                  className="space-y-2 rounded-xl border border-white/[0.08] bg-[#09090B] p-3.5 text-xs"
                 >
                   {att.mimeType.startsWith('image/') && att.signedDownloadUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={att.signedDownloadUrl}
                       alt={att.caption || att.originalFilename}
-                      className="h-40 w-full rounded-xl border border-[#E4E6F0] object-cover"
+                      className="h-40 w-full rounded-xl border border-white/[0.08] object-cover"
                     />
                   ) : null}
-                  <div className="font-semibold text-[#14172B]">{att.originalFilename}</div>
-                  <div className="font-mono text-[11px] text-[#5B6178]">
+                  <div className="font-semibold text-[#FAFAFA]">{att.originalFilename}</div>
+                  <div className="font-mono text-[11px] text-[#A1A1AA]">
                     {att.mimeType} • {formatBytes(att.sizeBytes)} • By{' '}
                     {att.uploadedByName ?? 'User'}
                   </div>
-                  {att.caption ? <div className="text-[#14172B]">{att.caption}</div> : null}
+                  {att.caption ? <div className="text-[#FAFAFA]">{att.caption}</div> : null}
                   <div className="flex flex-wrap items-center gap-3 pt-1">
                     {att.signedDownloadUrl ? (
                       <a
                         href={att.signedDownloadUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="cl-focusable text-xs font-semibold text-[#5B45F5] hover:underline"
+                        className="cl-focusable text-xs font-semibold text-[#3B82F6] hover:underline"
                       >
                         Open Signed File ↗
                       </a>
@@ -1792,7 +1792,7 @@ export function ComplaintDetailWorkbench({
                       <button
                         type="button"
                         onClick={() => void handleDeleteAttachment(att.id)}
-                        className="cl-focusable cursor-pointer rounded-lg border border-[#F5C2C4] bg-[#FEECEC] px-2.5 py-1 text-xs font-semibold text-[#B4232A] transition-colors hover:bg-[#E5484D] hover:text-white"
+                        className="cl-focusable cursor-pointer rounded-lg border border-[#EF4444]/30 bg-[#EF4444]/15 px-2.5 py-1 text-xs font-semibold text-[#FCA5A5] transition-colors hover:bg-[#E5484D] hover:text-white"
                       >
                         Delete
                       </button>
@@ -1804,8 +1804,8 @@ export function ComplaintDetailWorkbench({
           )}
 
           {detail.canUploadAttachment ? (
-            <div className="space-y-3 rounded-xl border border-[#E4E6F0] bg-[#F8F9FC] p-4">
-              <div className="text-xs font-bold text-[#14172B]">
+            <div className="space-y-3 rounded-xl border border-white/[0.08] bg-[#09090B] p-4">
+              <div className="text-xs font-bold text-[#FAFAFA]">
                 Add Evidence File (JPEG, PNG, WEBP, PDF ≤ 25 MiB)
               </div>
               <div className="flex flex-wrap items-center gap-3">
@@ -1814,17 +1814,17 @@ export function ComplaintDetailWorkbench({
                   value={uploadCaption}
                   onChange={(e) => setUploadCaption(e.target.value)}
                   placeholder="Optional caption"
-                  className="min-h-10 rounded-xl border border-[#E4E6F0] bg-white px-3 text-xs text-[#14172B] focus:border-[#5B45F5] focus:outline-none"
+                  className="min-h-10 rounded-xl border border-white/[0.08] bg-[#141418] px-3 text-xs text-[#FAFAFA] focus:border-[#3B82F6] focus:outline-none"
                 />
                 <input
                   type="file"
                   disabled={uploading}
                   accept={ALLOWED_ATTACHMENT_MIME_TYPES.join(',')}
                   onChange={(e) => void handleUploadAttachment(e.target.files)}
-                  className="min-h-10 cursor-pointer rounded-xl border border-[#E4E6F0] bg-white p-2 text-xs font-medium text-[#14172B]"
+                  className="min-h-10 cursor-pointer rounded-xl border border-white/[0.08] bg-[#141418] p-2 text-xs font-medium text-[#FAFAFA]"
                 />
                 {uploading ? (
-                  <span className="text-xs font-semibold text-[#5B45F5]">Uploading...</span>
+                  <span className="text-xs font-semibold text-[#3B82F6]">Uploading...</span>
                 ) : null}
               </div>
             </div>
@@ -1848,11 +1848,11 @@ export function ComplaintDetailWorkbench({
               return (
                 <div
                   key={entry.id}
-                  className="flex flex-col gap-1 rounded-xl border border-[#E4E6F0] bg-[#F8F9FC] p-3.5 text-xs sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-1 rounded-xl border border-white/[0.08] bg-[#09090B] p-3.5 text-xs sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div>
-                    <div className="flex flex-wrap items-center gap-2 font-bold text-[#14172B]">
-                      <span className="rounded-full bg-[#EEEBFF] px-2 py-0.5 font-mono text-[10px] font-bold text-[#5B45F5]">
+                    <div className="flex flex-wrap items-center gap-2 font-bold text-[#FAFAFA]">
+                      <span className="rounded-full bg-[#2563EB]/15 px-2 py-0.5 font-mono text-[10px] font-bold text-[#3B82F6]">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                       <span>
@@ -1866,23 +1866,23 @@ export function ComplaintDetailWorkbench({
                       </span>
                       {isEscalation &&
                       entry.metadata?.previousPriority !== entry.metadata?.newPriority ? (
-                        <span className="rounded-full bg-[#FEECEC] px-2 py-0.5 text-[10px] font-semibold text-[#B4232A]">
+                        <span className="rounded-full bg-[#EF4444]/15 px-2 py-0.5 text-[10px] font-semibold text-[#FCA5A5]">
                           {String(entry.metadata?.previousPriority)} →{' '}
                           {String(entry.metadata?.newPriority)}
                         </span>
                       ) : null}
                       {isBatch ? (
-                        <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-[#5B6178]">
+                        <span className="rounded-full bg-[#141418] px-2 py-0.5 text-[10px] font-semibold text-[#A1A1AA]">
                           Batch
                         </span>
                       ) : null}
                     </div>
-                    <div className="mt-1 text-[#5B6178]">
+                    <div className="mt-1 text-[#A1A1AA]">
                       By {entry.changedByName} ({entry.changedByRole})
                       {entry.reason ? ` — ${entry.reason}` : ''}
                     </div>
                   </div>
-                  <div className="font-mono text-[11px] font-medium text-[#5B6178]">
+                  <div className="font-mono text-[11px] font-medium text-[#A1A1AA]">
                     {formatDateTime(entry.createdAt)}
                   </div>
                 </div>

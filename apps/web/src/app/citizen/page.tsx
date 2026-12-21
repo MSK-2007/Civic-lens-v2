@@ -62,37 +62,37 @@ export default async function CitizenPortalPage() {
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="grid gap-4 sm:grid-cols-3">
-                  <div className="rounded-xl border border-[#E4E6F0] bg-[#F8F9FC] p-4">
-                    <div className="text-xs font-semibold text-[#5B6178]">Total Submitted</div>
-                    <div className="cl-stat mt-1.5 text-[#14172B]">{totalCount}</div>
+                  <div className="rounded-xl border border-white/[0.08] bg-[#09090B] p-4">
+                    <div className="text-xs font-semibold text-[#A1A1AA]">Total Submitted</div>
+                    <div className="cl-stat mt-1.5 text-[#FAFAFA]">{totalCount}</div>
                   </div>
-                  <div className="rounded-xl border border-[#D9D1FF] bg-[#EEEBFF] p-4">
-                    <div className="text-xs font-semibold text-[#5B45F5]">Active / Open</div>
-                    <div className="cl-stat mt-1.5 text-[#5B45F5]">{openCount}</div>
+                  <div className="rounded-xl border border-[#D9D1FF] bg-[#2563EB]/15 p-4">
+                    <div className="text-xs font-semibold text-[#3B82F6]">Active / Open</div>
+                    <div className="cl-stat mt-1.5 text-[#3B82F6]">{openCount}</div>
                   </div>
-                  <div className="rounded-xl border border-[#BFEBD9] bg-[#ECFDF5] p-4">
-                    <div className="text-xs font-semibold text-[#087453]">Resolved</div>
-                    <div className="cl-stat mt-1.5 text-[#087453]">{resolvedCount}</div>
+                  <div className="rounded-xl border border-[#10B981]/30 bg-[#10B981]/15 p-4">
+                    <div className="text-xs font-semibold text-[#6EE7B7]">Resolved</div>
+                    <div className="cl-stat mt-1.5 text-[#6EE7B7]">{resolvedCount}</div>
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-3 border-t border-[#E4E6F0] pt-5 sm:flex-row sm:flex-wrap">
+                <div className="flex flex-col gap-3 border-t border-white/[0.08] pt-5 sm:flex-row sm:flex-wrap">
                   <Link
                     href="/citizen/complaints/new"
-                    className="cl-focusable inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#5B45F5] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#4C36E0]"
+                    className="cl-focusable inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#3B82F6]"
                   >
                     <span>Report New Issue</span>
                     <span aria-hidden="true">+</span>
                   </Link>
                   <Link
                     href="/citizen/complaints"
-                    className="cl-focusable inline-flex min-h-11 items-center justify-center rounded-xl border border-[#E4E6F0] bg-white px-5 py-2.5 text-sm font-semibold text-[#14172B] transition-colors hover:bg-[#F8F9FC]"
+                    className="cl-focusable inline-flex min-h-11 items-center justify-center rounded-xl border border-white/[0.08] bg-[#141418] px-5 py-2.5 text-sm font-semibold text-[#FAFAFA] transition-colors hover:bg-[#09090B]"
                   >
                     View My Complaints →
                   </Link>
                   <Link
                     href="/profile"
-                    className="cl-focusable inline-flex min-h-11 items-center justify-center rounded-xl bg-[#F8F9FC] px-5 py-2.5 text-sm font-semibold text-[#14172B] transition-colors hover:bg-[#EEEBFF] hover:text-[#5B45F5]"
+                    className="cl-focusable inline-flex min-h-11 items-center justify-center rounded-xl bg-[#09090B] px-5 py-2.5 text-sm font-semibold text-[#FAFAFA] transition-colors hover:bg-[#2563EB]/15 hover:text-[#3B82F6]"
                   >
                     Manage Profile
                   </Link>
@@ -108,16 +108,16 @@ export default async function CitizenPortalPage() {
                 <CardDescription>Simple, transparent tracking</CardDescription>
               </CardHeader>
               <CardContent className="space-y-3 text-xs leading-relaxed">
-                <div className="rounded-xl border border-[#E4E6F0] bg-[#F8F9FC] p-3.5">
-                  <div className="font-semibold text-[#5B45F5]">1. Unique Reference Number</div>
-                  <p className="mt-1 text-[#5B6178]">
+                <div className="rounded-xl border border-white/[0.08] bg-[#09090B] p-3.5">
+                  <div className="font-semibold text-[#3B82F6]">1. Unique Reference Number</div>
+                  <p className="mt-1 text-[#A1A1AA]">
                     Every report receives a unique reference code and a target department SLA
                     deadline.
                   </p>
                 </div>
-                <div className="rounded-xl border border-[#E4E6F0] bg-[#F8F9FC] p-3.5">
-                  <div className="font-semibold text-[#5B45F5]">2. Private Evidence Storage</div>
-                  <p className="mt-1 text-[#5B6178]">
+                <div className="rounded-xl border border-white/[0.08] bg-[#09090B] p-3.5">
+                  <div className="font-semibold text-[#3B82F6]">2. Private Evidence Storage</div>
+                  <p className="mt-1 text-[#A1A1AA]">
                     Photos and PDFs are stored privately and shared only with you and authorized
                     department staff.
                   </p>
@@ -137,19 +137,19 @@ export default async function CitizenPortalPage() {
             {DEPARTMENT_SEED_DATA.map((dept) => (
               <div
                 key={dept.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#E4E6F0] bg-white p-5 shadow-xs"
+                className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#141418] p-5 shadow-xs"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-full bg-[#EEEBFF] px-2.5 py-0.5 text-xs font-semibold text-[#5B45F5]">
+                    <span className="rounded-full bg-[#2563EB]/15 px-2.5 py-0.5 text-xs font-semibold text-[#3B82F6]">
                       {dept.code}
                     </span>
-                    <span className="rounded-full bg-[#F8F9FC] px-2.5 py-0.5 text-xs font-semibold text-[#5B6178]">
+                    <span className="rounded-full bg-[#09090B] px-2.5 py-0.5 text-xs font-semibold text-[#A1A1AA]">
                       {dept.slaTargetHours}h SLA
                     </span>
                   </div>
-                  <div className="mt-3 text-base font-bold text-[#14172B]">{dept.name}</div>
-                  <p className="mt-1 text-xs leading-relaxed text-[#5B6178]">{dept.description}</p>
+                  <div className="mt-3 text-base font-bold text-[#FAFAFA]">{dept.name}</div>
+                  <p className="mt-1 text-xs leading-relaxed text-[#A1A1AA]">{dept.description}</p>
                 </div>
               </div>
             ))}

@@ -3,9 +3,9 @@ import { cn } from '../utils/cn.js';
 
 export function Table({ className, ...props }: React.TableHTMLAttributes<HTMLTableElement>) {
   return (
-    <div className="w-full overflow-x-auto rounded-2xl border border-[#E4E6F0] bg-white shadow-xs">
+    <div className="w-full overflow-x-auto rounded-2xl border border-white/[0.08] bg-[#141418]">
       <table
-        className={cn('w-full border-collapse text-left text-sm text-[#14172B]', className)}
+        className={cn('w-full border-collapse text-left text-sm text-[#FAFAFA]', className)}
         {...props}
       />
     </div>
@@ -18,24 +18,27 @@ export function TableHeader({
 }: React.HTMLAttributes<HTMLTableSectionElement>) {
   return (
     <thead
-      className={cn('border-b border-[#E4E6F0] bg-[#F8F9FC] text-[#5B6178]', className)}
+      className={cn('border-b border-white/[0.08] bg-[#111114] text-[#A1A1AA]', className)}
       {...props}
     />
   );
 }
 
 export function TableBody({ className, ...props }: React.HTMLAttributes<HTMLTableSectionElement>) {
-  return <tbody className={cn('divide-y divide-[#E4E6F0] bg-white', className)} {...props} />;
+  return <tbody className={cn('divide-y divide-white/[0.06] bg-[#141418]', className)} {...props} />;
 }
 
 export function TableRow({ className, ...props }: React.HTMLAttributes<HTMLTableRowElement>) {
-  return <tr className={cn('transition-colors hover:bg-[#F8F9FC]/90', className)} {...props} />;
+  return <tr className={cn('transition-colors hover:bg-[#1C1C22]', className)} {...props} />;
 }
 
 export function TableHead({ className, ...props }: React.ThHTMLAttributes<HTMLTableCellElement>) {
   return (
     <th
-      className={cn('px-4 py-3 text-xs font-semibold tracking-wide text-[#5B6178]', className)}
+      className={cn(
+        'px-4 py-3 font-mono text-[11px] font-semibold tracking-[0.06em] text-[#71717A] uppercase',
+        className,
+      )}
       {...props}
     />
   );

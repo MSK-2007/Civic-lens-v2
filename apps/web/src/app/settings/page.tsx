@@ -39,21 +39,21 @@ export default async function SettingsPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-5 text-sm">
-          <div className="rounded-xl border border-[#E4E6F0] bg-[#F8F9FC] p-4">
-            <div className="text-xs font-semibold text-[#5B6178]">Email Address</div>
-            <div className="mt-1 font-semibold text-[#14172B]">{session.user.email}</div>
+          <div className="rounded-xl border border-white/[0.08] bg-[#09090B] p-4">
+            <div className="text-xs font-semibold text-[#A1A1AA]">Email Address</div>
+            <div className="mt-1 font-semibold text-[#FAFAFA]">{session.user.email}</div>
           </div>
 
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link
               href="/profile"
-              className="cl-focusable inline-flex min-h-11 items-center justify-center rounded-xl bg-[#5B45F5] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#4C36E0]"
+              className="cl-focusable inline-flex min-h-11 items-center justify-center rounded-xl bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#3B82F6]"
             >
               Edit Profile Details →
             </Link>
             <Link
               href="/forgot-password"
-              className="cl-focusable inline-flex min-h-11 items-center justify-center rounded-xl border border-[#E4E6F0] bg-white px-5 py-2.5 text-sm font-semibold text-[#14172B] transition-colors hover:bg-[#F8F9FC]"
+              className="cl-focusable inline-flex min-h-11 items-center justify-center rounded-xl border border-white/[0.08] bg-[#141418] px-5 py-2.5 text-sm font-semibold text-[#FAFAFA] transition-colors hover:bg-[#09090B]"
             >
               Reset Password via Email
             </Link>

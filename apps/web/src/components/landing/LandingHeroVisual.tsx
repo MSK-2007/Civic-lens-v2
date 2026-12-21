@@ -25,7 +25,7 @@ const DEFAULT_MARKER: MapIssueMarker = {
   progressPct: 66,
   x: 34,
   y: 38,
-  color: '#5B45F5',
+  color: '#3B82F6',
 };
 
 const MAP_MARKERS: readonly MapIssueMarker[] = [
@@ -40,7 +40,7 @@ const MAP_MARKERS: readonly MapIssueMarker[] = [
     progressPct: 100,
     x: 68,
     y: 62,
-    color: '#12B886',
+    color: '#10B981',
   },
   {
     id: 'electricity',
@@ -52,7 +52,7 @@ const MAP_MARKERS: readonly MapIssueMarker[] = [
     progressPct: 33,
     x: 24,
     y: 68,
-    color: '#5B45F5',
+    color: '#3B82F6',
   },
   {
     id: 'traffic',
@@ -64,7 +64,7 @@ const MAP_MARKERS: readonly MapIssueMarker[] = [
     progressPct: 66,
     x: 56,
     y: 30,
-    color: '#5B45F5',
+    color: '#3B82F6',
   },
   {
     id: 'waste',
@@ -76,7 +76,7 @@ const MAP_MARKERS: readonly MapIssueMarker[] = [
     progressPct: 100,
     x: 78,
     y: 36,
-    color: '#12B886',
+    color: '#10B981',
   },
 ] as const;
 
@@ -87,19 +87,19 @@ const STAGE_STYLES: Record<
   { pill: string; dot: string; bar: string }
 > = {
   Reported: {
-    pill: 'bg-[#EEEBFF] text-[#4C36E0] border-[#D9D1FF]',
-    dot: 'bg-[#5B45F5]',
-    bar: 'bg-[#5B45F5]',
+    pill: 'bg-[#2563EB]/15 text-[#93C5FD] border-[#D9D1FF]',
+    dot: 'bg-[#2563EB]',
+    bar: 'bg-[#2563EB]',
   },
   'In Progress': {
-    pill: 'bg-[#F0EEFF] text-[#5B45F5] border-[#D5CDFF]',
-    dot: 'bg-[#5B45F5]',
-    bar: 'bg-gradient-to-r from-[#5B45F5] to-[#7F70FF]',
+    pill: 'bg-[#F0EEFF] text-[#3B82F6] border-[#D5CDFF]',
+    dot: 'bg-[#2563EB]',
+    bar: 'bg-gradient-to-r from-[#3B82F6] to-[#7F70FF]',
   },
   Resolved: {
-    pill: 'bg-[#ECFDF5] text-[#087453] border-[#B7EFD8]',
-    dot: 'bg-[#12B886]',
-    bar: 'bg-[#12B886]',
+    pill: 'bg-[#10B981]/15 text-[#6EE7B7] border-[#B7EFD8]',
+    dot: 'bg-[#10B981]',
+    bar: 'bg-[#10B981]',
   },
 };
 
@@ -113,22 +113,22 @@ export function LandingHeroVisual() {
       {/* Soft glow behind the map stage */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-6 -z-10 rounded-[44px] bg-gradient-to-tr from-[#5B45F5]/14 via-[#8F80FF]/8 to-[#12B886]/8 blur-3xl"
+        className="pointer-events-none absolute -inset-6 -z-10 rounded-[44px] bg-gradient-to-tr from-[#3B82F6]/14 via-[#8F80FF]/8 to-[#10B981]/8 blur-3xl"
       />
 
       {/* Layered decorative offset frame */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-6 -bottom-3 top-6 -z-10 rounded-[28px] border border-[#5B45F5]/10 bg-[#EEEBFF]/50"
+        className="pointer-events-none absolute inset-x-6 -bottom-3 top-6 -z-10 rounded-[28px] border border-[#3B82F6]/10 bg-[#2563EB]/15/50"
       />
 
       {/* Outer glass shell */}
-      <div className="relative rounded-[28px] border border-[#14172B]/10 bg-[#FFFFFF]/90 p-2.5 shadow-[0_32px_72px_-24px_rgba(20,23,43,0.2),0_4px_16px_-4px_rgba(91,69,245,0.08)] backdrop-blur-xl sm:p-3">
+      <div className="relative rounded-[28px] border border-white/[0.1] bg-[#141418]/90 p-2.5 shadow-[0_32px_72px_-24px_rgba(20,23,43,0.2),0_4px_16px_-4px_rgba(91,69,245,0.08)] backdrop-blur-xl sm:p-3">
         {/* Subtle top application bar */}
         <div className="flex items-center justify-between gap-3 px-2.5 pt-1 pb-2.5">
           <div className="flex items-center gap-2">
-            <span className="inline-flex h-2 w-2 rounded-full bg-[#12B886] shadow-[0_0_0_3px_rgba(18,184,134,0.18)]" />
-            <span className="text-[11px] font-semibold tracking-[0.04em] text-[#14172B] uppercase">
+            <span className="inline-flex h-2 w-2 rounded-full bg-[#10B981] shadow-[0_0_0_3px_rgba(18,184,134,0.18)]" />
+            <span className="text-[11px] font-semibold tracking-[0.04em] text-[#FAFAFA] uppercase">
               Civic Operations Map
             </span>
           </div>
@@ -144,8 +144,8 @@ export function LandingHeroVisual() {
                   onClick={() => setActiveId(id)}
                   className={`cl-focusable rounded-full px-2.5 py-1 text-[10px] font-semibold transition-colors ${
                     isSelected
-                      ? 'bg-[#14172B] text-[#FFFFFF]'
-                      : 'bg-[#F4F5FA] text-[#5B6178] hover:bg-[#EEEBFF] hover:text-[#5B45F5]'
+                      ? 'bg-[#09090B] text-[#FFFFFF]'
+                      : 'bg-[#F4F5FA] text-[#A1A1AA] hover:bg-[#2563EB]/15 hover:text-[#3B82F6]'
                   }`}
                 >
                   {marker.category}
@@ -156,7 +156,7 @@ export function LandingHeroVisual() {
         </div>
 
         {/* Interactive stylized city map */}
-        <div className="cl-map-surface relative aspect-[16/11] w-full overflow-hidden rounded-[20px] border border-[#14172B]/8 sm:aspect-[16/10]">
+        <div className="cl-map-surface relative aspect-[16/11] w-full overflow-hidden rounded-[20px] border border-white/[0.08] sm:aspect-[16/10]">
           {/* Cartographic SVG layer */}
           <svg
             viewBox="0 0 800 500"
@@ -180,7 +180,7 @@ export function LandingHeroVisual() {
                 <path
                   d="M 40 0 L 0 0 0 40"
                   fill="none"
-                  stroke="#14172B"
+                  stroke="#09090B"
                   strokeOpacity="0.035"
                   strokeWidth="1"
                 />
@@ -342,9 +342,9 @@ export function LandingHeroVisual() {
               cx={DISPATCH_HUB.x * 8}
               cy={DISPATCH_HUB.y * 5}
               r="116"
-              fill="#5B45F5"
+              fill="#3B82F6"
               fillOpacity="0.035"
-              stroke="#5B45F5"
+              stroke="#3B82F6"
               strokeOpacity="0.14"
               strokeDasharray="4 6"
             />
@@ -352,7 +352,7 @@ export function LandingHeroVisual() {
               cx={DISPATCH_HUB.x * 8}
               cy={DISPATCH_HUB.y * 5}
               r="58"
-              fill="#5B45F5"
+              fill="#3B82F6"
               fillOpacity="0.045"
             />
 
@@ -369,7 +369,7 @@ export function LandingHeroVisual() {
                 <path
                   key={marker.id}
                   d={`M ${mx} ${my} Q ${cx} ${cy} ${hx} ${hy}`}
-                  stroke={isSelected ? marker.color : '#5B45F5'}
+                  stroke={isSelected ? marker.color : '#3B82F6'}
                   strokeOpacity={isSelected ? 0.72 : 0.24}
                   strokeWidth={isSelected ? 2.25 : 1.25}
                   strokeDasharray="5 5"
@@ -392,8 +392,8 @@ export function LandingHeroVisual() {
             className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2"
             style={{ left: `${DISPATCH_HUB.x}%`, top: `${DISPATCH_HUB.y}%` }}
           >
-            <span className="cl-animate-pin-pulse absolute -inset-3 rounded-full bg-[#5B45F5]/20" />
-            <div className="relative flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#FFFFFF] bg-[#14172B] shadow-[0_8px_20px_-4px_rgba(20,23,43,0.45)]">
+            <span className="cl-animate-pin-pulse absolute -inset-3 rounded-full bg-[#2563EB]/20" />
+            <div className="relative flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#FFFFFF] bg-[#09090B] shadow-[0_8px_20px_-4px_rgba(20,23,43,0.45)]">
               <span className="h-2.5 w-2.5 rounded-full bg-[#7C6BFF]" />
             </div>
           </div>
@@ -417,20 +417,20 @@ export function LandingHeroVisual() {
                   <span
                     aria-hidden="true"
                     className={`cl-animate-pin-pulse absolute inset-0 rounded-full ${
-                      isResolved ? 'bg-[#12B886]/35' : 'bg-[#5B45F5]/30'
+                      isResolved ? 'bg-[#10B981]/35' : 'bg-[#2563EB]/30'
                     }`}
                   />
                 ) : null}
                 <span
                   className={`relative flex items-center justify-center rounded-full border-2 border-[#FFFFFF] shadow-[0_6px_16px_-3px_rgba(20,23,43,0.3)] transition-all duration-200 ${
                     isSelected ? 'h-5 w-5 scale-110' : 'h-3.5 w-3.5'
-                  } ${isResolved ? 'bg-[#12B886]' : 'bg-[#5B45F5]'}`}
+                  } ${isResolved ? 'bg-[#10B981]' : 'bg-[#2563EB]'}`}
                 >
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#FFFFFF]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#141418]" />
                 </span>
                 {/* Compact marker tooltip chip on desktop */}
                 <span
-                  className={`pointer-events-none absolute top-full left-1/2 mt-1.5 hidden -translate-x-1/2 whitespace-nowrap rounded-lg border border-[#14172B]/8 bg-[#FFFFFF]/95 px-2 py-0.5 text-[10px] font-semibold text-[#14172B] shadow-sm backdrop-blur transition-all duration-200 sm:block ${
+                  className={`pointer-events-none absolute top-full left-1/2 mt-1.5 hidden -translate-x-1/2 whitespace-nowrap rounded-lg border border-white/[0.08] bg-[#141418]/95 px-2 py-0.5 text-[10px] font-semibold text-[#FAFAFA] shadow-sm backdrop-blur transition-all duration-200 sm:block ${
                     isSelected
                       ? 'translate-y-0 opacity-100'
                       : '-translate-y-1 opacity-0 group-hover:translate-y-0 group-hover:opacity-100'
@@ -443,8 +443,8 @@ export function LandingHeroVisual() {
           })}
 
           {/* Top-left floating mini status chip */}
-          <div className="cl-animate-float-slow pointer-events-none absolute top-3 left-3 hidden items-center gap-2 rounded-xl border border-[#14172B]/8 bg-[#FFFFFF]/92 px-3 py-2 shadow-[0_12px_28px_-12px_rgba(20,23,43,0.22)] backdrop-blur-md sm:flex">
-            <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#EEEBFF] text-[#5B45F5]">
+          <div className="cl-animate-float-slow pointer-events-none absolute top-3 left-3 hidden items-center gap-2 rounded-xl border border-white/[0.08] bg-[#141418]/92 px-3 py-2 shadow-[0_12px_28px_-12px_rgba(20,23,43,0.22)] backdrop-blur-md sm:flex">
+            <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#2563EB]/15 text-[#3B82F6]">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path
                   d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z"
@@ -457,20 +457,20 @@ export function LandingHeroVisual() {
               </svg>
             </span>
             <div className="leading-tight">
-              <div className="text-[10px] font-semibold text-[#7C8299]">Citizen Report</div>
-              <div className="text-[11px] font-bold text-[#14172B]">Auto-routed to queue</div>
+              <div className="text-[10px] font-semibold text-[#71717A]">Citizen Report</div>
+              <div className="text-[11px] font-bold text-[#FAFAFA]">Auto-routed to queue</div>
             </div>
           </div>
 
           {/* Top-right floating routing chip */}
-          <div className="cl-animate-float-alt pointer-events-none absolute top-3 right-3 hidden items-center gap-2 rounded-full border border-[#B7EFD8] bg-[#ECFDF5]/95 px-3 py-1.5 shadow-[0_10px_24px_-12px_rgba(18,184,134,0.35)] backdrop-blur-md lg:flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#12B886]" />
-            <span className="text-[10px] font-semibold text-[#087453]">Connected departments</span>
+          <div className="cl-animate-float-alt pointer-events-none absolute top-3 right-3 hidden items-center gap-2 rounded-full border border-[#B7EFD8] bg-[#10B981]/15/95 px-3 py-1.5 shadow-[0_10px_24px_-12px_rgba(18,184,134,0.35)] backdrop-blur-md lg:flex">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
+            <span className="text-[10px] font-semibold text-[#6EE7B7]">Connected departments</span>
           </div>
         </div>
 
         {/* Floating / overlapping issue-tracking panel */}
-        <div className="relative z-10 mx-2 -mt-6 rounded-2xl border border-[#14172B]/10 bg-[#FFFFFF]/95 p-4 shadow-[0_20px_48px_-16px_rgba(20,23,43,0.22)] backdrop-blur-xl sm:mx-4 sm:-mt-10 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-5">
+        <div className="relative z-10 mx-2 -mt-6 rounded-2xl border border-white/[0.1] bg-[#141418]/95 p-4 shadow-[0_20px_48px_-16px_rgba(20,23,43,0.22)] backdrop-blur-xl sm:mx-4 sm:-mt-10 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-5">
           <div className="min-w-0 flex-1 space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
               <span
@@ -479,29 +479,29 @@ export function LandingHeroVisual() {
                 <span className={`h-1.5 w-1.5 rounded-full ${stageStyle.dot}`} />
                 {activeIssue.stage}
               </span>
-              <span className="text-[11px] font-medium text-[#7C8299]">
+              <span className="text-[11px] font-medium text-[#71717A]">
                 {activeIssue.department}
               </span>
             </div>
-            <div className="truncate text-sm font-bold tracking-[-0.01em] text-[#14172B] sm:text-[15px]">
+            <div className="truncate text-sm font-bold tracking-[-0.01em] text-[#FAFAFA] sm:text-[15px]">
               {activeIssue.label}
             </div>
-            <div className="truncate text-xs text-[#5B6178]">{activeIssue.location}</div>
+            <div className="truncate text-xs text-[#A1A1AA]">{activeIssue.location}</div>
           </div>
 
           <div className="mt-3.5 shrink-0 sm:mt-0 sm:w-52">
-            <div className="flex items-center justify-between text-[10px] font-semibold text-[#7C8299]">
-              <span className="text-[#14172B]">Reported</span>
+            <div className="flex items-center justify-between text-[10px] font-semibold text-[#71717A]">
+              <span className="text-[#FAFAFA]">Reported</span>
               <span
                 className={
                   activeIssue.stage === 'In Progress' || activeIssue.stage === 'Resolved'
-                    ? 'text-[#14172B]'
+                    ? 'text-[#FAFAFA]'
                     : undefined
                 }
               >
                 In Progress
               </span>
-              <span className={activeIssue.stage === 'Resolved' ? 'text-[#087453]' : undefined}>
+              <span className={activeIssue.stage === 'Resolved' ? 'text-[#6EE7B7]' : undefined}>
                 Resolved
               </span>
             </div>
@@ -511,7 +511,7 @@ export function LandingHeroVisual() {
                 style={{ width: `${activeIssue.progressPct}%` }}
               />
             </div>
-            <div className="mt-2 text-[10px] font-medium text-[#7C8299]">
+            <div className="mt-2 text-[10px] font-medium text-[#71717A]">
               Select a map marker to preview tracking
             </div>
           </div>

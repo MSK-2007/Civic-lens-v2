@@ -27,15 +27,14 @@ export function AboutHeader() {
 
   return (
     <>
-      {/* Mobile Navigation (< md) — reuses unmodified shared StaggeredMenu via landing wrapper */}
       <div className="cl-landing-mobile-nav sticky top-0 z-40 md:hidden">
         <StaggeredMenu
           position="right"
-          colors={['#5B45F5', '#8C7DFF', '#14172B']}
-          accentColor="#5B45F5"
+          colors={['#2563EB', '#3B82F6', '#09090B']}
+          accentColor="#2563EB"
           brandTag="CL"
           brandTitle="CivicLens"
-          menuButtonColor="#14172B"
+          menuButtonColor="#FAFAFA"
           openMenuButtonColor="#FFFFFF"
           displaySocials={false}
           displayItemNumbering={false}
@@ -51,12 +50,11 @@ export function AboutHeader() {
         />
       </div>
 
-      {/* Desktop Navigation (>= md) */}
       <header
         className={`sticky top-0 z-40 hidden transition-all duration-200 md:block ${
           scrolled
-            ? 'border-b border-[#14172B]/8 bg-[#FFFFFF]/85 shadow-[0_8px_30px_-20px_rgba(20,23,43,0.18)] backdrop-blur-xl'
-            : 'border-b border-transparent bg-[#F8F9FC]/70 backdrop-blur-md'
+            ? 'border-b border-white/[0.08] bg-[#09090B]/90 shadow-[0_12px_40px_-20px_rgba(0,0,0,0.85)] backdrop-blur-xl'
+            : 'border-b border-white/[0.05] bg-[#09090B]/70 backdrop-blur-md'
         }`}
       >
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-6 px-6 lg:px-10">
@@ -68,20 +66,20 @@ export function AboutHeader() {
               size={32}
               className="transition-transform duration-200 group-hover:scale-[1.04]"
             />
-            <span className="text-[17px] font-bold tracking-[-0.02em] text-[#14172B]">
+            <span className="font-display text-[17px] font-bold tracking-[-0.02em] text-[#FAFAFA]">
               CivicLens
             </span>
           </Link>
 
           <nav
             aria-label="Primary Navigation"
-            className="flex items-center gap-1 rounded-full border border-[#14172B]/6 bg-[#FFFFFF]/75 p-1 shadow-[0_1px_2px_rgba(20,23,43,0.03)]"
+            className="flex items-center gap-1 rounded-full border border-white/[0.08] bg-[#111114]/90 p-1"
           >
             {DESKTOP_SECTION_LINKS.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="cl-focusable rounded-full px-3.5 py-1.5 text-[13px] font-medium text-[#5B6178] transition-colors duration-150 hover:bg-[#F4F2FF] hover:text-[#14172B]"
+                className="cl-focusable rounded-full px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.04em] text-[#A1A1AA] transition-colors duration-150 hover:bg-white/[0.06] hover:text-[#FAFAFA]"
               >
                 {item.label}
               </Link>
@@ -89,7 +87,7 @@ export function AboutHeader() {
             <Link
               href="/about"
               aria-current="page"
-              className="cl-focusable rounded-full bg-[#EEEBFF] px-3.5 py-1.5 text-[13px] font-semibold text-[#4C36E0] transition-colors duration-150"
+              className="cl-focusable rounded-full bg-white/[0.1] px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-[0.04em] text-[#FAFAFA] transition-colors duration-150"
             >
               About Us
             </Link>
@@ -98,13 +96,13 @@ export function AboutHeader() {
           <div className="flex shrink-0 items-center gap-2.5">
             <Link
               href="/login"
-              className="cl-focusable inline-flex h-10 items-center rounded-xl px-4 text-[13px] font-semibold text-[#14172B] transition-colors duration-150 hover:bg-[#EEEBFF] hover:text-[#5B45F5]"
+              className="cl-focusable inline-flex h-10 items-center rounded-xl border border-white/[0.1] bg-[#141418] px-4 text-[13px] font-semibold text-[#FAFAFA] transition-colors duration-150 hover:border-white/30 hover:bg-[#1C1C22]"
             >
               Sign In
             </Link>
             <Link
               href="/register"
-              className="cl-focusable inline-flex h-10 items-center rounded-xl bg-[#14172B] px-4 text-[13px] font-semibold text-[#FFFFFF] shadow-[0_1px_2px_rgba(20,23,43,0.12),0_6px_16px_-8px_rgba(20,23,43,0.4)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#5B45F5]"
+              className="cl-focusable inline-flex h-10 items-center rounded-xl bg-[#FFFFFF] px-4 text-[13px] font-semibold text-[#09090B] shadow-[0_0_20px_rgba(255,255,255,0.14)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#E4E4E7]"
             >
               Register
             </Link>
@@ -114,4 +112,3 @@ export function AboutHeader() {
     </>
   );
 }
-

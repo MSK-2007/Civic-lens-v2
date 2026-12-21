@@ -94,21 +94,21 @@ export default async function AdminPortalPage() {
         />
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-2xl border border-[#E4E6F0] bg-white p-5 shadow-xs">
-            <div className="text-xs font-semibold text-[#5B6178]">Total Complaints</div>
-            <div className="cl-stat mt-1.5 text-[#14172B]">{totalComplaints}</div>
+          <div className="rounded-2xl border border-white/[0.08] bg-[#141418] p-5 shadow-xs">
+            <div className="text-xs font-semibold text-[#A1A1AA]">Total Complaints</div>
+            <div className="cl-stat mt-1.5 text-[#FAFAFA]">{totalComplaints}</div>
           </div>
-          <div className="rounded-2xl border border-[#E4E6F0] bg-[#EAF0FF] p-5 shadow-xs">
-            <div className="text-xs font-semibold text-[#235DC2]">Open Unassigned</div>
-            <div className="cl-stat mt-1.5 text-[#235DC2]">{unassignedCount}</div>
+          <div className="rounded-2xl border border-white/[0.08] bg-[#2563EB]/15 p-5 shadow-xs">
+            <div className="text-xs font-semibold text-[#93C5FD]">Open Unassigned</div>
+            <div className="cl-stat mt-1.5 text-[#93C5FD]">{unassignedCount}</div>
           </div>
-          <div className="rounded-2xl border border-[#E4E6F0] bg-[#FFF3DF] p-5 shadow-xs">
-            <div className="text-xs font-semibold text-[#A66300]">Active Escalated</div>
-            <div className="cl-stat mt-1.5 text-[#A66300]">{escalatedCount}</div>
+          <div className="rounded-2xl border border-white/[0.08] bg-[#F59E0B]/15 p-5 shadow-xs">
+            <div className="text-xs font-semibold text-[#FCD34D]">Active Escalated</div>
+            <div className="cl-stat mt-1.5 text-[#FCD34D]">{escalatedCount}</div>
           </div>
-          <div className="rounded-2xl border border-[#F5C2C4] bg-[#FEECEC] p-5 shadow-xs">
-            <div className="text-xs font-semibold text-[#B4232A]">SLA Breached</div>
-            <div className="cl-stat mt-1.5 text-[#B4232A]">{overdueCount}</div>
+          <div className="rounded-2xl border border-[#EF4444]/30 bg-[#EF4444]/15 p-5 shadow-xs">
+            <div className="text-xs font-semibold text-[#FCA5A5]">SLA Breached</div>
+            <div className="cl-stat mt-1.5 text-[#FCA5A5]">{overdueCount}</div>
           </div>
         </div>
 
@@ -124,14 +124,14 @@ export default async function AdminPortalPage() {
               {adminModules.map((mod) => (
                 <div
                   key={mod.href}
-                  className="flex flex-col justify-between rounded-2xl border border-[#E4E6F0] bg-[#F8F9FC]/60 p-5 transition-colors hover:bg-white hover:shadow-xs"
+                  className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#09090B]/60 p-5 transition-colors hover:bg-[#141418] hover:shadow-xs"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-base font-bold text-[#14172B]">{mod.title}</h3>
+                      <h3 className="text-base font-bold text-[#FAFAFA]">{mod.title}</h3>
                       {mod.highlight ? <Badge variant="purple">Core</Badge> : null}
                     </div>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#5B6178]">
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#A1A1AA]">
                       {mod.description}
                     </p>
                   </div>
@@ -139,8 +139,8 @@ export default async function AdminPortalPage() {
                     href={mod.href}
                     className={`cl-focusable mt-4 inline-flex min-h-10 items-center justify-between rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
                       mod.highlight
-                        ? 'bg-[#5B45F5] text-white hover:bg-[#4C36E0]'
-                        : 'border border-[#E4E6F0] bg-white text-[#14172B] hover:bg-[#EEEBFF] hover:text-[#5B45F5]'
+                        ? 'bg-[#2563EB] text-white hover:bg-[#3B82F6]'
+                        : 'border border-white/[0.08] bg-[#141418] text-[#FAFAFA] hover:bg-[#2563EB]/15 hover:text-[#3B82F6]'
                     }`}
                   >
                     <span>{mod.cta}</span>

@@ -3,7 +3,7 @@
 @source "../../../../packages/design-system/src";
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 html {
@@ -12,11 +12,11 @@ html {
 
 html,
 body {
-  background-color: #f8f9fc;
-  color: #14172b;
+  background-color: #09090b;
+  color: #fafafa;
   font-family:
-    var(--font-inter),
-    Inter,
+    var(--font-sans),
+    'Plus Jakarta Sans',
     -apple-system,
     BlinkMacSystemFont,
     'Segoe UI',
@@ -25,92 +25,103 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.font-display {
+  font-family: var(--font-display), 'Syne', sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-mono), 'JetBrains Mono', ui-monospace, monospace;
+}
+
 .cl-display {
+  font-family: var(--font-display), 'Syne', sans-serif;
   font-size: clamp(2.1rem, 4.5vw, 3.75rem);
   font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
 }
 
 .cl-stat {
+  font-family: var(--font-display), 'Syne', sans-serif;
   font-size: clamp(1.75rem, 2.8vw, 2.5rem);
   font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
 }
 
 .cl-label {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: #5b6178;
+  font-family: var(--font-mono), 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #71717a;
 }
 
 .cl-focusable:focus-visible {
-  outline: 2px solid #5b45f5;
+  outline: 2px solid #3b82f6;
   outline-offset: 2px;
 }
 
-/* Landing page scoped visual utilities & subtle animations */
 .cl-hero-grid {
   background-image:
-    linear-gradient(to right, rgba(20, 23, 43, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(20, 23, 43, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse 88% 72% at 50% 34%, #000 42%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 88% 72% at 50% 34%, #000 42%, transparent 100%);
 }
 
 .cl-dot-matrix {
-  background-image: radial-gradient(rgba(91, 69, 245, 0.14) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
   background-size: 20px 20px;
 }
 
 .cl-map-surface {
-  background-color: #f4f6fb;
+  background-color: #111114;
   background-image:
-    radial-gradient(circle at 22% 18%, rgba(91, 69, 245, 0.08), transparent 44%),
-    radial-gradient(circle at 82% 76%, rgba(18, 184, 134, 0.06), transparent 42%);
+    radial-gradient(circle at 22% 18%, rgba(37, 99, 235, 0.14), transparent 46%),
+    radial-gradient(circle at 82% 76%, rgba(16, 185, 129, 0.1), transparent 44%);
 }
 
 .cl-landing-mobile-nav .staggered-menu-header {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(20, 23, 43, 0.08);
+  background: rgba(9, 9, 11, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .cl-landing-mobile-nav .sm-toggle {
-  background: #eeebff;
-  border-color: #d9d1ff;
-  color: #14172b !important;
+  background: #141418;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #fafafa !important;
 }
 
 .cl-landing-mobile-nav .sm-toggle:hover {
-  background: #5b45f5;
-  border-color: #5b45f5;
-  color: #ffffff !important;
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #09090b !important;
 }
 
 .cl-landing-mobile-nav .staggered-menu-wrapper[data-open] .staggered-menu-header {
-  background: #14172b;
-  border-bottom-color: rgba(255, 255, 255, 0.1);
+  background: #09090b;
+  border-bottom-color: rgba(255, 255, 255, 0.12);
 }
 
 .cl-landing-mobile-nav .staggered-menu-wrapper[data-open] .sm-toggle {
-  background: #5b45f5;
-  border-color: #5b45f5;
+  background: #2563eb;
+  border-color: #2563eb;
   color: #ffffff !important;
 }
 
 .cl-landing-mobile-nav .sm-panel-item {
-  color: #14172b;
+  color: #fafafa;
 }
 
 .cl-landing-mobile-nav .sm-panel-item:hover,
 .cl-landing-mobile-nav .sm-panel-item:focus-visible {
-  background: #f4f2ff;
-  color: #5b45f5;
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
 }
 
 @keyframes cl-float-slow {
@@ -171,8 +182,8 @@ body {
   opacity: 0;
   transform: translate3d(0, 18px, 0);
   transition:
-    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .cl-reveal[data-visible='true'] {
@@ -199,25 +210,24 @@ body {
   }
 }
 
-/* Soft subtle background textures for public/card accents */
 .swiss-grid-pattern {
-  background-color: #f8f9fc;
+  background-color: #09090b;
   background-image:
-    linear-gradient(to right, rgba(91, 69, 245, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(91, 69, 245, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
 .swiss-dots {
-  background-color: #f8f9fc;
-  background-image: radial-gradient(rgba(91, 69, 245, 0.12) 1px, transparent 1px);
+  background-color: #09090b;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
   background-size: 16px 16px;
 }
 
 .swiss-diagonal {
-  background-color: #f8f9fc;
+  background-color: #111114;
 }
 
 .swiss-noise {
-  background-color: #f8f9fc;
+  background-color: #09090b;
 }

@@ -3,35 +3,32 @@ import { CivicLensMark } from './CivicLensMark';
 
 export function LandingFooter() {
   return (
-    <footer className="border-t border-[#14172B]/8 bg-[#FFFFFF]">
+    <footer className="border-t border-white/[0.08] bg-[#09090B]">
       <div className="mx-auto max-w-7xl px-5 py-12 sm:px-6 lg:px-10 lg:py-14">
         <div className="flex flex-col justify-between gap-10 md:flex-row md:items-start">
           <div className="max-w-xs">
             <Link href="/" className="cl-focusable inline-flex items-center gap-2.5 rounded-lg">
               <CivicLensMark size={28} />
-              <span className="text-[16px] font-bold tracking-[-0.02em] text-[#14172B]">
+              <span className="font-display text-[16px] font-bold tracking-[-0.02em] text-[#FAFAFA]">
                 CivicLens
               </span>
             </Link>
-            <p className="mt-3 text-[13px] leading-[1.65] text-[#5B6178]">
+            <p className="mt-3 text-[13px] leading-[1.65] text-[#A1A1AA]">
               Smart civic issue reporting and transparent complaint tracking connecting residents
               with municipal departments.
             </p>
           </div>
 
-          <nav
-            aria-label="Footer Navigation"
-            className="grid grid-cols-2 gap-10 sm:gap-16"
-          >
+          <nav aria-label="Footer Navigation" className="grid grid-cols-2 gap-10 sm:gap-16">
             <div>
-              <h3 className="text-[11px] font-semibold tracking-[0.1em] text-[#7C8299] uppercase">
+              <h3 className="font-mono text-[10px] font-semibold tracking-[0.15em] text-[#71717A] uppercase">
                 Platform
               </h3>
-              <ul className="mt-3.5 space-y-2.5 text-[13px] font-medium text-[#5B6178]">
+              <ul className="mt-3.5 space-y-2.5 text-[13px] font-medium text-[#A1A1AA]">
                 <li>
                   <Link
                     href="#how-it-works"
-                    className="cl-focusable rounded transition-colors hover:text-[#5B45F5]"
+                    className="cl-focusable rounded transition-colors hover:text-[#FAFAFA]"
                   >
                     How it works
                   </Link>
@@ -39,7 +36,7 @@ export function LandingFooter() {
                 <li>
                   <Link
                     href="#categories"
-                    className="cl-focusable rounded transition-colors hover:text-[#5B45F5]"
+                    className="cl-focusable rounded transition-colors hover:text-[#FAFAFA]"
                   >
                     Categories
                   </Link>
@@ -47,7 +44,7 @@ export function LandingFooter() {
                 <li>
                   <Link
                     href="#features"
-                    className="cl-focusable rounded transition-colors hover:text-[#5B45F5]"
+                    className="cl-focusable rounded transition-colors hover:text-[#FAFAFA]"
                   >
                     Features
                   </Link>
@@ -55,7 +52,7 @@ export function LandingFooter() {
                 <li>
                   <Link
                     href="/about"
-                    className="cl-focusable rounded transition-colors hover:text-[#5B45F5]"
+                    className="cl-focusable rounded transition-colors hover:text-[#FAFAFA]"
                   >
                     About Us
                   </Link>
@@ -64,14 +61,14 @@ export function LandingFooter() {
             </div>
 
             <div>
-              <h3 className="text-[11px] font-semibold tracking-[0.1em] text-[#7C8299] uppercase">
+              <h3 className="font-mono text-[10px] font-semibold tracking-[0.15em] text-[#71717A] uppercase">
                 Account
               </h3>
-              <ul className="mt-3.5 space-y-2.5 text-[13px] font-medium text-[#5B6178]">
+              <ul className="mt-3.5 space-y-2.5 text-[13px] font-medium text-[#A1A1AA]">
                 <li>
                   <Link
                     href="/citizen/complaints/new"
-                    className="cl-focusable rounded transition-colors hover:text-[#5B45F5]"
+                    className="cl-focusable rounded transition-colors hover:text-[#FAFAFA]"
                   >
                     Report an Issue
                   </Link>
@@ -79,7 +76,7 @@ export function LandingFooter() {
                 <li>
                   <Link
                     href="/login"
-                    className="cl-focusable rounded transition-colors hover:text-[#5B45F5]"
+                    className="cl-focusable rounded transition-colors hover:text-[#FAFAFA]"
                   >
                     Sign In
                   </Link>
@@ -87,7 +84,7 @@ export function LandingFooter() {
                 <li>
                   <Link
                     href="/register"
-                    className="cl-focusable rounded transition-colors hover:text-[#5B45F5]"
+                    className="cl-focusable rounded transition-colors hover:text-[#FAFAFA]"
                   >
                     Register
                   </Link>
@@ -97,9 +94,9 @@ export function LandingFooter() {
           </nav>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-[#14172B]/8 pt-6 text-[12px] text-[#7C8299] sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-white/[0.08] pt-6 font-mono text-[11px] text-[#71717A] sm:flex-row sm:items-center">
           <div className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#12B886]" aria-hidden="true" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" aria-hidden="true" />
             <span>CivicLens — Smart Civic Issue Reporting</span>
           </div>
           <span>Designed for cleaner, safer, better-connected communities.</span>
@@ -108,4 +105,3 @@ export function LandingFooter() {
     </footer>
   );
 }
-

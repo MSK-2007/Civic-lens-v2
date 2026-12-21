@@ -89,7 +89,7 @@ export function LandingHero() {
     <section
       ref={sectionRef}
       aria-labelledby="hero-headline"
-      className="relative overflow-hidden bg-[#10142B] pt-10 pb-20 text-[#FFFFFF] sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28"
+      className="relative overflow-hidden border-b border-white/[0.08] bg-[#09090B] pt-10 pb-20 text-[#FAFAFA] sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28"
     >
       {/* Immersive WebGL2 GradientASCII hero backdrop with graceful CSS fallback */}
       <div aria-hidden="true" className="absolute inset-0">
@@ -102,18 +102,18 @@ export function LandingHero() {
           speed={0.5}
           mouseInteraction
           clickEffect="wave"
-          colors={['#10142B', '#7657FF', '#38BDF8', '#D9D5FF', '#FFFFFF']}
+          colors={['#09090B', '#2563EB', '#3B82F6', '#A1A1AA', '#FFFFFF']}
         />
       </div>
 
       {/* Subtle architectural corner ticks */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-10 left-8 hidden h-3 w-3 border-t border-l border-[#D9D5FF]/30 lg:block"
+        className="pointer-events-none absolute top-10 left-8 hidden h-3 w-3 border-t border-l border-white/25 lg:block"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-10 right-8 hidden h-3 w-3 border-t border-r border-[#D9D5FF]/30 lg:block"
+        className="pointer-events-none absolute top-10 right-8 hidden h-3 w-3 border-t border-r border-white/25 lg:block"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
@@ -122,17 +122,17 @@ export function LandingHero() {
           <div className="lg:col-span-5">
             <div
               ref={eyebrowRef}
-              className="inline-flex items-center gap-2 rounded-full border border-[#D9D5FF]/25 bg-[#10142B]/65 px-3.5 py-1.5 shadow-[0_4px_20px_rgba(16,20,43,0.35)] backdrop-blur-md"
+              className="inline-flex items-center gap-2 rounded-full border border-white/[0.14] bg-[#141418]/85 px-3.5 py-1.5 backdrop-blur-md"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8]" aria-hidden="true" />
-              <span className="text-[11px] font-semibold tracking-[0.09em] text-[#D9D5FF] uppercase">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" aria-hidden="true" />
+              <span className="font-mono text-[10px] font-medium tracking-[0.14em] text-[#A1A1AA] uppercase">
                 SMARTER CITIES. BETTER COMMUNITIES.
               </span>
             </div>
 
             <h1
               id="hero-headline"
-              className="mt-6 text-[clamp(2.85rem,5.6vw,4.6rem)] leading-[0.99] font-extrabold tracking-[-0.04em] text-[#FFFFFF]"
+              className="font-display mt-6 text-[clamp(2.85rem,5.6vw,4.6rem)] leading-[0.96] font-extrabold tracking-[-0.04em] text-[#FAFAFA]"
             >
               {HEADLINE_LINES.map((line, lineIdx) => (
                 <span key={lineIdx} className="block overflow-hidden pb-1">
@@ -147,7 +147,7 @@ export function LandingHero() {
                         }}
                         className={`inline-block ${idx > 0 ? 'ml-[0.22em]' : ''} ${
                           isAccentLine
-                            ? 'bg-gradient-to-r from-[#D9D5FF] via-[#7657FF] to-[#38BDF8] bg-clip-text text-transparent'
+                            ? 'bg-gradient-to-r from-[#FFFFFF] via-[#93C5FD] to-[#3B82F6] bg-clip-text text-transparent'
                             : ''
                         }`}
                       >
@@ -161,7 +161,7 @@ export function LandingHero() {
 
             <p
               ref={descRef}
-              className="mt-6 max-w-[44ch] text-[17px] leading-[1.65] font-normal text-[#D9D5FF]"
+              className="mt-6 max-w-[44ch] text-[17px] leading-[1.65] font-normal text-[#A1A1AA]"
             >
               A smarter way to report civic issues, track their progress and help build cleaner,
               safer and better-connected communities.
@@ -173,7 +173,7 @@ export function LandingHero() {
             >
               <Link
                 href="/citizen/complaints/new"
-                className="cl-focusable group inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#7657FF] px-6 text-[14px] font-semibold text-[#FFFFFF] shadow-[0_1px_2px_rgba(16,20,43,0.4),0_14px_30px_-10px_rgba(118,87,255,0.65)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#5B45F5] active:translate-y-0"
+                className="cl-focusable group inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#FFFFFF] px-6 text-[14px] font-semibold text-[#09090B] shadow-[0_0_24px_rgba(255,255,255,0.18)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#E4E4E7] active:translate-y-0"
               >
                 <span>Report an Issue</span>
                 <svg
@@ -195,7 +195,7 @@ export function LandingHero() {
               </Link>
               <Link
                 href="/about"
-                className="cl-focusable inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-[#D9D5FF]/30 bg-[#10142B]/55 px-6 text-[14px] font-semibold text-[#FFFFFF] backdrop-blur-md transition-all duration-150 hover:-translate-y-0.5 hover:border-[#38BDF8]/60 hover:bg-[#7657FF]/25 active:translate-y-0"
+                className="cl-focusable inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-white/[0.16] bg-[#141418]/80 px-6 text-[14px] font-semibold text-[#FAFAFA] backdrop-blur-md transition-all duration-150 hover:-translate-y-0.5 hover:border-white/40 hover:bg-[#1C1C22] active:translate-y-0"
               >
                 <span>Explore CivicLens</span>
               </Link>

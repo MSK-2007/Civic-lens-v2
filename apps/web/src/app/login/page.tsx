@@ -11,25 +11,25 @@ export const metadata: Metadata = createPrivateRouteMetadata(
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen bg-[#F8F9FC] text-[#14172B]">
-      <header className="border-b border-[#E4E6F0] bg-white">
+    <div className="min-h-screen bg-[#09090B] text-[#FAFAFA]">
+      <header className="border-b border-white/[0.08] bg-[#141418]">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
           <Link href="/" className="flex items-center gap-2.5">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#5B45F5] to-[#6D59F8] text-sm font-bold text-white shadow-xs">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#141418] to-[#1D2440] text-sm font-bold text-white shadow-xs">
               C
             </span>
-            <span className="text-lg font-bold tracking-tight text-[#14172B]">CivicLens</span>
+            <span className="text-lg font-bold tracking-tight text-[#FAFAFA]">CivicLens</span>
           </Link>
           <div className="flex items-center gap-2.5">
             <Link
               href="/register"
-              className="cl-focusable inline-flex min-h-10 items-center rounded-xl bg-[#EEEBFF] px-4 py-2 text-sm font-semibold text-[#5B45F5] transition-colors hover:bg-[#E4DFFF]"
+              className="cl-focusable inline-flex min-h-10 items-center rounded-xl bg-[#2563EB]/15 px-4 py-2 text-sm font-semibold text-[#3B82F6] transition-colors hover:bg-[#2563EB]/20"
             >
               Create Account
             </Link>
             <Link
               href="/"
-              className="cl-focusable inline-flex min-h-10 items-center rounded-xl border border-[#E4E6F0] bg-white px-4 py-2 text-sm font-semibold text-[#14172B] transition-colors hover:bg-[#F8F9FC]"
+              className="cl-focusable inline-flex min-h-10 items-center rounded-xl border border-white/[0.08] bg-[#141418] px-4 py-2 text-sm font-semibold text-[#FAFAFA] transition-colors hover:bg-[#09090B]"
             >
               Home
             </Link>
@@ -39,9 +39,9 @@ export default function LoginPage() {
 
       <main id="main-content" className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
         <div className="grid gap-8 lg:grid-cols-12">
-          <aside className="flex flex-col justify-between gap-6 rounded-2xl bg-gradient-to-br from-[#5B45F5] to-[#6D59F8] p-8 text-white shadow-sm lg:col-span-5">
+          <aside className="flex flex-col justify-between gap-6 rounded-2xl bg-gradient-to-br from-[#141418] to-[#1D2440] p-8 text-white shadow-sm lg:col-span-5">
             <div>
-              <span className="inline-flex items-center rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white">
+              <span className="inline-flex items-center rounded-full bg-[#141418]/15 px-3 py-1 text-xs font-semibold text-white">
                 Secure Portal Access
               </span>
               <h1 className="mt-5 text-3xl font-bold tracking-tight sm:text-4xl">
@@ -53,7 +53,7 @@ export default function LoginPage() {
                 workspace.
               </p>
             </div>
-            <div className="space-y-2.5 rounded-xl bg-white/10 p-4 text-xs text-white/90">
+            <div className="space-y-2.5 rounded-xl bg-[#141418]/10 p-4 text-xs text-white/90">
               <div className="flex items-center justify-between">
                 <span className="text-white/75">Citizens</span>
                 <span className="font-semibold">Report & track issues</span>

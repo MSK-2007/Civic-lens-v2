@@ -84,7 +84,7 @@ export default async function CentralCommandDashboardPage() {
               </CardHeader>
               <CardContent>
                 {authorizedDepartments.length === 0 ? (
-                  <p className="rounded-xl border border-[#E4E6F0] bg-[#F8F9FC] p-4 text-sm text-[#5B6178]">
+                  <p className="rounded-xl border border-white/[0.08] bg-[#09090B] p-4 text-sm text-[#A1A1AA]">
                     No active departments are currently assigned to your officer account. Contact an
                     administrator.
                   </p>
@@ -108,33 +108,33 @@ export default async function CentralCommandDashboardPage() {
                             <TableCell>
                               <Badge variant="purple">{dept.code}</Badge>
                             </TableCell>
-                            <TableCell className="font-semibold text-[#14172B]">
+                            <TableCell className="font-semibold text-[#FAFAFA]">
                               {dept.name}
-                              <div className="text-xs font-normal text-[#5B6178]">
+                              <div className="text-xs font-normal text-[#A1A1AA]">
                                 SLA {dept.slaTargetHours}h • {rowStat?.unassigned ?? 0} unassigned
                               </div>
                             </TableCell>
-                            <TableCell className="font-bold tabular-nums text-[#14172B]">
+                            <TableCell className="font-bold tabular-nums text-[#FAFAFA]">
                               {rowStat?.open ?? 0}
                             </TableCell>
                             <TableCell>
                               {(rowStat?.atRisk ?? 0) > 0 ? (
                                 <Badge variant="warning">{rowStat?.atRisk ?? 0} At Risk</Badge>
                               ) : (
-                                <span className="text-xs font-medium text-[#5B6178]">0</span>
+                                <span className="text-xs font-medium text-[#A1A1AA]">0</span>
                               )}
                             </TableCell>
                             <TableCell>
                               {(rowStat?.breached ?? 0) > 0 ? (
                                 <Badge variant="urgent">{rowStat?.breached ?? 0} Breached</Badge>
                               ) : (
-                                <span className="text-xs font-medium text-[#5B6178]">0</span>
+                                <span className="text-xs font-medium text-[#A1A1AA]">0</span>
                               )}
                             </TableCell>
                             <TableCell>
                               <Link
                                 href={`/dashboard/${dept.slug}`}
-                                className="cl-focusable text-xs font-semibold text-[#5B45F5] hover:underline"
+                                className="cl-focusable text-xs font-semibold text-[#3B82F6] hover:underline"
                               >
                                 Open →
                               </Link>
@@ -157,34 +157,34 @@ export default async function CentralCommandDashboardPage() {
               </CardHeader>
               <CardContent className="space-y-3">
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-xl border border-[#E4E6F0] bg-[#F8F9FC] p-3.5">
-                    <div className="text-xs font-semibold text-[#5B6178]">Open Queue</div>
-                    <div className="mt-1 text-2xl font-bold tabular-nums text-[#14172B]">
+                  <div className="rounded-xl border border-white/[0.08] bg-[#09090B] p-3.5">
+                    <div className="text-xs font-semibold text-[#A1A1AA]">Open Queue</div>
+                    <div className="mt-1 text-2xl font-bold tabular-nums text-[#FAFAFA]">
                       {totalOpen}
                     </div>
                   </div>
-                  <div className="rounded-xl border border-[#E4E6F0] bg-[#EEEBFF] p-3.5">
-                    <div className="text-xs font-semibold text-[#5B45F5]">Escalated</div>
-                    <div className="mt-1 text-2xl font-bold tabular-nums text-[#5B45F5]">
+                  <div className="rounded-xl border border-white/[0.08] bg-[#2563EB]/15 p-3.5">
+                    <div className="text-xs font-semibold text-[#3B82F6]">Escalated</div>
+                    <div className="mt-1 text-2xl font-bold tabular-nums text-[#3B82F6]">
                       {escalatedCount}
                     </div>
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-xl border border-[#F3D7A5] bg-[#FFF3DF] p-3.5">
-                    <div className="text-xs font-semibold text-[#A66300]">At Risk SLA</div>
-                    <div className="mt-1 text-2xl font-bold tabular-nums text-[#A66300]">
+                  <div className="rounded-xl border border-[#F59E0B]/30 bg-[#F59E0B]/15 p-3.5">
+                    <div className="text-xs font-semibold text-[#FCD34D]">At Risk SLA</div>
+                    <div className="mt-1 text-2xl font-bold tabular-nums text-[#FCD34D]">
                       {atRiskCount}
                     </div>
                   </div>
-                  <div className="rounded-xl border border-[#F5C2C4] bg-[#FEECEC] p-3.5">
-                    <div className="text-xs font-semibold text-[#B4232A]">SLA Breached</div>
-                    <div className="mt-1 text-2xl font-bold tabular-nums text-[#B4232A]">
+                  <div className="rounded-xl border border-[#EF4444]/30 bg-[#EF4444]/15 p-3.5">
+                    <div className="text-xs font-semibold text-[#FCA5A5]">SLA Breached</div>
+                    <div className="mt-1 text-2xl font-bold tabular-nums text-[#FCA5A5]">
                       {breachedCount}
                     </div>
                   </div>
                 </div>
-                <div className="rounded-xl bg-gradient-to-br from-[#5B45F5] to-[#6D59F8] p-4 text-white">
+                <div className="rounded-xl bg-gradient-to-br from-[#141418] to-[#1D2440] p-4 text-white">
                   <div className="text-xs font-medium text-white/80">
                     Critical / High Queue & Compliance
                   </div>
@@ -223,10 +223,10 @@ export default async function CentralCommandDashboardPage() {
                 <TableBody>
                   {workloads.slice(0, 12).map((w) => (
                     <TableRow key={`${w.departmentId}-${w.userId}`}>
-                      <TableCell className="font-semibold text-[#14172B]">
+                      <TableCell className="font-semibold text-[#FAFAFA]">
                         {w.fullName}
                         {w.isPrimary ? (
-                          <span className="ml-2 rounded-full bg-[#EEEBFF] px-2 py-0.5 text-[11px] font-semibold text-[#5B45F5]">
+                          <span className="ml-2 rounded-full bg-[#2563EB]/15 px-2 py-0.5 text-[11px] font-semibold text-[#3B82F6]">
                             Primary
                           </span>
                         ) : null}
@@ -234,17 +234,17 @@ export default async function CentralCommandDashboardPage() {
                       <TableCell>
                         <Badge variant="neutral">{w.departmentCode}</Badge>
                       </TableCell>
-                      <TableCell className="font-bold tabular-nums text-[#14172B]">
+                      <TableCell className="font-bold tabular-nums text-[#FAFAFA]">
                         {w.activeCount}
                       </TableCell>
                       <TableCell>
                         {w.overdueCount > 0 ? (
                           <Badge variant="urgent">{w.overdueCount} Overdue</Badge>
                         ) : (
-                          <span className="text-xs font-medium text-[#5B6178]">0</span>
+                          <span className="text-xs font-medium text-[#A1A1AA]">0</span>
                         )}
                       </TableCell>
-                      <TableCell className="font-semibold tabular-nums text-[#14172B]">
+                      <TableCell className="font-semibold tabular-nums text-[#FAFAFA]">
                         {w.resolved30dCount}
                       </TableCell>
                     </TableRow>

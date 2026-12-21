@@ -12,15 +12,15 @@ export function EmptyState({ title, description, action, className }: EmptyState
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#D4D7E5] bg-white p-10 text-center',
+        'flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/[0.14] bg-[#141418] p-10 text-center',
         className,
       )}
     >
-      <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#EEEBFF] text-lg font-bold text-[#5B45F5]">
+      <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl border border-white/[0.1] bg-[#18181D] font-mono text-lg font-bold text-[#A1A1AA]">
         —
       </div>
-      <h3 className="text-base font-bold text-[#14172B]">{title}</h3>
-      <p className="mt-1.5 max-w-md text-sm text-[#5B6178]">{description}</p>
+      <h3 className="font-display text-base font-bold text-[#FAFAFA]">{title}</h3>
+      <p className="mt-1.5 max-w-md text-sm text-[#A1A1AA]">{description}</p>
       {action ? <div className="mt-5">{action}</div> : null}
     </div>
   );

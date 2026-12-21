@@ -112,8 +112,8 @@ const PUBLIC_DEPARTMENTS: readonly {
     name: 'Roads & Infrastructure',
     code: 'ROADS',
     summary: 'Potholes, damaged pavements, and street surface hazards.',
-    accentBg: 'bg-[#EEEBFF]',
-    accentText: 'text-[#5B45F5]',
+    accentBg: 'bg-[#2563EB]/15',
+    accentText: 'text-[#3B82F6]',
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path
@@ -136,8 +136,8 @@ const PUBLIC_DEPARTMENTS: readonly {
     name: 'Solid Waste Management',
     code: 'WASTE',
     summary: 'Missed waste pickups, overflowing bins, and illegal dumping.',
-    accentBg: 'bg-[#ECE9FF]',
-    accentText: 'text-[#4C36E0]',
+    accentBg: 'bg-[#2563EB]/15',
+    accentText: 'text-[#93C5FD]',
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path
@@ -154,8 +154,8 @@ const PUBLIC_DEPARTMENTS: readonly {
     name: 'Water & Drainage',
     code: 'WATER',
     summary: 'Water supply leaks, blocked drains, and localized flooding.',
-    accentBg: 'bg-[#EAF0FF]',
-    accentText: 'text-[#3957E8]',
+    accentBg: 'bg-[#2563EB]/15',
+    accentText: 'text-[#93C5FD]',
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path
@@ -172,8 +172,8 @@ const PUBLIC_DEPARTMENTS: readonly {
     name: 'Electricity & Streetlights',
     code: 'ELEC',
     summary: 'Broken streetlights and public electrical safety hazards.',
-    accentBg: 'bg-[#EEEBFF]',
-    accentText: 'text-[#5B45F5]',
+    accentBg: 'bg-[#2563EB]/15',
+    accentText: 'text-[#3B82F6]',
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path
@@ -190,8 +190,8 @@ const PUBLIC_DEPARTMENTS: readonly {
     name: 'Environment & Parks',
     code: 'ENV',
     summary: 'Fallen trees, green space maintenance, and urban environmental care.',
-    accentBg: 'bg-[#ECFDF5]',
-    accentText: 'text-[#087453]',
+    accentBg: 'bg-[#10B981]/15',
+    accentText: 'text-[#6EE7B7]',
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path
@@ -210,13 +210,13 @@ const PUBLIC_DEPARTMENTS: readonly {
     code: 'TRAF',
     summary: 'Malfunctioning signals, damaged signage, and pedestrian crossing safety.',
     accentBg: 'bg-[#EAECEF]',
-    accentText: 'text-[#14172B]',
+    accentText: 'text-[#FAFAFA]',
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <rect x="7" y="3" width="10" height="18" rx="4" stroke="currentColor" strokeWidth="1.75" />
         <circle cx="12" cy="8" r="1.4" fill="currentColor" />
         <circle cx="12" cy="12" r="1.4" fill="currentColor" fillOpacity="0.45" />
-        <circle cx="12" cy="16" r="1.4" fill="#12B886" />
+        <circle cx="12" cy="16" r="1.4" fill="#10B981" />
       </svg>
     ),
   },
@@ -224,19 +224,19 @@ const PUBLIC_DEPARTMENTS: readonly {
 
 export default function AboutPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-[#F8F9FC] text-[#14172B]">
+    <div className="flex min-h-screen flex-col bg-[#09090B] text-[#FAFAFA]">
       <AboutHeader />
 
       <main id="main-content" className="flex-1">
         {/* Hero Band */}
         <section
           aria-labelledby="about-heading"
-          className="relative overflow-hidden bg-[#F8F9FC] pt-12 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28"
+          className="relative overflow-hidden bg-[#09090B] pt-12 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28"
         >
           <div aria-hidden="true" className="cl-hero-grid pointer-events-none absolute inset-0" />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-24 left-1/4 h-[26rem] w-[38rem] -translate-x-1/2 rounded-full bg-[#5B45F5]/[0.08] blur-[110px]"
+            className="pointer-events-none absolute -top-24 left-1/4 h-[26rem] w-[38rem] -translate-x-1/2 rounded-full bg-[#2563EB]/[0.08] blur-[110px]"
           />
           <div
             aria-hidden="true"
@@ -246,24 +246,24 @@ export default function AboutPage() {
           <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
             <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
               <div className="lg:col-span-7">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#5B45F5]/18 bg-[#EEEBFF]/80 px-3.5 py-1.5 backdrop-blur">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#12B886]" aria-hidden="true" />
-                  <span className="text-[11px] font-semibold tracking-[0.09em] text-[#4C36E0] uppercase">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#3B82F6]/18 bg-[#2563EB]/15/80 px-3.5 py-1.5 backdrop-blur">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" aria-hidden="true" />
+                  <span className="text-[11px] font-semibold tracking-[0.09em] text-[#93C5FD] uppercase">
                     About CivicLens
                   </span>
                 </div>
 
                 <h1
                   id="about-heading"
-                  className="mt-6 text-[clamp(2.4rem,4.8vw,3.9rem)] leading-[1.03] font-extrabold tracking-[-0.038em] text-[#14172B]"
+                  className="mt-6 text-[clamp(2.4rem,4.8vw,3.9rem)] leading-[1.03] font-extrabold tracking-[-0.038em] text-[#FAFAFA]"
                 >
                   Clear Civic Reporting &amp;{' '}
-                  <span className="bg-gradient-to-r from-[#5B45F5] via-[#6D59F8] to-[#8C7DFF] bg-clip-text text-transparent">
+                  <span className="bg-gradient-to-r from-[#3B82F6] via-[#6D59F8] to-[#8C7DFF] bg-clip-text text-transparent">
                     Trackable Resolution.
                   </span>
                 </h1>
 
-                <p className="mt-6 max-w-[54ch] text-[17px] leading-[1.68] text-[#5B6178]">
+                <p className="mt-6 max-w-[54ch] text-[17px] leading-[1.68] text-[#A1A1AA]">
                   CivicLens connects residents directly with municipal departments so everyday civic
                   issues are documented, prioritized, and tracked transparently from submission to
                   resolution.
@@ -272,7 +272,7 @@ export default function AboutPage() {
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-3.5">
                   <Link
                     href="/citizen/complaints/new"
-                    className="cl-focusable group inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#5B45F5] px-6 text-[14px] font-semibold text-[#FFFFFF] shadow-[0_1px_2px_rgba(91,69,245,0.25),0_12px_28px_-10px_rgba(91,69,245,0.55)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#4C36E0]"
+                    className="cl-focusable group inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-6 text-[14px] font-semibold text-[#FFFFFF] shadow-[0_1px_2px_rgba(91,69,245,0.25),0_12px_28px_-10px_rgba(91,69,245,0.55)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#3B82F6]"
                   >
                     <span>Report an Issue</span>
                     <svg
@@ -294,7 +294,7 @@ export default function AboutPage() {
                   </Link>
                   <Link
                     href="/"
-                    className="cl-focusable inline-flex h-12 items-center justify-center rounded-xl border border-[#14172B]/12 bg-[#FFFFFF] px-6 text-[14px] font-semibold text-[#14172B] shadow-[0_1px_2px_rgba(20,23,43,0.04)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[#5B45F5]/35 hover:bg-[#F4F2FF] hover:text-[#4C36E0]"
+                    className="cl-focusable inline-flex h-12 items-center justify-center rounded-xl border border-white/[0.12] bg-[#141418] px-6 text-[14px] font-semibold text-[#FAFAFA] shadow-[0_1px_2px_rgba(20,23,43,0.04)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[#3B82F6]/35 hover:bg-white/[0.05] hover:text-[#93C5FD]"
                   >
                     Back to Home
                   </Link>
@@ -303,14 +303,14 @@ export default function AboutPage() {
 
               {/* Architectural visual summary card (no fabricated stats) */}
               <div className="lg:col-span-5">
-                <div className="relative rounded-[28px] border border-[#14172B]/10 bg-[#FFFFFF]/90 p-2.5 shadow-[0_28px_64px_-24px_rgba(20,23,43,0.18)] backdrop-blur-xl">
-                  <div className="rounded-[20px] border border-[#14172B]/8 bg-[#F8F9FC] p-6 sm:p-7">
-                    <div className="flex items-center justify-between border-b border-[#14172B]/8 pb-4">
-                      <span className="text-[11px] font-semibold tracking-[0.08em] text-[#5B6178] uppercase">
+                <div className="relative rounded-[28px] border border-white/[0.1] bg-[#141418]/90 p-2.5 shadow-[0_28px_64px_-24px_rgba(20,23,43,0.18)] backdrop-blur-xl">
+                  <div className="rounded-[20px] border border-white/[0.08] bg-[#09090B] p-6 sm:p-7">
+                    <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+                      <span className="text-[11px] font-semibold tracking-[0.08em] text-[#A1A1AA] uppercase">
                         Workflow Architecture
                       </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ECFDF5] px-2.5 py-0.5 text-[10px] font-semibold text-[#087453]">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#12B886]" />
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#10B981]/15 px-2.5 py-0.5 text-[10px] font-semibold text-[#6EE7B7]">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
                         Transparent
                       </span>
                     </div>
@@ -320,27 +320,27 @@ export default function AboutPage() {
                         {
                           label: 'Document',
                           detail: 'Location details & private supporting evidence',
-                          dot: 'bg-[#5B45F5]',
+                          dot: 'bg-[#2563EB]',
                         },
                         {
                           label: 'Route & Prioritize',
                           detail: 'Assigned to the responsible municipal department',
-                          dot: 'bg-[#5B45F5]',
+                          dot: 'bg-[#2563EB]',
                         },
                         {
                           label: 'Track & Resolve',
                           detail: 'Chronological timeline updates until closure',
-                          dot: 'bg-[#12B886]',
+                          dot: 'bg-[#10B981]',
                         },
                       ].map((item, idx) => (
                         <li key={item.label} className="flex items-start gap-3.5">
                           <div className="mt-1 flex flex-col items-center">
                             <span className={`h-2.5 w-2.5 rounded-full ${item.dot}`} />
-                            {idx < 2 ? <span className="mt-1.5 h-8 w-px bg-[#14172B]/12" /> : null}
+                            {idx < 2 ? <span className="mt-1.5 h-8 w-px bg-[#09090B]/12" /> : null}
                           </div>
                           <div>
-                            <div className="text-sm font-bold text-[#14172B]">{item.label}</div>
-                            <div className="mt-0.5 text-xs leading-relaxed text-[#5B6178]">
+                            <div className="text-sm font-bold text-[#FAFAFA]">{item.label}</div>
+                            <div className="mt-0.5 text-xs leading-relaxed text-[#A1A1AA]">
                               {item.detail}
                             </div>
                           </div>
@@ -357,40 +357,40 @@ export default function AboutPage() {
         {/* Mission & Process Band — clean hairline-divided editorial grid on pure white */}
         <section
           aria-labelledby="mission-heading"
-          className="border-y border-[#14172B]/8 bg-[#FFFFFF] py-20 sm:py-24 lg:py-28"
+          className="border-y border-white/[0.08] bg-[#141418] py-20 sm:py-24 lg:py-28"
         >
           <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
             <div className="max-w-2xl">
-              <p className="text-[11px] font-semibold tracking-[0.12em] text-[#5B45F5] uppercase">
+              <p className="text-[11px] font-semibold tracking-[0.12em] text-[#3B82F6] uppercase">
                 How We Operate
               </p>
               <h2
                 id="mission-heading"
-                className="mt-3 text-[clamp(1.9rem,3.4vw,2.6rem)] leading-[1.08] font-extrabold tracking-[-0.03em] text-[#14172B]"
+                className="mt-3 text-[clamp(1.9rem,3.4vw,2.6rem)] leading-[1.08] font-extrabold tracking-[-0.03em] text-[#FAFAFA]"
               >
                 Designed around clarity, ownership, and accountability.
               </h2>
             </div>
 
-            <div className="mt-12 grid divide-y divide-[#14172B]/8 border-y border-[#14172B]/8 md:grid-cols-2 md:divide-x">
+            <div className="mt-12 grid divide-y divide-white/[0.08] border-y border-white/[0.08] md:grid-cols-2 md:divide-x">
               {MISSION_PILLARS.map((pillar) => (
                 <div
                   key={pillar.index}
-                  className="group p-7 transition-colors duration-200 hover:bg-[#F8F9FC] sm:p-9"
+                  className="group p-7 transition-colors duration-200 hover:bg-[#09090B] sm:p-9"
                 >
                   <div className="flex items-center justify-between gap-4">
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#5B45F5]/14 bg-[#F4F2FF] text-[#5B45F5] transition-colors duration-200 group-hover:bg-[#5B45F5] group-hover:text-[#FFFFFF]">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#3B82F6]/14 bg-white/[0.05] text-[#3B82F6] transition-colors duration-200 group-hover:bg-[#2563EB] group-hover:text-[#FFFFFF]">
                       {pillar.icon}
                     </span>
-                    <span className="font-mono text-[12px] font-semibold tracking-[0.06em] text-[#7C8299] tabular-nums">
+                    <span className="font-mono text-[12px] font-semibold tracking-[0.06em] text-[#71717A] tabular-nums">
                       {pillar.index}
                     </span>
                   </div>
 
-                  <h3 className="mt-6 text-xl font-bold tracking-[-0.02em] text-[#14172B]">
+                  <h3 className="mt-6 text-xl font-bold tracking-[-0.02em] text-[#FAFAFA]">
                     {pillar.title}
                   </h3>
-                  <p className="mt-2.5 max-w-[48ch] text-[15px] leading-[1.68] text-[#5B6178]">
+                  <p className="mt-2.5 max-w-[48ch] text-[15px] leading-[1.68] text-[#A1A1AA]">
                     {pillar.description}
                   </p>
                 </div>
@@ -402,7 +402,7 @@ export default function AboutPage() {
         {/* Supported Civic Categories — lavender wash + hairline 3x2 matrix */}
         <section
           aria-labelledby="about-categories-heading"
-          className="relative overflow-hidden bg-[#F2EFFD] py-20 sm:py-24 lg:py-28"
+          className="relative overflow-hidden bg-[#111114] py-20 sm:py-24 lg:py-28"
         >
           <div
             aria-hidden="true"
@@ -410,33 +410,33 @@ export default function AboutPage() {
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-28 right-0 h-80 w-80 rounded-full bg-[#5B45F5]/[0.08] blur-[96px]"
+            className="pointer-events-none absolute -top-28 right-0 h-80 w-80 rounded-full bg-[#2563EB]/[0.08] blur-[96px]"
           />
 
           <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
             <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
               <div className="max-w-2xl">
-                <p className="text-[11px] font-semibold tracking-[0.12em] text-[#4C36E0] uppercase">
+                <p className="text-[11px] font-semibold tracking-[0.12em] text-[#93C5FD] uppercase">
                   Service Coverage
                 </p>
                 <h2
                   id="about-categories-heading"
-                  className="mt-3 text-[clamp(1.9rem,3.4vw,2.6rem)] leading-[1.08] font-extrabold tracking-[-0.03em] text-[#14172B]"
+                  className="mt-3 text-[clamp(1.9rem,3.4vw,2.6rem)] leading-[1.08] font-extrabold tracking-[-0.03em] text-[#FAFAFA]"
                 >
                   Supported Civic Categories
                 </h2>
               </div>
-              <p className="max-w-md text-[15px] leading-[1.65] text-[#5B6178]">
+              <p className="max-w-md text-[15px] leading-[1.65] text-[#A1A1AA]">
                 Six dedicated municipal service areas routed directly to the right department.
               </p>
             </div>
 
-            <div className="mt-12 overflow-hidden rounded-3xl border border-[#14172B]/10 bg-[#FFFFFF]/70 shadow-[0_24px_60px_-28px_rgba(20,23,43,0.16)] backdrop-blur-sm">
-              <div className="grid divide-y divide-[#14172B]/8 sm:grid-cols-2 sm:divide-x lg:grid-cols-3">
+            <div className="mt-12 overflow-hidden rounded-3xl border border-white/[0.1] bg-[#141418]/70 shadow-[0_24px_60px_-28px_rgba(20,23,43,0.16)] backdrop-blur-sm">
+              <div className="grid divide-y divide-white/[0.08] sm:grid-cols-2 sm:divide-x lg:grid-cols-3">
                 {PUBLIC_DEPARTMENTS.map((dept) => (
                   <div
                     key={dept.name}
-                    className="group flex flex-col justify-between p-7 transition-colors duration-200 hover:bg-[#FFFFFF] sm:p-8"
+                    className="group flex flex-col justify-between p-7 transition-colors duration-200 hover:bg-[#141418] sm:p-8"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-3">
@@ -445,22 +445,22 @@ export default function AboutPage() {
                         >
                           {dept.icon}
                         </span>
-                        <span className="rounded-full border border-[#14172B]/8 bg-[#F8F9FC] px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-[0.06em] text-[#5B6178]">
+                        <span className="rounded-full border border-white/[0.08] bg-[#09090B] px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-[0.06em] text-[#A1A1AA]">
                           {dept.code}
                         </span>
                       </div>
 
-                      <h3 className="mt-5 text-[17px] font-bold tracking-[-0.015em] text-[#14172B]">
+                      <h3 className="mt-5 text-[17px] font-bold tracking-[-0.015em] text-[#FAFAFA]">
                         {dept.name}
                       </h3>
-                      <p className="mt-2 text-[14px] leading-[1.62] text-[#5B6178]">
+                      <p className="mt-2 text-[14px] leading-[1.62] text-[#A1A1AA]">
                         {dept.summary}
                       </p>
                     </div>
 
                     <span
                       aria-hidden="true"
-                      className="mt-6 h-[2px] w-8 rounded-full bg-[#5B45F5]/20 transition-all duration-300 group-hover:w-14 group-hover:bg-[#5B45F5]"
+                      className="mt-6 h-[2px] w-8 rounded-full bg-[#2563EB]/20 transition-all duration-300 group-hover:w-14 group-hover:bg-[#2563EB]"
                     />
                   </div>
                 ))}
@@ -470,16 +470,16 @@ export default function AboutPage() {
         </section>
 
         {/* Final CTA Banner */}
-        <section aria-labelledby="about-cta-heading" className="bg-[#F8F9FC] py-20 sm:py-24">
+        <section aria-labelledby="about-cta-heading" className="bg-[#09090B] py-20 sm:py-24">
           <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
-            <div className="relative overflow-hidden rounded-[32px] bg-[#14172B] px-6 py-14 shadow-[0_32px_72px_-28px_rgba(20,23,43,0.45)] sm:px-12 sm:py-16 lg:flex lg:items-center lg:justify-between lg:gap-10">
+            <div className="relative overflow-hidden rounded-[32px] bg-[#09090B] px-6 py-14 shadow-[0_32px_72px_-28px_rgba(20,23,43,0.45)] sm:px-12 sm:py-16 lg:flex lg:items-center lg:justify-between lg:gap-10">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:44px_44px] [mask-image:radial-gradient(ellipse_75%_75%_at_50%_50%,#000_25%,transparent_100%)]"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-24 -left-12 h-72 w-96 rounded-full bg-[#5B45F5]/35 blur-[96px]"
+                className="pointer-events-none absolute -top-24 -left-12 h-72 w-96 rounded-full bg-[#2563EB]/35 blur-[96px]"
               />
 
               <div className="relative z-10 max-w-xl">
@@ -500,7 +500,7 @@ export default function AboutPage() {
               <div className="relative z-10 mt-8 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-0 lg:shrink-0">
                 <Link
                   href="/citizen/complaints/new"
-                  className="cl-focusable group inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#5B45F5] px-7 text-[14px] font-semibold text-[#FFFFFF] shadow-[0_12px_28px_-10px_rgba(91,69,245,0.65)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#6E5AF8]"
+                  className="cl-focusable group inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-7 text-[14px] font-semibold text-[#FFFFFF] shadow-[0_12px_28px_-10px_rgba(91,69,245,0.65)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#6E5AF8]"
                 >
                   <span>Report an Issue</span>
                   <svg
@@ -522,7 +522,7 @@ export default function AboutPage() {
                 </Link>
                 <Link
                   href="/login"
-                  className="cl-focusable inline-flex h-12 items-center justify-center rounded-xl border border-[#FFFFFF]/18 bg-[#FFFFFF]/6 px-7 text-[14px] font-semibold text-[#FFFFFF] transition-all duration-150 hover:-translate-y-0.5 hover:border-[#FFFFFF]/35 hover:bg-[#FFFFFF]/12"
+                  className="cl-focusable inline-flex h-12 items-center justify-center rounded-xl border border-[#FFFFFF]/18 bg-[#141418]/6 px-7 text-[14px] font-semibold text-[#FFFFFF] transition-all duration-150 hover:-translate-y-0.5 hover:border-[#FFFFFF]/35 hover:bg-[#141418]/12"
                 >
                   Sign In
                 </Link>
@@ -533,17 +533,17 @@ export default function AboutPage() {
       </main>
 
       {/* Matching Minimal Footer */}
-      <footer className="border-t border-[#14172B]/8 bg-[#FFFFFF]">
+      <footer className="border-t border-white/[0.08] bg-[#141418]">
         <div className="mx-auto max-w-7xl px-5 py-12 sm:px-6 lg:px-10 lg:py-14">
           <div className="flex flex-col justify-between gap-10 md:flex-row md:items-start">
             <div className="max-w-xs">
               <Link href="/" className="cl-focusable inline-flex items-center gap-2.5 rounded-lg">
                 <CivicLensMark size={28} />
-                <span className="text-[16px] font-bold tracking-[-0.02em] text-[#14172B]">
+                <span className="text-[16px] font-bold tracking-[-0.02em] text-[#FAFAFA]">
                   CivicLens
                 </span>
               </Link>
-              <p className="mt-3 text-[13px] leading-[1.65] text-[#5B6178]">
+              <p className="mt-3 text-[13px] leading-[1.65] text-[#A1A1AA]">
                 Smart civic issue reporting and transparent complaint tracking connecting residents
                 with municipal departments.
               </p>
@@ -551,14 +551,14 @@ export default function AboutPage() {
 
             <nav aria-label="Footer Navigation" className="grid grid-cols-2 gap-10 sm:gap-16">
               <div>
-                <h3 className="text-[11px] font-semibold tracking-[0.1em] text-[#7C8299] uppercase">
+                <h3 className="text-[11px] font-semibold tracking-[0.1em] text-[#71717A] uppercase">
                   Platform
                 </h3>
-                <ul className="mt-3.5 space-y-2.5 text-[13px] font-medium text-[#5B6178]">
+                <ul className="mt-3.5 space-y-2.5 text-[13px] font-medium text-[#A1A1AA]">
                   <li>
                     <Link
                       href="/#how-it-works"
-                      className="cl-focusable rounded transition-colors hover:text-[#5B45F5]"
+                      className="cl-focusable rounded transition-colors hover:text-[#3B82F6]"
                     >
                       How it works
                     </Link>
@@ -566,7 +566,7 @@ export default function AboutPage() {
                   <li>
                     <Link
                       href="/#categories"
-                      className="cl-focusable rounded transition-colors hover:text-[#5B45F5]"
+                      className="cl-focusable rounded transition-colors hover:text-[#3B82F6]"
                     >
                       Categories
                     </Link>
@@ -574,7 +574,7 @@ export default function AboutPage() {
                   <li>
                     <Link
                       href="/#features"
-                      className="cl-focusable rounded transition-colors hover:text-[#5B45F5]"
+                      className="cl-focusable rounded transition-colors hover:text-[#3B82F6]"
                     >
                       Features
                     </Link>
@@ -582,7 +582,7 @@ export default function AboutPage() {
                   <li>
                     <Link
                       href="/about"
-                      className="cl-focusable rounded font-semibold text-[#5B45F5]"
+                      className="cl-focusable rounded font-semibold text-[#3B82F6]"
                     >
                       About Us
                     </Link>
@@ -591,14 +591,14 @@ export default function AboutPage() {
               </div>
 
               <div>
-                <h3 className="text-[11px] font-semibold tracking-[0.1em] text-[#7C8299] uppercase">
+                <h3 className="text-[11px] font-semibold tracking-[0.1em] text-[#71717A] uppercase">
                   Account
                 </h3>
-                <ul className="mt-3.5 space-y-2.5 text-[13px] font-medium text-[#5B6178]">
+                <ul className="mt-3.5 space-y-2.5 text-[13px] font-medium text-[#A1A1AA]">
                   <li>
                     <Link
                       href="/citizen/complaints/new"
-                      className="cl-focusable rounded transition-colors hover:text-[#5B45F5]"
+                      className="cl-focusable rounded transition-colors hover:text-[#3B82F6]"
                     >
                       Report an Issue
                     </Link>
@@ -606,7 +606,7 @@ export default function AboutPage() {
                   <li>
                     <Link
                       href="/login"
-                      className="cl-focusable rounded transition-colors hover:text-[#5B45F5]"
+                      className="cl-focusable rounded transition-colors hover:text-[#3B82F6]"
                     >
                       Sign In
                     </Link>
@@ -614,7 +614,7 @@ export default function AboutPage() {
                   <li>
                     <Link
                       href="/register"
-                      className="cl-focusable rounded transition-colors hover:text-[#5B45F5]"
+                      className="cl-focusable rounded transition-colors hover:text-[#3B82F6]"
                     >
                       Register
                     </Link>
@@ -624,9 +624,9 @@ export default function AboutPage() {
             </nav>
           </div>
 
-          <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-[#14172B]/8 pt-6 text-[12px] text-[#7C8299] sm:flex-row sm:items-center">
+          <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-white/[0.08] pt-6 text-[12px] text-[#71717A] sm:flex-row sm:items-center">
             <div className="flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#12B886]" aria-hidden="true" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" aria-hidden="true" />
               <span>CivicLens — Smart Civic Issue Reporting</span>
             </div>
             <span>Designed for cleaner, safer, better-connected communities.</span>

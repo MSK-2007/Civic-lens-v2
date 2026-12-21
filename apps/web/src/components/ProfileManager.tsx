@@ -92,19 +92,19 @@ export function ProfileManager({
           <CardDescription>Verified CivicLens identity details</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4 text-sm sm:grid-cols-3">
-          <div className="rounded-xl border border-[#E4E6F0] bg-[#F8F9FC] p-3.5">
-            <div className="text-xs font-semibold text-[#5B6178]">Email Address</div>
-            <div className="mt-1 font-medium break-all text-[#14172B]">{user.email}</div>
+          <div className="rounded-xl border border-white/[0.08] bg-[#09090B] p-3.5">
+            <div className="text-xs font-semibold text-[#A1A1AA]">Email Address</div>
+            <div className="mt-1 font-medium break-all text-[#FAFAFA]">{user.email}</div>
           </div>
-          <div className="rounded-xl border border-[#E4E6F0] bg-[#F8F9FC] p-3.5">
-            <div className="text-xs font-semibold text-[#5B6178]">Account Created</div>
-            <div className="mt-1 font-medium text-[#14172B]">
+          <div className="rounded-xl border border-white/[0.08] bg-[#09090B] p-3.5">
+            <div className="text-xs font-semibold text-[#A1A1AA]">Account Created</div>
+            <div className="mt-1 font-medium text-[#FAFAFA]">
               {new Date(user.createdAt).toLocaleDateString()}
             </div>
           </div>
-          <div className="rounded-xl border border-[#E4E6F0] bg-[#F8F9FC] p-3.5">
-            <div className="text-xs font-semibold text-[#5B6178]">User ID</div>
-            <div className="mt-1 truncate font-mono text-xs font-medium text-[#5B6178]">
+          <div className="rounded-xl border border-white/[0.08] bg-[#09090B] p-3.5">
+            <div className="text-xs font-semibold text-[#A1A1AA]">User ID</div>
+            <div className="mt-1 truncate font-mono text-xs font-medium text-[#A1A1AA]">
               {user.id}
             </div>
           </div>
@@ -121,7 +121,7 @@ export function ProfileManager({
           </CardHeader>
           <CardContent>
             {departmentMemberships.length === 0 ? (
-              <p className="rounded-xl border border-[#E4E6F0] bg-[#F8F9FC] p-3.5 text-sm text-[#5B6178]">
+              <p className="rounded-xl border border-white/[0.08] bg-[#09090B] p-3.5 text-sm text-[#A1A1AA]">
                 No active department assignments yet. Contact an administrator.
               </p>
             ) : (
@@ -148,7 +148,7 @@ export function ProfileManager({
             {successMessage ? (
               <div
                 role="status"
-                className="rounded-xl border border-[#BFEBD9] bg-[#ECFDF5] p-3.5 text-sm font-semibold text-[#087453]"
+                className="rounded-xl border border-[#10B981]/30 bg-[#10B981]/15 p-3.5 text-sm font-semibold text-[#6EE7B7]"
               >
                 {successMessage}
               </div>
@@ -190,7 +190,7 @@ export function ProfileManager({
         </CardHeader>
         <CardContent>
           {securityEvents.length === 0 ? (
-            <p className="rounded-xl border border-[#E4E6F0] bg-[#F8F9FC] p-4 text-sm text-[#5B6178]">
+            <p className="rounded-xl border border-white/[0.08] bg-[#09090B] p-4 text-sm text-[#A1A1AA]">
               No security events recorded yet.
             </p>
           ) : (

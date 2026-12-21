@@ -1,33 +1,33 @@
 import { StyleSheet } from 'react-native';
 
 export const swissPalette = {
-  // Core semantic palette (aligned with CivicLens unified design system)
-  primary: '#5B45F5',
-  primaryHover: '#4C36E0',
-  secondaryBlue: '#3957E8',
-  coral: '#FF6B6B',
-  success: '#12B886',
-  successInk: '#087453',
-  warning: '#F5A623',
-  critical: '#E5484D',
-  background: '#F8F9FC',
-  surface: '#FFFFFF',
-  textPrimary: '#14172B',
-  textSecondary: '#5B6178',
-  textSubtle: '#7C8299',
-  border: '#E4E6F0',
-  softPurple: '#EEEBFF',
-  lavenderWash: '#F2EFFD',
-  softBlue: '#EAF0FF',
-  softGreen: '#ECFDF5',
-  softOrange: '#FFF3DF',
-  softRed: '#FEECEC',
+  // Core semantic palette (matched to manishsk.in obsidian dark design system)
+  primary: '#2563EB',
+  primaryHover: '#3B82F6',
+  secondaryBlue: '#3B82F6',
+  coral: '#EF4444',
+  success: '#10B981',
+  successInk: '#6EE7B7',
+  warning: '#F59E0B',
+  critical: '#EF4444',
+  background: '#09090B',
+  surface: '#141418',
+  textPrimary: '#FAFAFA',
+  textSecondary: '#A1A1AA',
+  textSubtle: '#71717A',
+  border: '#27272A',
+  softPurple: 'rgba(37, 99, 235, 0.16)',
+  lavenderWash: '#111114',
+  softBlue: 'rgba(37, 99, 235, 0.16)',
+  softGreen: 'rgba(16, 185, 129, 0.16)',
+  softOrange: 'rgba(245, 158, 11, 0.16)',
+  softRed: 'rgba(239, 68, 68, 0.16)',
 
   // Compatibility aliases
   white: '#FFFFFF',
-  black: '#14172B',
-  muted: '#F8F9FC',
-  red: '#E5484D',
+  black: '#09090B',
+  muted: '#111114',
+  red: '#EF4444',
 } as const;
 
 export const swissGeometry = {

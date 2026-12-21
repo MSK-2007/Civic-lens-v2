@@ -15,10 +15,10 @@ export function SectionHeader({ title, subtitle, action, className }: SectionHea
       className={cn('flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between', className)}
     >
       <div className="space-y-1">
-        <h2 className="text-lg font-extrabold tracking-[-0.02em] text-[#14172B] sm:text-xl">
+        <h2 className="font-display text-lg font-extrabold tracking-[-0.02em] text-[#FAFAFA] sm:text-xl">
           {title}
         </h2>
-        {subtitle ? <p className="text-sm text-[#5B6178]">{subtitle}</p> : null}
+        {subtitle ? <p className="text-sm text-[#A1A1AA]">{subtitle}</p> : null}
       </div>
       {action ? <div className="shrink-0">{action}</div> : null}
     </div>
