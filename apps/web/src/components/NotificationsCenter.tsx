@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   Badge,
@@ -62,31 +62,51 @@ export function NotificationsBellButton({
     }
   }, []);
 
+  const loadNotificationsRef = useRef(loadNotifications);
+  useEffect(() => {
+    loadNotificationsRef.current = loadNotifications;
+  }, [loadNotifications]);
+
   useEffect(() => {
     let active = true;
     async function init() {
-      try {
-        const client = createApiClient({ baseUrl: window.location.origin });
-        const me = await client.getAuthMe();
-        if (!active) return;
-        setUserId(me.user.id);
-        setRole(me.user.role);
-      } catch {
-        // Non-blocking fallback.
-      }
-      if (active) {
-        await loadNotifications();
-      }
+      const client = createApiClient({ baseUrl: window.location.origin });
+      await Promise.all([
+        client
+          .getAuthMe()
+          .then((me) => {
+            if (!active) return;
+            setUserId(me.user.id);
+            setRole(me.user.role);
+          })
+          .catch(() => undefined),
+        client
+          .listNotifications({ page: 1, pageSize: 20 })
+          .then((data) => {
+            if (!active) return;
+            setItems(data.items);
+            setUnreadCount(data.unreadCount);
+            setError(null);
+          })
+          .catch((err) => {
+            if (!active) return;
+            setError(err instanceof Error ? err.message : 'Unable to load notifications.');
+          })
+          .finally(() => {
+            if (active) setLoading(false);
+          }),
+      ]);
     }
     void init();
     return () => {
       active = false;
     };
-  }, [loadNotifications]);
+  }, []);
 
   useEffect(() => {
     if (!userId) return;
     let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | null = null;
     let channel: ReturnType<ReturnType<typeof createBrowserSupabaseClient>['channel']> | null =
       null;
     try {
@@ -102,15 +122,20 @@ export function NotificationsBellButton({
             filter: `recipient_id=eq.${userId}`,
           },
           () => {
-            if (!cancelled) {
-              void loadNotifications();
-            }
+            if (cancelled) return;
+            if (timer) clearTimeout(timer);
+            timer = setTimeout(() => {
+              if (!cancelled) {
+                void loadNotificationsRef.current();
+              }
+            }, 250);
           },
         )
         .subscribe();
 
       return () => {
         cancelled = true;
+        if (timer) clearTimeout(timer);
         if (channel) {
           void supabase.removeChannel(channel);
         }
@@ -118,25 +143,42 @@ export function NotificationsBellButton({
     } catch {
       return undefined;
     }
-  }, [userId, loadNotifications]);
+  }, [userId]);
 
   const handleMarkRead = async (id: string) => {
+    const previousItems = items;
+    const previousUnread = unreadCount;
+    const wasUnread = items.some((n) => n.id === id && !n.isRead);
+    setItems((prev) =>
+      prev.map((n) => (n.id === id ? { ...n, isRead: true, readAt: new Date().toISOString() } : n)),
+    );
+    if (wasUnread) {
+      setUnreadCount((prev) => Math.max(0, prev - 1));
+    }
     try {
       const client = createApiClient({ baseUrl: window.location.origin });
       await client.markNotificationRead(id);
-      await loadNotifications();
     } catch (err) {
+      setItems(previousItems);
+      setUnreadCount(previousUnread);
       setError(err instanceof Error ? err.message : 'Unable to mark notification as read.');
     }
   };
 
   const handleMarkAllRead = async () => {
+    const previousItems = items;
+    const previousUnread = unreadCount;
     setMarkingAll(true);
+    setItems((prev) =>
+      prev.map((n) => (n.isRead ? n : { ...n, isRead: true, readAt: new Date().toISOString() })),
+    );
+    setUnreadCount(0);
     try {
       const client = createApiClient({ baseUrl: window.location.origin });
       await client.markAllNotificationsRead();
-      await loadNotifications();
     } catch (err) {
+      setItems(previousItems);
+      setUnreadCount(previousUnread);
       setError(err instanceof Error ? err.message : 'Unable to mark all read.');
     } finally {
       setMarkingAll(false);

@@ -280,7 +280,10 @@ export async function requireAuthenticatedUser(
     );
   }
 
-  const departmentMemberships = await loadUserDepartmentMemberships(supabase, profile.id, false);
+  const departmentMemberships =
+    profile.role === 'citizen'
+      ? []
+      : await loadUserDepartmentMemberships(supabase, profile.id, false);
   const departmentIds = departmentMemberships.map((m) => m.departmentId);
 
   const user: User = {

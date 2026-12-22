@@ -603,7 +603,8 @@ export async function buildComplaintDetailAuthorized(params: {
     ...officerIds,
   ];
 
-  const [profileMap, adminsData, workloadsRes] = await Promise.all([
+  const storagePaths = (attachmentsRes.data ?? []).map((a) => a.storage_path);
+  const [profileMap, adminsData, workloadsRes, signedUrlsRes] = await Promise.all([
     fetchProfileSummaryMap(allUserIds, canAssign || row.reporter_id === authContext.userId),
     canAssign
       ? admin
@@ -619,6 +620,9 @@ export async function buildComplaintDetailAuthorized(params: {
           }),
         ).catch(() => ({ data: null }))
       : Promise.resolve({ data: null }),
+    storagePaths.length > 0
+      ? admin.storage.from(COMPLAINT_ATTACHMENTS_BUCKET).createSignedUrls(storagePaths, 900)
+      : Promise.resolve({ data: [] }),
   ]);
 
   const workloadByUser = new Map<string, { activeCount: number; overdueCount: number }>();
@@ -633,17 +637,10 @@ export async function buildComplaintDetailAuthorized(params: {
     }
   }
 
-  const storagePaths = (attachmentsRes.data ?? []).map((a) => a.storage_path);
   const signedUrlMap = new Map<string, string | null>();
-  if (storagePaths.length > 0) {
-    const { data: signedUrls } = await admin.storage
-      .from(COMPLAINT_ATTACHMENTS_BUCKET)
-      .createSignedUrls(storagePaths, 900);
-
-    for (const item of signedUrls ?? []) {
-      if (item.path) {
-        signedUrlMap.set(item.path, item.signedUrl ?? null);
-      }
+  for (const item of signedUrlsRes.data ?? []) {
+    if (item.path) {
+      signedUrlMap.set(item.path, item.signedUrl ?? null);
     }
   }
 

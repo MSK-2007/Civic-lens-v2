@@ -300,7 +300,6 @@ export function ComplaintSubmissionForm({
 
       setStatusMessage(`Submitted ${complaint.referenceNumber}. Redirecting...`);
       router.push(`/citizen/complaints/${complaint.id}`);
-      router.refresh();
     } catch (err) {
       setErrorMessage(err instanceof Error ? err.message : 'Unable to submit complaint.');
     } finally {
@@ -519,6 +518,7 @@ export function ComplaintDirectoryView({
   showCreateButton?: boolean;
 }) {
   const [search, setSearch] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
   const [status, setStatus] = useState<ComplaintStatus | 'all'>('all');
   const [priority, setPriority] = useState<ComplaintPriority | 'all'>('all');
   const [slaStatus, setSlaStatus] = useState<SlaState | 'all'>('all');
@@ -545,10 +545,17 @@ export function ComplaintDirectoryView({
   const [batchError, setBatchError] = useState<string | null>(null);
   const [exporting, setExporting] = useState(false);
 
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(search.trim());
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [search]);
+
   const fetchComplaints = useCallback(async () => {
     const client = createApiClient({ baseUrl: window.location.origin });
     return client.listComplaints({
-      search: search.trim() || undefined,
+      search: debouncedSearch || undefined,
       scope: mode === 'citizen' ? 'mine' : mode === 'admin' ? 'all' : 'department',
       status,
       priority,
@@ -564,13 +571,13 @@ export function ComplaintDirectoryView({
     });
   }, [
     assignedToMe,
+    debouncedSearch,
     departmentId,
     escalatedOnly,
     fixedDepartmentId,
     mode,
     page,
     priority,
-    search,
     slaStatus,
     sortBy,
     sortOrder,
@@ -743,6 +750,7 @@ export function ComplaintDirectoryView({
 
   useEffect(() => {
     let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | null = null;
     let supabase: ReturnType<typeof createBrowserSupabaseClient> | null = null;
     let channel: ReturnType<ReturnType<typeof createBrowserSupabaseClient>['channel']> | null =
       null;
@@ -751,9 +759,13 @@ export function ComplaintDirectoryView({
       channel = supabase
         .channel(`complaints-feed-${mode}-${fixedDepartmentId ?? 'all'}`)
         .on('postgres_changes', { event: '*', schema: 'public', table: 'complaints' }, () => {
-          if (!cancelled) {
-            void loadComplaintsRef.current();
-          }
+          if (cancelled) return;
+          if (timer) clearTimeout(timer);
+          timer = setTimeout(() => {
+            if (!cancelled) {
+              void loadComplaintsRef.current();
+            }
+          }, 300);
         })
         .subscribe();
     } catch {
@@ -761,6 +773,7 @@ export function ComplaintDirectoryView({
     }
     return () => {
       cancelled = true;
+      if (timer) clearTimeout(timer);
       if (supabase && channel) {
         void supabase.removeChannel(channel);
       }
@@ -1322,9 +1335,19 @@ export function ComplaintDetailWorkbench({
 
   useEffect(() => {
     let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | null = null;
     let supabase: ReturnType<typeof createBrowserSupabaseClient> | null = null;
     let channel: ReturnType<ReturnType<typeof createBrowserSupabaseClient>['channel']> | null =
       null;
+    const scheduleDetailRefresh = () => {
+      if (cancelled) return;
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (!cancelled) {
+          void loadDetailRef.current();
+        }
+      }, 300);
+    };
     try {
       supabase = createBrowserSupabaseClient();
       channel = supabase
@@ -1332,11 +1355,7 @@ export function ComplaintDetailWorkbench({
         .on(
           'postgres_changes',
           { event: '*', schema: 'public', table: 'complaints', filter: `id=eq.${complaintId}` },
-          () => {
-            if (!cancelled) {
-              void loadDetailRef.current();
-            }
-          },
+          scheduleDetailRefresh,
         )
         .on(
           'postgres_changes',
@@ -1346,11 +1365,7 @@ export function ComplaintDetailWorkbench({
             table: 'complaint_status_history',
             filter: `complaint_id=eq.${complaintId}`,
           },
-          () => {
-            if (!cancelled) {
-              void loadDetailRef.current();
-            }
-          },
+          scheduleDetailRefresh,
         )
         .subscribe();
     } catch {
@@ -1358,6 +1373,7 @@ export function ComplaintDetailWorkbench({
     }
     return () => {
       cancelled = true;
+      if (timer) clearTimeout(timer);
       if (supabase && channel) {
         void supabase.removeChannel(channel);
       }
@@ -1372,13 +1388,14 @@ export function ComplaintDetailWorkbench({
     setTransitioning(true);
     try {
       const client = createApiClient({ baseUrl: window.location.origin });
-      await client.updateComplaintStatus(complaintId, {
+      const { complaint: updated } = await client.updateComplaintStatus(complaintId, {
         toStatus: selectedStatus,
         reason: statusReason.trim() || undefined,
       });
       setStatusReason('');
-      setActionMsg(`Complaint transitioned to "${selectedStatus}".`);
-      await loadDetail();
+      setActionMsg(`Complaint transitioned to "${updated.status}".`);
+      setDetail((prev) => (prev ? { ...prev, complaint: updated } : prev));
+      void loadDetail();
     } catch (err) {
       setActionError(err instanceof Error ? err.message : 'Failed to update status.');
     } finally {
@@ -1400,7 +1417,8 @@ export function ComplaintDetailWorkbench({
       });
       setAssignNotes('');
       setActionMsg(`Assigned to ${assignment.assigneeName}.`);
-      await loadDetail();
+      setDetail((prev) => (prev ? { ...prev, activeAssignment: assignment } : prev));
+      void loadDetail();
     } catch (err) {
       setActionError(err instanceof Error ? err.message : 'Failed to assign officer.');
     } finally {
@@ -1424,7 +1442,8 @@ export function ComplaintDetailWorkbench({
       setActionMsg(
         `Complaint escalated to L${updated.escalationLevel ?? 1} (Priority: ${updated.priority}).`,
       );
-      await loadDetail();
+      setDetail((prev) => (prev ? { ...prev, complaint: updated } : prev));
+      void loadDetail();
     } catch (err) {
       setActionError(err instanceof Error ? err.message : 'Failed to escalate complaint.');
     } finally {
@@ -1446,7 +1465,7 @@ export function ComplaintDetailWorkbench({
       });
       setUploadCaption('');
       setActionMsg(`Uploaded evidence file "${file.name}".`);
-      await loadDetail();
+      void loadDetail();
     } catch (err) {
       setActionError(err instanceof Error ? err.message : 'Failed to upload attachment.');
     } finally {
@@ -1457,12 +1476,22 @@ export function ComplaintDetailWorkbench({
   const handleDeleteAttachment = async (attachmentId: string) => {
     setActionError(null);
     setActionMsg(null);
+    const previousDetail = detail;
+    setDetail((prev) =>
+      prev
+        ? {
+            ...prev,
+            attachments: prev.attachments.filter((a) => a.id !== attachmentId),
+          }
+        : prev,
+    );
     try {
       const client = createApiClient({ baseUrl: window.location.origin });
       await client.deleteAttachment(complaintId, attachmentId);
       setActionMsg('Attachment removed.');
-      await loadDetail();
+      void loadDetail();
     } catch (err) {
+      setDetail(previousDetail);
       setActionError(err instanceof Error ? err.message : 'Unable to delete attachment.');
     }
   };

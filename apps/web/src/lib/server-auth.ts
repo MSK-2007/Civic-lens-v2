@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import { redirect } from 'next/navigation';
 import type { Permission, User, UserDepartmentMembership, UserRole } from '@civiclens/types';
 import {
@@ -17,7 +18,7 @@ export interface ServerSessionContext {
   departmentMemberships: UserDepartmentMembership[];
 }
 
-export async function getServerSessionContext(): Promise<ServerSessionContext | null> {
+export const getServerSessionContext = cache(async (): Promise<ServerSessionContext | null> => {
   const envCheck = validatePublicWebEnv({
     NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
     NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
@@ -38,17 +39,19 @@ export async function getServerSessionContext(): Promise<ServerSessionContext | 
     return null;
   }
 
-  const { data: profile, error: profileError } = await supabase
-    .from('profiles')
-    .select('id, email, full_name, phone, avatar_url, role, is_active, created_at, updated_at')
-    .eq('id', authUser.id)
-    .single();
+  const [{ data: profile, error: profileError }, departmentMemberships] = await Promise.all([
+    supabase
+      .from('profiles')
+      .select('id, email, full_name, phone, avatar_url, role, is_active, created_at, updated_at')
+      .eq('id', authUser.id)
+      .single(),
+    loadUserDepartmentMemberships(supabase, authUser.id, false),
+  ]);
 
   if (profileError || !profile) {
     return null;
   }
 
-  const departmentMemberships = await loadUserDepartmentMemberships(supabase, profile.id, false);
   const user: User = {
     id: profile.id,
     email: profile.email,
@@ -74,7 +77,7 @@ export async function getServerSessionContext(): Promise<ServerSessionContext | 
     permissions: getPermissionsForRole(user.role),
     departmentMemberships,
   };
-}
+});
 
 export async function requireServerPageAccess(options?: {
   allowedRoles?: readonly UserRole[];

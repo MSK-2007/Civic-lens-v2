@@ -38,13 +38,11 @@ function SignOutButton() {
     setSigningOut(true);
     try {
       const apiClient = createApiClient({ baseUrl: window.location.origin });
-      await apiClient.logoutServerSession().catch(() => undefined);
       const supabase = createBrowserSupabaseClient();
-      await supabase.auth.signOut().catch(() => undefined);
+      await Promise.allSettled([apiClient.logoutServerSession(), supabase.auth.signOut()]);
     } finally {
       setSigningOut(false);
       router.push('/login');
-      router.refresh();
     }
   };
 
