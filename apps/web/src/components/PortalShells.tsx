@@ -47,7 +47,13 @@ function SignOutButton() {
   };
 
   return (
-    <Button variant="outline" size="sm" isLoading={signingOut} onClick={() => void handleLogout()}>
+    <Button
+      variant="outline"
+      size="sm"
+      isLoading={signingOut}
+      loadingText="Signing out..."
+      onClick={() => void handleLogout()}
+    >
       Sign Out
     </Button>
   );
@@ -152,7 +158,7 @@ export function CitizenShell({
             </div>
           }
         />
-        <main id="main-content" className="flex-1 bg-[#09090B] p-4 sm:p-6 lg:p-8">
+        <main id="main-content" className="cl-page-enter flex-1 bg-[#09090B] p-4 sm:p-6 lg:p-8">
           {children}
         </main>
       </div>
@@ -305,7 +311,7 @@ export function CommandShell({
             </div>
           }
         />
-        <main id="main-content" className="flex-1 bg-[#09090B] p-4 sm:p-6 lg:p-8">
+        <main id="main-content" className="cl-page-enter flex-1 bg-[#09090B] p-4 sm:p-6 lg:p-8">
           {children}
         </main>
       </div>

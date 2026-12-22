@@ -11,17 +11,19 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  DetailSkeleton,
   EmptyState,
   ErrorState,
   Input,
-  LoadingState,
   Select,
+  SyncIndicator,
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
   TableRow,
+  TableSkeleton,
   Textarea,
   type BadgeVariant,
 } from '@civiclens/design-system';
@@ -400,6 +402,7 @@ export function ComplaintSubmissionForm({
                 variant="outline"
                 size="sm"
                 isLoading={locating}
+                loadingText="Locating..."
                 onClick={handleCaptureGps}
               >
                 Capture Current GPS
@@ -492,7 +495,7 @@ export function ComplaintSubmissionForm({
             >
               Cancel
             </Link>
-            <Button type="submit" isLoading={submitting}>
+            <Button type="submit" isLoading={submitting} loadingText="Submitting...">
               Submit Complaint
             </Button>
           </div>
@@ -533,6 +536,7 @@ export function ComplaintDirectoryView({
   const [page, setPage] = useState(1);
 
   const [loading, setLoading] = useState(true);
+  const [syncing, setSyncing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<PaginatedResult<ComplaintListItem> | null>(null);
 
@@ -586,6 +590,7 @@ export function ComplaintDirectoryView({
   ]);
 
   const loadComplaints = useCallback(async () => {
+    setSyncing(true);
     try {
       const data = await fetchComplaints();
       setResult(data);
@@ -594,6 +599,7 @@ export function ComplaintDirectoryView({
       setError(err instanceof Error ? err.message : 'Unable to load complaints.');
     } finally {
       setLoading(false);
+      setSyncing(false);
     }
   }, [fetchComplaints]);
 
@@ -793,12 +799,14 @@ export function ComplaintDirectoryView({
               </CardDescription>
             </div>
             <div className="flex flex-wrap items-center gap-2">
+              {syncing && !loading ? <SyncIndicator label="Syncing..." /> : null}
               {mode !== 'citizen' ? (
                 <Button
                   type="button"
                   variant="outline"
                   size="sm"
                   isLoading={exporting}
+                  loadingText="Exporting..."
                   onClick={() => void handleExportCsv()}
                 >
                   Export CSV
@@ -1012,6 +1020,7 @@ export function ComplaintDirectoryView({
                   <Button
                     type="submit"
                     isLoading={batchSubmitting}
+                    loadingText="Assigning..."
                     disabled={!effectiveBatchAssigneeId || selectedIds.length === 0}
                   >
                     Batch Assign ({selectedIds.length})
@@ -1028,7 +1037,7 @@ export function ComplaintDirectoryView({
           ) : null}
 
           {loading ? (
-            <LoadingState label="Loading complaints..." />
+            <TableSkeleton rows={6} />
           ) : error ? (
             <ErrorState title="Failed to Load Complaints" message={error} />
           ) : !result || result.items.length === 0 ? (
@@ -1268,6 +1277,8 @@ export function ComplaintDetailWorkbench({
 }) {
   const [detail, setDetail] = useState<ComplaintDetail | null>(null);
   const [loading, setLoading] = useState(true);
+  const [syncing, setSyncing] = useState(false);
+  const [deletingAttachmentId, setDeletingAttachmentId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [actionMsg, setActionMsg] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
@@ -1299,6 +1310,7 @@ export function ComplaintDetailWorkbench({
   }, []);
 
   const loadDetail = useCallback(async () => {
+    setSyncing(true);
     try {
       const client = createApiClient({ baseUrl: window.location.origin });
       const data = await client.getComplaintDetail(complaintId);
@@ -1306,6 +1318,8 @@ export function ComplaintDetailWorkbench({
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to load complaint detail.');
       setLoading(false);
+    } finally {
+      setSyncing(false);
     }
   }, [applyDetailState, complaintId]);
 
@@ -1474,9 +1488,11 @@ export function ComplaintDetailWorkbench({
   };
 
   const handleDeleteAttachment = async (attachmentId: string) => {
+    if (deletingAttachmentId === attachmentId) return;
     setActionError(null);
     setActionMsg(null);
     const previousDetail = detail;
+    setDeletingAttachmentId(attachmentId);
     setDetail((prev) =>
       prev
         ? {
@@ -1493,11 +1509,13 @@ export function ComplaintDetailWorkbench({
     } catch (err) {
       setDetail(previousDetail);
       setActionError(err instanceof Error ? err.message : 'Unable to delete attachment.');
+    } finally {
+      setDeletingAttachmentId((curr) => (curr === attachmentId ? null : curr));
     }
   };
 
   if (loading) {
-    return <LoadingState label="Loading complaint details..." />;
+    return <DetailSkeleton />;
   }
   if (error || !detail) {
     return <ErrorState title="Complaint Unavailable" message={error ?? 'Complaint not found.'} />;
@@ -1527,6 +1545,7 @@ export function ComplaintDetailWorkbench({
           ← Back to Complaints
         </Link>
         <div className="flex flex-wrap items-center gap-2">
+          {syncing ? <SyncIndicator label="Syncing..." /> : null}
           <Badge variant="neutral">{department.code}</Badge>
           <Badge variant={statusBadgeVariant(complaint.status)}>{complaint.status}</Badge>
           <Badge variant={priorityBadgeVariant(complaint.priority)}>{complaint.priority}</Badge>
@@ -1642,7 +1661,7 @@ export function ComplaintDetailWorkbench({
                   placeholder="Provide verification details or progress summary..."
                 />
               </div>
-              <Button type="submit" isLoading={transitioning}>
+              <Button type="submit" isLoading={transitioning} loadingText="Updating...">
                 {portalMode === 'citizen' ? 'Reopen Complaint' : 'Apply Status Update'}
               </Button>
             </form>
@@ -1693,7 +1712,7 @@ export function ComplaintDetailWorkbench({
                     }
                   />
                 </div>
-                <Button type="submit" isLoading={assigning}>
+                <Button type="submit" isLoading={assigning} loadingText="Assigning...">
                   {isReassignment ? 'Reassign Officer' : 'Assign Officer'}
                 </Button>
               </form>
@@ -1751,6 +1770,7 @@ export function ComplaintDetailWorkbench({
                       type="submit"
                       variant="danger"
                       isLoading={escalating}
+                      loadingText="Escalating..."
                       disabled={escalateDisabled}
                     >
                       Escalate Complaint
@@ -1818,13 +1838,16 @@ export function ComplaintDetailWorkbench({
                       </a>
                     ) : null}
                     {portalMode === 'admin' || complaint.status === 'Reported' ? (
-                      <button
+                      <Button
                         type="button"
+                        variant="danger"
+                        size="sm"
+                        isLoading={deletingAttachmentId === att.id}
+                        loadingText="Removing..."
                         onClick={() => void handleDeleteAttachment(att.id)}
-                        className="cl-focusable cursor-pointer rounded-lg border border-[#EF4444]/30 bg-[#EF4444]/15 px-2.5 py-1 text-xs font-semibold text-[#FCA5A5] transition-colors hover:bg-[#E5484D] hover:text-white"
                       >
                         Delete
-                      </button>
+                      </Button>
                     ) : null}
                   </div>
                 </div>

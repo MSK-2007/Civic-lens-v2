@@ -8,21 +8,27 @@ import {
   CardContent,
   CardHeader,
   CardTitle,
+  DashboardSkeleton,
+  DetailSkeleton,
   Dialog,
   Dropdown,
   EmptyState,
   ErrorState,
+  FormSkeleton,
   Header,
   Input,
   LoadingState,
+  NotificationListSkeleton,
   Select,
   Sidebar,
+  SyncIndicator,
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
   TableRow,
+  TableSkeleton,
   Tabs,
   Textarea,
 } from '@civiclens/design-system';
@@ -138,5 +144,31 @@ describe('Design System Components', () => {
     expect(onRetry).toHaveBeenCalledTimes(1);
     expect(screen.getByRole('status')).toHaveTextContent('Fetching...');
     expect(screen.getByText('No Issues')).toBeInTheDocument();
+  });
+
+  it('supports Button loadingText and shared skeleton/sync components', () => {
+    render(
+      <div>
+        <Button isLoading loadingText="Saving...">
+          Save
+        </Button>
+        <SyncIndicator label="Syncing..." />
+        <DashboardSkeleton cards={2} />
+        <TableSkeleton rows={2} />
+        <DetailSkeleton />
+        <FormSkeleton />
+        <NotificationListSkeleton rows={2} />
+      </div>,
+    );
+
+    const btn = screen.getByRole('button', { name: /Saving\.\.\./i });
+    expect(btn).toBeDisabled();
+    expect(btn).toHaveAttribute('aria-busy', 'true');
+    expect(screen.getByText('Syncing...')).toBeInTheDocument();
+    expect(screen.getByRole('status', { name: 'Loading dashboard' })).toBeInTheDocument();
+    expect(screen.getByRole('status', { name: 'Loading records' })).toBeInTheDocument();
+    expect(screen.getByRole('status', { name: 'Loading complaint details' })).toBeInTheDocument();
+    expect(screen.getByRole('status', { name: 'Loading form' })).toBeInTheDocument();
+    expect(screen.getByRole('status', { name: 'Loading notifications' })).toBeInTheDocument();
   });
 });

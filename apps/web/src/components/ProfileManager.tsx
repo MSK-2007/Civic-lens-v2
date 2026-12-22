@@ -174,7 +174,7 @@ export function ProfileManager({
                 onChange={(e) => setAvatarUrl(e.target.value)}
               />
             </div>
-            <Button type="submit" isLoading={saving}>
+            <Button type="submit" isLoading={saving} loadingText="Saving...">
               Save Profile Changes
             </Button>
           </CardContent>

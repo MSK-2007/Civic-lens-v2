@@ -271,7 +271,7 @@ export function LoginForm() {
             </div>
           </div>
 
-          <Button type="submit" className="w-full" isLoading={submitting}>
+          <Button type="submit" className="w-full" isLoading={submitting} loadingText="Signing in...">
             Sign In
           </Button>
 
@@ -286,6 +286,7 @@ export function LoginForm() {
             variant="outline"
             className="w-full"
             isLoading={googleSubmitting}
+            loadingText="Connecting..."
             onClick={() => void handleGoogleLogin()}
           >
             Continue with Google
@@ -494,7 +495,12 @@ export function RegisterForm() {
             />
           </div>
 
-          <Button type="submit" className="w-full" isLoading={submitting}>
+          <Button
+            type="submit"
+            className="w-full"
+            isLoading={submitting}
+            loadingText="Creating account..."
+          >
             Create Citizen Account
           </Button>
         </CardContent>
@@ -567,7 +573,12 @@ export function ForgotPasswordForm() {
             onChange={(e) => setEmail(e.target.value)}
             required
           />
-          <Button type="submit" className="w-full" isLoading={submitting}>
+          <Button
+            type="submit"
+            className="w-full"
+            isLoading={submitting}
+            loadingText="Sending link..."
+          >
             Send Recovery Link
           </Button>
         </CardContent>
@@ -699,7 +710,12 @@ export function ResetPasswordForm() {
               visible={showPassword}
               onToggle={() => setShowPassword((prev) => !prev)}
             />
-            <Button type="submit" className="w-full" isLoading={submitting}>
+            <Button
+              type="submit"
+              className="w-full"
+              isLoading={submitting}
+              loadingText="Updating password..."
+            >
               Update Password
             </Button>
           </form>
@@ -768,7 +784,12 @@ export function VerifyEmailCard() {
             onChange={(e) => setEmail(e.target.value)}
             required
           />
-          <Button type="submit" className="w-full" isLoading={submitting}>
+          <Button
+            type="submit"
+            className="w-full"
+            isLoading={submitting}
+            loadingText="Sending..."
+          >
             Resend Verification Email
           </Button>
         </CardContent>

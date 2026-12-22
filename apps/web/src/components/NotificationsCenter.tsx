@@ -8,7 +8,7 @@ import {
   Dialog,
   EmptyState,
   ErrorState,
-  LoadingState,
+  NotificationListSkeleton,
 } from '@civiclens/design-system';
 import { createApiClient } from '@civiclens/api-client';
 import { createBrowserSupabaseClient } from '@civiclens/shared/supabase-browser';
@@ -46,6 +46,7 @@ export function NotificationsBellButton({
   const [unreadCount, setUnreadCount] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [markingId, setMarkingId] = useState<string | null>(null);
   const [markingAll, setMarkingAll] = useState(false);
 
   const loadNotifications = useCallback(async () => {
@@ -146,9 +147,11 @@ export function NotificationsBellButton({
   }, [userId]);
 
   const handleMarkRead = async (id: string) => {
+    if (markingId === id || markingAll) return;
     const previousItems = items;
     const previousUnread = unreadCount;
     const wasUnread = items.some((n) => n.id === id && !n.isRead);
+    setMarkingId(id);
     setItems((prev) =>
       prev.map((n) => (n.id === id ? { ...n, isRead: true, readAt: new Date().toISOString() } : n)),
     );
@@ -162,6 +165,8 @@ export function NotificationsBellButton({
       setItems(previousItems);
       setUnreadCount(previousUnread);
       setError(err instanceof Error ? err.message : 'Unable to mark notification as read.');
+    } finally {
+      setMarkingId((curr) => (curr === id ? null : curr));
     }
   };
 
@@ -220,6 +225,7 @@ export function NotificationsBellButton({
               size="sm"
               disabled={unreadCount === 0}
               isLoading={markingAll}
+              loadingText="Marking all..."
               onClick={() => void handleMarkAllRead()}
             >
               Mark all read
@@ -232,7 +238,7 @@ export function NotificationsBellButton({
       >
         <div className="max-h-96 space-y-3 overflow-y-auto pr-1">
           {loading ? (
-            <LoadingState label="Loading notifications..." />
+            <NotificationListSkeleton rows={4} />
           ) : error ? (
             <ErrorState title="Notification Error" message={error} />
           ) : items.length === 0 ? (
@@ -266,13 +272,16 @@ export function NotificationsBellButton({
                       </Link>
                     ) : null}
                     {!n.isRead ? (
-                      <button
+                      <Button
                         type="button"
+                        variant="ghost"
+                        size="sm"
+                        isLoading={markingId === n.id}
+                        loadingText="Marking..."
                         onClick={() => void handleMarkRead(n.id)}
-                        className="cursor-pointer font-semibold text-[#FAFAFA] hover:text-[#3B82F6]"
                       >
                         Mark read
-                      </button>
+                      </Button>
                     ) : null}
                   </div>
                 </div>

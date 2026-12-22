@@ -8,6 +8,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   size?: ButtonSize;
   isLoading?: boolean;
+  loadingText?: string;
   leftIcon?: ReactNode;
 }
 
@@ -37,6 +38,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       variant = 'primary',
       size = 'md',
       isLoading = false,
+      loadingText,
       disabled,
       leftIcon,
       children,
@@ -52,8 +54,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         disabled={disabled || isLoading}
         aria-busy={isLoading || undefined}
         className={cn(
-          'cl-focusable cl-mechanical inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl font-semibold select-none',
-          'disabled:cursor-not-allowed disabled:opacity-50',
+          'cl-focusable cl-mechanical inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl font-semibold whitespace-nowrap select-none',
+          'disabled:cursor-not-allowed disabled:opacity-55',
           variantClasses[variant],
           sizeClasses[size],
           className,
@@ -63,12 +65,12 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         {isLoading ? (
           <span
             aria-hidden="true"
-            className="inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent"
+            className="inline-block h-3.5 w-3.5 shrink-0 animate-spin rounded-full border-2 border-current border-t-transparent"
           />
         ) : (
           leftIcon
         )}
-        <span>{children}</span>
+        <span>{isLoading && loadingText ? loadingText : children}</span>
       </button>
     );
   },
