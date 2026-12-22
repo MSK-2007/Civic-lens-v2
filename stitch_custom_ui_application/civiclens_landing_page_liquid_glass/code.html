@@ -1,0 +1,1490 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicLens — Your City. Your Voice. Your Impact.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'neon-yellow': '#EFFF00',
+        'on-neon-yellow': '#191B25',
+        'navy-surface': '#0B1228',
+        'on-navy-surface': '#F8FAFC',
+        'navy-muted': '#94A3B8',
+        'light-primary': '#0035C5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0047FF',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-tint': '#E8EDFF',
+        'light-on-primary-tint': '#00228A',
+        'light-secondary': '#5C6300',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#ECFC00',
+        'light-on-secondary-container': '#1B1D00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF8FF',
+        'light-on-background': '#191B25',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#F0EFFE',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FF',
+        'light-surface-container': '#EDEDFB',
+        'light-surface-container-high': '#E2E1F0',
+        'light-surface-container-highest': '#D9D9E7',
+        'light-on-surface': '#191B25',
+        'light-on-surface-variant': '#434657',
+        'light-outline': '#747688',
+        'light-outline-variant': '#D5D7E6',
+        'light-inverse-surface': '#191B25',
+        'light-inverse-on-surface': '#F0EFFE',
+        'light-inverse-primary': '#B9C3FF',
+        'dark-primary': '#B9C3FF',
+        'dark-on-primary': '#00228A',
+        'dark-primary-container': '#0047FF',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-primary-tint': '#001866',
+        'dark-on-primary-tint': '#DDE1FF',
+        'dark-secondary': '#ECFC00',
+        'dark-on-secondary': '#1B1D00',
+        'dark-secondary-container': '#DEED00',
+        'dark-on-secondary-container': '#1B1D00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B0F1D',
+        'dark-on-background': '#E2E1F0',
+        'dark-surface': '#0B0F1D',
+        'dark-surface-dim': '#0B0F1D',
+        'dark-surface-bright': '#1D1F29',
+        'dark-surface-container-lowest': '#070912',
+        'dark-surface-container-low': '#11131D',
+        'dark-surface-container': '#1D1F29',
+        'dark-surface-container-high': '#282934',
+        'dark-surface-container-highest': '#33343F',
+        'dark-on-surface': '#E2E1F0',
+        'dark-on-surface-variant': '#C4C5DA',
+        'dark-outline': '#8E8FA3',
+        'dark-outline-variant': '#434657',
+        'dark-inverse-surface': '#E2E1F0',
+        'dark-inverse-on-surface': '#191B25',
+        'dark-inverse-primary': '#0046FA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '88px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"DM Sans"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .glass-canvas {
+      background-color: #F4F6FC;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(0, 71, 255, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 86% 18%, rgba(232, 248, 0, 0.24) 0%, transparent 40%),
+        radial-gradient(circle at 75% 52%, rgba(37, 99, 235, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 18% 72%, rgba(239, 255, 0, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 50% 92%, rgba(0, 71, 255, 0.12) 0%, transparent 44%);
+    }
+    .liquid-glass {
+      background: rgba(255, 255, 255, 0.56);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 8px 32px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    }
+    .liquid-glass-strong {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 18px 44px rgba(0, 71, 255, 0.1), inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
+    }
+    .liquid-glass-dark {
+      background: rgba(11, 18, 40, 0.88);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      border: 1px solid rgba(239, 255, 0, 0.22);
+      box-shadow: 0 24px 48px rgba(11, 18, 40, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+    .line-waves {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .line-waves__canvas {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    /* React Bits CardNav (Liquid Glass Light Theme) */
+    .card-nav {
+      --cn-panel: rgba(255, 255, 255, 0.74);
+      --cn-blur: blur(28px) saturate(190%);
+      --cn-edge: rgba(255, 255, 255, 0.88);
+      --cn-highlight: rgba(255, 255, 255, 0.96);
+      --cn-shadow: 0 18px 44px rgba(0, 71, 255, 0.1), 0 6px 16px -8px rgba(15, 23, 42, 0.12);
+      --cn-text: #0F172A;
+      --cn-muted: #475569;
+      --cn-hover: rgba(15, 23, 42, 0.05);
+      --cn-ring: #0047FF;
+      --cn-tile: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 250, 252, 0.86) 100%);
+      --cn-tile-rim: inset 0 0 0 1px rgba(226, 232, 240, 0.85), inset 0 1px 0 rgba(255, 255, 255, 1), 0 4px 10px -5px rgba(15, 23, 42, 0.1);
+      --cn-cta: linear-gradient(180deg, #0047FF 0%, #0035C5 100%);
+      --cn-cta-ink: #FFFFFF;
+      --cn-cta-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 16px -6px rgba(0, 71, 255, 0.42);
+      --cn-cta-hover: brightness(1.08);
+      --cn-max: 920px;
+      --cn-bar: 60px;
+      --cn-inset: 8px;
+      --cn-gap: 8px;
+      --cn-radius: 22px;
+      --cn-logo: 28px;
+      --cn-card: 164px;
+      position: relative;
+      width: 100%;
+      max-width: var(--cn-max);
+      height: var(--cn-bar);
+      margin: 0 auto;
+      font-size: 14px;
+      line-height: 1.4;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .card-nav__panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: 30;
+      height: var(--cn-bar);
+      border-radius: var(--cn-radius);
+      overflow: hidden;
+      background: var(--cn-panel);
+      box-shadow: var(--cn-shadow);
+      -webkit-backdrop-filter: var(--cn-blur);
+      backdrop-filter: var(--cn-blur);
+    }
+    .card-nav__rim {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border-radius: inherit;
+      box-shadow: inset 0 0 0 1px var(--cn-edge), inset 0 1px 0 var(--cn-highlight);
+      pointer-events: none;
+    }
+    .card-nav__bar {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      height: var(--cn-bar);
+      padding: 0 var(--cn-inset);
+      box-sizing: border-box;
+    }
+    .card-nav__menu {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      justify-self: start;
+      height: calc(var(--cn-bar) - var(--cn-inset) * 2);
+      padding: 0 14px 0 16px;
+      border: 0;
+      border-radius: calc(var(--cn-radius) - var(--cn-inset));
+      background: none;
+      color: var(--cn-text);
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      transition: background-color 0.2s ease;
+    }
+    .card-nav__menu:hover { background: var(--cn-hover); }
+    .card-nav__menu:focus-visible,
+    .card-nav__logo:focus-visible,
+    .card-nav__cta:focus-visible,
+    .card-nav__link:focus-visible {
+      outline: 2px solid var(--cn-ring);
+      outline-offset: 2px;
+    }
+    .card-nav__burger { position: relative; width: 18px; height: 12px; }
+    .card-nav__line {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 1.5px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), top 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-nav__line--top { top: 2.25px; }
+    .card-nav__line--bottom { top: 8.25px; }
+    .card-nav[data-open] .card-nav__line--top { top: 5.25px; transform: rotate(45deg); }
+    .card-nav[data-open] .card-nav__line--bottom { top: 5.25px; transform: rotate(-45deg); }
+    .card-nav__menu-label { position: relative; display: inline-grid; overflow: hidden; }
+    .card-nav__word { grid-area: 1 / 1; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+    .card-nav__word--close { transform: translateY(110%); }
+    .card-nav[data-open] .card-nav__word--open { transform: translateY(-110%); }
+    .card-nav[data-open] .card-nav__word--close { transform: translateY(0); }
+    .card-nav__logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      justify-self: center;
+      color: var(--cn-text);
+      text-decoration: none;
+      outline: none;
+      border-radius: 9999px;
+    }
+    .card-nav__cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      justify-self: end;
+      height: calc(var(--cn-bar) - var(--cn-inset) * 2);
+      padding: 0 18px;
+      border: 0;
+      border-radius: calc(var(--cn-radius) - var(--cn-inset));
+      background: var(--cn-cta);
+      box-shadow: var(--cn-cta-shadow);
+      color: var(--cn-cta-ink);
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: 600;
+      white-space: nowrap;
+      text-decoration: none;
+      cursor: pointer;
+      outline: none;
+      transition: filter 0.2s ease;
+    }
+    .card-nav__cta:hover { filter: var(--cn-cta-hover); }
+    .card-nav[data-narrow] .card-nav__bar { grid-template-columns: auto 1fr auto; }
+    .card-nav[data-narrow] .card-nav__logo { grid-column: 1; grid-row: 1; justify-self: start; padding-left: 10px; }
+    .card-nav[data-narrow] .card-nav__menu { grid-column: 3; grid-row: 1; justify-self: end; }
+    .card-nav[data-narrow] .card-nav__cta:not(.card-nav__cta--wide) { display: none; }
+    .card-nav__content {
+      position: absolute;
+      top: var(--cn-bar);
+      right: 0;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--cn-gap);
+      padding: 0 var(--cn-inset) var(--cn-inset);
+      box-sizing: border-box;
+      perspective: 900px;
+      visibility: hidden;
+    }
+    .card-nav[data-shown] .card-nav__content { visibility: visible; }
+    .card-nav__cards { display: flex; gap: var(--cn-gap); }
+    .card-nav[data-narrow] .card-nav__cards { flex-direction: column; }
+    .card-nav__card {
+      position: relative;
+      display: flex;
+      flex: 1 1 0;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+      min-height: var(--cn-card);
+      padding: 16px 16px 14px;
+      border-radius: calc(var(--cn-radius) - var(--cn-inset));
+      box-sizing: border-box;
+      background: var(--cn-tile);
+      box-shadow: var(--cn-tile-rim);
+      color: var(--cn-text);
+      transform-origin: 50% 0;
+      will-change: transform, opacity;
+    }
+    .card-nav__card[data-tinted] {
+      background: linear-gradient(180deg, rgba(238, 242, 255, 0.94) 0%, rgba(224, 231, 255, 0.86) 100%);
+    }
+    .card-nav[data-narrow] .card-nav__card { flex: none; min-height: 0; gap: 10px; padding: 14px 14px 12px; }
+    .card-nav[data-narrow] .card-nav__links { flex-direction: row; flex-wrap: wrap; gap: 2px 16px; }
+    .card-nav__card-head { display: flex; flex-direction: column; gap: 4px; }
+    .card-nav__label { font-size: 16px; font-weight: 600; letter-spacing: -0.015em; color: var(--cn-text); }
+    .card-nav__description { margin: 0; color: var(--cn-muted); font-size: 13px; line-height: 1.45; }
+    .card-nav__links { display: flex; flex-direction: column; gap: 4px; margin: auto 0 0; padding: 0; list-style: none; }
+    .card-nav__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 3px 0;
+      border: 0;
+      border-radius: 6px;
+      background: none;
+      color: var(--cn-text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      outline: none;
+      transition: color 0.2s ease;
+    }
+    .card-nav__link:hover { color: #0035C5; }
+    .card-nav__arrow { position: relative; display: inline-block; flex: none; width: 14px; height: 14px; overflow: hidden; }
+    .card-nav__arrow-icon { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .card-nav__arrow-icon--in { transform: translate(-110%, 110%); }
+    .card-nav__link:hover .card-nav__arrow-icon--out,
+    .card-nav__link:focus-visible .card-nav__arrow-icon--out { transform: translate(110%, -110%); }
+    .card-nav__link:hover .card-nav__arrow-icon--in,
+    .card-nav__link:focus-visible .card-nav__arrow-icon--in { transform: translate(0, 0); }
+    .card-nav__cta--wide { display: none; width: 100%; height: 44px; }
+    .card-nav[data-narrow] .card-nav__cta--wide { display: flex; }
+    @media (prefers-reduced-motion: reduce) {
+      .card-nav__line, .card-nav__word, .card-nav__arrow-icon { transition: none; }
+    }
+  </style>
+</head>
+<body class="relative min-h-[1024px] glass-canvas text-light-on-surface font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- React Bits LineWaves WebGL2 Ambient Backdrop -->
+  <div id="line-waves-bg" class="line-waves" aria-hidden="true">
+    <canvas class="line-waves__canvas"></canvas>
+  </div>
+
+  <!-- React Bits CardNav Liquid Glass Navigation -->
+  <header class="sticky top-4 z-30 px-4 sm:px-6 lg:px-8">
+    <div id="civic-card-nav" class="card-nav">
+      <nav class="card-nav__panel" aria-label="Main">
+        <div class="card-nav__bar">
+          <button type="button" class="card-nav__menu" aria-expanded="false" aria-controls="card-nav-content">
+            <span class="card-nav__burger" aria-hidden="true">
+              <span class="card-nav__line card-nav__line--top"></span>
+              <span class="card-nav__line card-nav__line--bottom"></span>
+            </span>
+            <span class="card-nav__menu-label">
+              <span class="card-nav__word card-nav__word--open" aria-hidden="false">Menu</span>
+              <span class="card-nav__word card-nav__word--close" aria-hidden="true">Close</span>
+            </span>
+          </button>
+
+          <a href="../civiclens-landing-glass/CivicLensLandingGlass.html" class="card-nav__logo" aria-label="CivicLens Home">
+            <span class="w-8 h-8 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center shadow-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_city</span>
+            </span>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">CivicLens</span>
+          </a>
+
+          <a href="../civiclens-report-glass/CivicLensReportGlass.html" class="card-nav__cta">Report an Issue</a>
+        </div>
+
+        <div id="card-nav-content" class="card-nav__content" aria-hidden="true">
+          <div class="card-nav__cards">
+            <div class="card-nav__card" data-tinted>
+              <div class="card-nav__card-head">
+                <span class="card-nav__label">Platform</span>
+                <p class="card-nav__description">How CivicLens connects residents with city crews.</p>
+              </div>
+              <ul class="card-nav__links">
+                <li>
+                  <a href="../civiclens-landing-glass/CivicLensLandingGlass.html" class="card-nav__link">
+                    <span class="card-nav__arrow" aria-hidden="true">
+                      <svg class="card-nav__arrow-icon card-nav__arrow-icon--out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"></path></svg>
+                      <svg class="card-nav__arrow-icon card-nav__arrow-icon--in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"></path></svg>
+                    </span>
+                    Overview
+                  </a>
+                </li>
+                <li>
+                  <a href="../civiclens-about-glass/CivicLensAboutGlass.html" class="card-nav__link">
+                    <span class="card-nav__arrow" aria-hidden="true">
+                      <svg class="card-nav__arrow-icon card-nav__arrow-icon--out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"></path></svg>
+                      <svg class="card-nav__arrow-icon card-nav__arrow-icon--in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"></path></svg>
+                    </span>
+                    About Us
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="card-nav__card">
+              <div class="card-nav__card-head">
+                <span class="card-nav__label">Civic Services</span>
+                <p class="card-nav__description">File street-level reports and follow live dispatch.</p>
+              </div>
+              <ul class="card-nav__links">
+                <li>
+                  <a href="../civiclens-report-glass/CivicLensReportGlass.html" class="card-nav__link">
+                    <span class="card-nav__arrow" aria-hidden="true">
+                      <svg class="card-nav__arrow-icon card-nav__arrow-icon--out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"></path></svg>
+                      <svg class="card-nav__arrow-icon card-nav__arrow-icon--in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"></path></svg>
+                    </span>
+                    Report an Issue
+                  </a>
+                </li>
+                <li>
+                  <a href="../civiclens-tracker-glass/CivicLensTrackerGlass.html" class="card-nav__link">
+                    <span class="card-nav__arrow" aria-hidden="true">
+                      <svg class="card-nav__arrow-icon card-nav__arrow-icon--out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"></path></svg>
+                      <svg class="card-nav__arrow-icon card-nav__arrow-icon--in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"></path></svg>
+                    </span>
+                    Issue Tracker
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="card-nav__card">
+              <div class="card-nav__card-head">
+                <span class="card-nav__label">Resident Access</span>
+                <p class="card-nav__description">Manage your neighborhood alerts and drafts.</p>
+              </div>
+              <ul class="card-nav__links">
+                <li>
+                  <a href="../civiclens-signin-glass/CivicLensSignInGlass.html" class="card-nav__link">
+                    <span class="card-nav__arrow" aria-hidden="true">
+                      <svg class="card-nav__arrow-icon card-nav__arrow-icon--out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"></path></svg>
+                      <svg class="card-nav__arrow-icon card-nav__arrow-icon--in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"></path></svg>
+                    </span>
+                    Sign In
+                  </a>
+                </li>
+                <li>
+                  <a href="../civiclens-signin-glass/CivicLensSignInGlass.html" class="card-nav__link">
+                    <span class="card-nav__arrow" aria-hidden="true">
+                      <svg class="card-nav__arrow-icon card-nav__arrow-icon--out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"></path></svg>
+                      <svg class="card-nav__arrow-icon card-nav__arrow-icon--in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"></path></svg>
+                    </span>
+                    Create Account
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <a href="../civiclens-report-glass/CivicLensReportGlass.html" class="card-nav__cta card-nav__cta--wide" tabindex="-1">Report an Issue</a>
+        </div>
+        <span class="card-nav__rim"></span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- Hero Section -->
+    <section class="py-16 lg:py-20">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Left Column: Value Proposition -->
+        <div class="lg:col-span-5 flex flex-col items-start gap-6">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-neon-yellow text-on-neon-yellow shadow-sm border border-on-neon-yellow/10">
+            <span class="w-2 h-2 rounded-full bg-light-primary-container" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Smarter Cities. Better Communities.</span>
+          </div>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+            Your City.<br>
+            Your Voice.<br>
+            <span class="text-light-primary-container">Your Impact.</span>
+          </h1>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+            A smarter way to report civic issues, track their progress, and help build cleaner, safer, and better-connected communities.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-light-primary-container text-light-on-primary-container shadow-lg font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary-container focus-visible:ring-offset-2">
+              <span data-design-text-token="label-lg">Report an Issue</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+
+            <a href="#categories" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full liquid-glass text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary-container focus-visible:ring-offset-2">
+              <span data-design-text-token="label-lg">Explore Categories</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Live Civic Map Preview -->
+        <div class="lg:col-span-7">
+          <div class="rounded-2xl liquid-glass-strong p-2.5 overflow-hidden">
+            <div class="rounded-xl overflow-hidden border border-light-surface/70">
+              <!-- Map Top Bar -->
+              <div class="px-5 py-3.5 liquid-glass flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Live Civic Map</span>
+                  <span id="map-active-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-primary-tint text-light-on-primary-tint font-label text-label-md tabular-nums">
+                    <span data-design-text-token="label-md">3 active</span>
+                  </span>
+                </div>
+
+                <!-- Filter Pills -->
+                <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter map issues">
+                  <button type="button" data-filter="all" class="map-filter-btn px-3 py-1 rounded-full bg-navy-surface text-on-navy-surface font-label text-label-md transition-colors duration-state-change ease-state-change">All</button>
+                  <button type="button" data-filter="roads" class="map-filter-btn px-3 py-1 rounded-full bg-light-surface/70 text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">Roads</button>
+                  <button type="button" data-filter="water" class="map-filter-btn px-3 py-1 rounded-full bg-light-surface/70 text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">Water</button>
+                  <button type="button" data-filter="power" class="map-filter-btn px-3 py-1 rounded-full bg-light-surface/70 text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">Power</button>
+                  <button type="button" data-filter="traffic" class="map-filter-btn px-3 py-1 rounded-full bg-light-surface/70 text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">Traffic</button>
+                </div>
+              </div>
+
+              <!-- Vector Map Canvas -->
+              <div class="relative h-[380px] bg-light-surface-container-low overflow-hidden">
+                <!-- Stylized City Street Grid SVG -->
+                <svg viewBox="0 0 720 380" class="w-full h-full object-cover" aria-hidden="true">
+                  <!-- City Blocks -->
+                  <rect x="0" y="0" width="720" height="380" fill="#E8EDFF"></rect>
+                  <rect x="32" y="28" width="120" height="72" rx="12" fill="#E0E7FF" opacity="0.7"></rect>
+                  <rect x="176" y="28" width="160" height="72" rx="12" fill="#E2E8F0" opacity="0.6"></rect>
+                  <rect x="360" y="28" width="140" height="72" rx="12" fill="#D1FAE5" opacity="0.6"></rect>
+                  <rect x="524" y="28" width="164" height="72" rx="12" fill="#E0E7FF" opacity="0.6"></rect>
+
+                  <rect x="32" y="124" width="120" height="108" rx="12" fill="#E2E8F0" opacity="0.55"></rect>
+                  <rect x="176" y="124" width="160" height="108" rx="12" fill="#E0E7FF" opacity="0.7"></rect>
+                  <rect x="360" y="124" width="140" height="108" rx="12" fill="#E2E8F0" opacity="0.55"></rect>
+                  <rect x="524" y="124" width="164" height="108" rx="12" fill="#DBEAFE" opacity="0.65"></rect>
+
+                  <rect x="32" y="256" width="120" height="96" rx="12" fill="#E2E8F0" opacity="0.6"></rect>
+                  <rect x="176" y="256" width="160" height="96" rx="12" fill="#D1FAE5" opacity="0.5"></rect>
+                  <rect x="360" y="256" width="140" height="96" rx="12" fill="#E0E7FF" opacity="0.6"></rect>
+                  <rect x="524" y="256" width="164" height="96" rx="12" fill="#E2E8F0" opacity="0.55"></rect>
+
+                  <!-- Major Streets -->
+                  <line x1="0" y1="112" x2="720" y2="112" stroke="#FFFFFF" stroke-width="10" opacity="0.9"></line>
+                  <line x1="0" y1="244" x2="720" y2="244" stroke="#FFFFFF" stroke-width="12" opacity="0.9"></line>
+                  <line x1="164" y1="0" x2="164" y2="380" stroke="#FFFFFF" stroke-width="10" opacity="0.9"></line>
+                  <line x1="348" y1="0" x2="348" y2="380" stroke="#FFFFFF" stroke-width="12" opacity="0.9"></line>
+                  <line x1="512" y1="0" x2="512" y2="380" stroke="#FFFFFF" stroke-width="10" opacity="0.9"></line>
+
+                  <!-- Routing Arc connecting CivicLens pins -->
+                  <path d="M 164 112 Q 256 64 348 164 T 560 112" fill="none" stroke="#0047FF" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.75"></path>
+                </svg>
+
+                <!-- Floating Resolved Badge -->
+                <div class="absolute top-5 right-5">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full liquid-glass-strong text-on-success-container font-label text-label-md">
+                    <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+                    <span data-design-text-token="label-md">Resolved</span>
+                  </span>
+                </div>
+
+                <!-- Map Pins -->
+                <button type="button" data-pin="roads" aria-label="Inspect Pothole and Curb Repair on Oakridge Ave" class="map-pin absolute top-36 left-[332px] w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary-container shadow-lg ring-4 ring-light-primary-tint flex items-center justify-center transition-transform duration-state-change ease-state-change hover:scale-110">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit_road</span>
+                </button>
+
+                <button type="button" data-pin="water" aria-label="Inspect Storm Drain Overflow on Pine St" class="map-pin absolute top-24 left-[148px] w-8 h-8 rounded-full bg-warning text-light-surface shadow-md ring-4 ring-warning-container flex items-center justify-center transition-transform duration-state-change ease-state-change hover:scale-110">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">water_drop</span>
+                </button>
+
+                <button type="button" data-pin="power" aria-label="Inspect Streetlight Outage on 4th Ave" class="map-pin absolute top-24 left-[544px] w-8 h-8 rounded-full bg-success text-light-surface shadow-md ring-4 ring-success-container flex items-center justify-center transition-transform duration-state-change ease-state-change hover:scale-110">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">bolt</span>
+                </button>
+
+                <!-- Bottom-Left Liquid Glass Issue Summary Card -->
+                <article id="map-issue-card" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="absolute bottom-5 left-5 right-5 sm:right-auto sm:w-80 p-4 rounded-xl liquid-glass-strong flex flex-col gap-2.5">
+                  <header class="flex items-start justify-between gap-2">
+                    <div>
+                      <h3 id="issue-card-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Pothole &amp; Curb Repair</h3>
+                      <p id="issue-card-location" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Oakridge Ave &amp; 12th Street</p>
+                    </div>
+                    <span id="issue-card-status" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-md">
+                      <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                      <span data-design-text-token="label-md">In Progress</span>
+                    </span>
+                  </header>
+                  <div class="flex items-center justify-between pt-1.5 border-t border-light-outline-variant/60">
+                    <span id="issue-card-dept" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">ROADS DEPT</span>
+                    <span id="issue-card-time" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Updated 14m ago</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-16 lg:py-20">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-12">
+        <div class="max-w-2xl flex flex-col gap-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">How It Works</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+            From street-level report to clear resolution.
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            A straightforward three-step workflow designed to keep residents informed and city teams accountable.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <!-- Step 01 -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full p-7 rounded-2xl liquid-glass flex flex-col gap-4 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="w-10 h-10 rounded-full bg-light-primary-tint text-light-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_location_alt</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant tabular-nums">STEP 01</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Report the issue clearly</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Select a category, enter the address or drop a pin, and attach a photo so crews know what equipment to bring.
+            </p>
+          </article>
+
+          <!-- Step 02 -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full p-7 rounded-2xl liquid-glass flex flex-col gap-4 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="w-10 h-10 rounded-full bg-light-primary-tint text-light-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">alt_route</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant tabular-nums">STEP 02</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Routed to the right team</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Your report is automatically dispatched to the responsible municipal department for review and prioritization.
+            </p>
+          </article>
+
+          <!-- Step 03 -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full p-7 rounded-2xl liquid-glass flex flex-col gap-4 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="w-10 h-10 rounded-full bg-light-primary-tint text-light-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">task_alt</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant tabular-nums">STEP 03</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Track every status update</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Follow real-time progress from submission to resolution with transparent feedback at every stage.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="py-16 lg:py-20">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+          <div class="lg:col-span-7 flex flex-col gap-3">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary-container">Departments &amp; Categories</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              Six dedicated municipal departments.
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Every report is routed to a specialized team equipped to inspect, schedule, and resolve street-level complaints.
+            </p>
+          </div>
+        </div>
+
+        <!-- 6 Department Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          <!-- Roads -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full p-6 rounded-2xl liquid-glass-strong flex flex-col gap-3 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
+            <header class="flex items-center justify-between gap-2">
+              <div class="w-10 h-10 rounded-full bg-light-primary-tint text-light-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit_road</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">Active</span>
+            </header>
+            <div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Roads</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary-container">Roads &amp; Infrastructure</p>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Potholes, damaged pavements, blocked drains, road hazards, and unsafe traffic conditions.
+            </p>
+          </article>
+
+          <!-- Waste -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full p-6 rounded-2xl liquid-glass-strong flex flex-col gap-3 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
+            <header class="flex items-center justify-between gap-2">
+              <div class="w-10 h-10 rounded-full bg-light-primary-tint text-light-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">Active</span>
+            </header>
+            <div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Waste</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary-container">Waste Management</p>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Missed collections, overflowing bins, illegal dumping, and neighborhood sanitation issues.
+            </p>
+          </article>
+
+          <!-- Water -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full p-6 rounded-2xl liquid-glass-strong flex flex-col gap-3 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
+            <header class="flex items-center justify-between gap-2">
+              <div class="w-10 h-10 rounded-full bg-light-primary-tint text-light-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">water_drop</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">Active</span>
+            </header>
+            <div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Water</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary-container">Water &amp; Drainage</p>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Pipe leaks, water main breaks, sewer overflows, clogged storm drains, and standing water.
+            </p>
+          </article>
+
+          <!-- Electricity -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full p-6 rounded-2xl liquid-glass-strong flex flex-col gap-3 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
+            <header class="flex items-center justify-between gap-2">
+              <div class="w-10 h-10 rounded-full bg-light-primary-tint text-light-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">Active</span>
+            </header>
+            <div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Electricity</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary-container">Electricity &amp; Lighting</p>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Broken streetlights, exposed wiring, power outages, damaged poles, and dark public walkways.
+            </p>
+          </article>
+
+          <!-- Environment -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full p-6 rounded-2xl liquid-glass-strong flex flex-col gap-3 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
+            <header class="flex items-center justify-between gap-2">
+              <div class="w-10 h-10 rounded-full bg-light-primary-tint text-light-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">park</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">Active</span>
+            </header>
+            <div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Environment</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary-container">Public Spaces &amp; Parks</p>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Fallen trees, overgrown vegetation, damaged park benches, and public green space upkeep.
+            </p>
+          </article>
+
+          <!-- Traffic -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full p-6 rounded-2xl liquid-glass-strong flex flex-col gap-3 transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
+            <header class="flex items-center justify-between gap-2">
+              <div class="w-10 h-10 rounded-full bg-light-primary-tint text-light-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">traffic</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">Active</span>
+            </header>
+            <div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Traffic</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary-container">Traffic &amp; Road Safety</p>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Malfunctioning traffic signals, faded crosswalks, missing signs, and pedestrian crossing hazards.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-16 lg:py-20">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-12">
+        <div class="max-w-2xl flex flex-col gap-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary-container">Platform Features</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+            Built for clarity on both sides of the desk.
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Designed to eliminate guesswork for residents reporting issues and municipal teams coordinating repairs.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+          <!-- Feature Card 1 -->
+          <article class="p-8 rounded-2xl liquid-glass flex flex-col justify-between gap-8">
+            <div class="flex flex-col gap-3">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary-container">Guided Reporting</span>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+                Capture every detail in one guided submission
+              </h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Structured fields for location, department, and urgency ensure field crews arrive with the right tools on the first visit.
+              </p>
+            </div>
+
+            <!-- Mini UI Preview -->
+            <div class="p-4 rounded-xl liquid-glass-strong grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="p-3 rounded-lg bg-light-surface/70 border border-light-surface/80">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">CATEGORY</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Roads</span>
+              </div>
+              <div class="p-3 rounded-lg bg-light-surface/70 border border-light-surface/80">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">LOCATION</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Oakridge Ave</span>
+              </div>
+              <div class="p-3 rounded-lg bg-light-primary-tint/90 border border-light-primary-container/40">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary-tint block">PRIORITY</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary-container">High</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Feature Card 2 -->
+          <article class="p-8 rounded-2xl liquid-glass flex flex-col justify-between gap-8">
+            <div class="flex flex-col gap-3">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary-container">Live Status</span>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+                Follow every step without guesswork
+              </h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Every status transition is timestamped and visible to the resident, from initial triage to final field verification.
+              </p>
+            </div>
+
+            <!-- Mini Status Timeline -->
+            <div class="p-5 rounded-xl liquid-glass-strong flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-light-primary-container" aria-hidden="true"></span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Submitted by Resident</span>
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">09:14 AM</span>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-warning" aria-hidden="true"></span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Assigned to Roads Crew</span>
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">10:02 AM</span>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true"></span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Resolved &amp; Verified</span>
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">02:45 PM</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dark Navy Liquid Glass CTA Banner -->
+    <section id="cta" class="py-12 lg:py-16">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="rounded-2xl liquid-glass-dark text-on-navy-surface p-8 lg:p-14 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+          <div class="max-w-xl flex flex-col gap-3">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-neon-yellow">Take Action</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-navy-surface text-balance">
+              Ready to report an issue?
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-navy-muted text-pretty">
+              Submit a street-level report in under a minute and track it directly through municipal resolution.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-light-primary-container text-light-on-primary-container shadow-lg font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary-container">
+              <span data-design-text-token="label-lg">Report an Issue</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+
+            <button type="button" class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-light-surface text-light-on-surface font-label text-label-lg transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary-container">
+              <span data-design-text-token="label-lg">Sign In</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 liquid-glass py-12">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div class="flex flex-col gap-3">
+        <div class="inline-flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_city</span>
+          </span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">CivicLens</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+          Connecting residents and municipal teams for faster, transparent neighborhood upkeep.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-2.5">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">Platform</span>
+        <a href="#how-it-works" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">How it Works</a>
+        <a href="#categories" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Categories</a>
+        <a href="#features" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Features</a>
+      </div>
+
+      <div class="flex flex-col gap-2.5">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">Departments</span>
+        <a href="#categories" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Roads &amp; Infrastructure</a>
+        <a href="#categories" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Water &amp; Drainage</a>
+        <a href="#categories" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Electricity &amp; Lighting</a>
+      </div>
+
+      <div class="flex flex-col gap-2.5">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">Account</span>
+        <a href="#cta" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Report an Issue</a>
+        <a href="#cta" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Sign In</a>
+        <a href="#cta" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Create Account</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Map Filter Script -->
+  <script>
+    (function () {
+      var issues = {
+        all: {
+          count: '3 active',
+          title: 'Pothole & Curb Repair',
+          location: 'Oakridge Ave & 12th Street',
+          dept: 'ROADS DEPT',
+          time: 'Updated 14m ago',
+          status: 'In Progress',
+          statusVariant: 'warning'
+        },
+        roads: {
+          count: '1 active',
+          title: 'Pothole & Curb Repair',
+          location: 'Oakridge Ave & 12th Street',
+          dept: 'ROADS DEPT',
+          time: 'Updated 14m ago',
+          status: 'In Progress',
+          statusVariant: 'warning'
+        },
+        water: {
+          count: '1 active',
+          title: 'Storm Drain Overflow',
+          location: 'Pine St & 5th Ave',
+          dept: 'WATER DEPT',
+          time: 'Updated 32m ago',
+          status: 'In Progress',
+          statusVariant: 'warning'
+        },
+        power: {
+          count: '1 resolved',
+          title: 'Streetlight Outage',
+          location: '4th Ave & Cedar Blvd',
+          dept: 'ELECTRICITY DEPT',
+          time: 'Resolved 1h ago',
+          status: 'Resolved',
+          statusVariant: 'success'
+        },
+        traffic: {
+          count: '0 active',
+          title: 'Crosswalk Signal Check',
+          location: 'Market St & 9th',
+          dept: 'TRAFFIC DEPT',
+          time: 'No open hazards',
+          status: 'Resolved',
+          statusVariant: 'success'
+        }
+      };
+
+      var filterButtons = document.querySelectorAll('.map-filter-btn');
+      var countEl = document.querySelector('#map-active-count span');
+      var titleEl = document.getElementById('issue-card-title');
+      var locationEl = document.getElementById('issue-card-location');
+      var deptEl = document.getElementById('issue-card-dept');
+      var timeEl = document.getElementById('issue-card-time');
+      var statusBadge = document.getElementById('issue-card-status');
+      var pins = document.querySelectorAll('.map-pin');
+
+      function setFilter(key) {
+        var data = issues[key] || issues.all;
+        if (countEl) countEl.textContent = data.count;
+        if (titleEl) titleEl.textContent = data.title;
+        if (locationEl) locationEl.textContent = data.location;
+        if (deptEl) deptEl.textContent = data.dept;
+        if (timeEl) timeEl.textContent = data.time;
+
+        if (statusBadge) {
+          var isSuccess = data.statusVariant === 'success';
+          statusBadge.className = 'shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-label text-label-md ' +
+            (isSuccess ? 'bg-success-container text-on-success-container' : 'bg-warning-container text-on-warning-container');
+          statusBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full ' + (isSuccess ? 'bg-success' : 'bg-warning') + '" aria-hidden="true"></span>' +
+            '<span data-design-text-token="label-md">' + data.status + '</span>';
+        }
+
+        filterButtons.forEach(function (btn) {
+          var active = btn.getAttribute('data-filter') === key;
+          btn.className = 'map-filter-btn px-3 py-1 rounded-full font-label text-label-md transition-colors duration-state-change ease-state-change ' +
+            (active ? 'bg-navy-surface text-on-navy-surface' : 'bg-light-surface-container text-light-on-surface-variant hover:text-light-on-surface');
+        });
+
+        pins.forEach(function (pin) {
+          var pinCat = pin.getAttribute('data-pin');
+          pin.hidden = key !== 'all' && pinCat !== key;
+        });
+      }
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setFilter(btn.getAttribute('data-filter'));
+        });
+      });
+
+      pins.forEach(function (pin) {
+        pin.addEventListener('click', function () {
+          setFilter(pin.getAttribute('data-pin'));
+        });
+      });
+    })();
+  </script>
+  <!-- React Bits LineWaves WebGL2 Engine -->
+  <script>
+    (function () {
+      var container = document.getElementById('line-waves-bg');
+      var canvas = container ? container.querySelector('.line-waves__canvas') : null;
+      if (!container || !canvas) return;
+      var PIXEL_BUDGET = 2.4e6;
+      var MAX_RIPPLES = 4;
+      var VERTEX = '#version 300 es\n' +
+        'const vec2 corners[3] = vec2[3](vec2(-1.0, -1.0), vec2(3.0, -1.0), vec2(-1.0, 3.0));\n' +
+        'void main() { gl_Position = vec4(corners[gl_VertexID], 0.0, 1.0); }';
+      var FRAGMENT = '#version 300 es\n' +
+        'precision highp float;\n' +
+        'uniform vec2 uResolution;\n' +
+        'uniform float uPixel;\n' +
+        'uniform float uTime;\n' +
+        'uniform float uLines;\n' +
+        'uniform float uWidth;\n' +
+        'uniform float uGlow;\n' +
+        'uniform float uBrightness;\n' +
+        'uniform float uHighlight;\n' +
+        'uniform float uHighlightWidth;\n' +
+        'uniform float uWarp;\n' +
+        'uniform float uScale;\n' +
+        'uniform float uRotation;\n' +
+        'uniform vec3 uColor1;\n' +
+        'uniform vec3 uColor2;\n' +
+        'uniform vec3 uColor3;\n' +
+        'uniform float uCycle;\n' +
+        'uniform float uEdge;\n' +
+        'uniform vec4 uMouse;\n' +
+        'uniform vec4 uRipples[' + MAX_RIPPLES + '];\n' +
+        'uniform float uReveal;\n' +
+        'uniform float uLight;\n' +
+        'uniform float uOpacity;\n' +
+        'out vec4 fragColor;\n' +
+        'vec2 rotate(vec2 p, float a) { float c = cos(a); float s = sin(a); return vec2(c * p.x - s * p.y, s * p.x + c * p.y); }\n' +
+        'float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }\n' +
+        'float noise(vec2 p) {\n' +
+        '  vec2 i = floor(p); vec2 f = p - i;\n' +
+        '  vec2 w = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);\n' +
+        '  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), w.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), w.x), w.y);\n' +
+        '}\n' +
+        'float smootherstep(float edge0, float edge1, float x) {\n' +
+        '  float t = clamp((x - edge0) / (edge1 - edge0), 0.0, 1.0);\n' +
+        '  return t * t * t * (t * (t * 6.0 - 15.0) + 10.0);\n' +
+        '}\n' +
+        'float bend(vec2 p, float t) {\n' +
+        '  vec2 q = p * 2.0 / uScale;\n' +
+        '  float w = 0.6 * sin(q.x * 0.55 + t * 0.4 + 0.6 * sin(q.y * 0.9 - t * 0.28));\n' +
+        '  w += 0.21 * sin(q.x * 1.3 - t * 0.33 + q.y * 0.8 + 1.3);\n' +
+        '  w += 0.12 * sin(q.y * 2.3 + q.x * 0.9 - t * 0.37 + 0.4);\n' +
+        '  return w * uWarp * uScale * 0.46;\n' +
+        '}\n' +
+        'float river(vec2 p, float y, float t) {\n' +
+        '  float drift = 0.7 * (0.18 * sin(p.x * 1.6 - t * 0.33 + 0.7) + 0.1 * sin(p.x * 3.1 + t * 0.21));\n' +
+        '  float center = 0.5 * (0.2 * sin(t * 0.17) + 0.08 * sin(t * 0.29 + 1.3));\n' +
+        '  float width = 0.13 * uHighlightWidth;\n' +
+        '  float near = (y - center - drift) / width;\n' +
+        '  float far = (y + 0.22 * sin(t * 0.13 + 2.0) - drift * 0.6 + 0.3) / (width * 0.55);\n' +
+        '  return max(exp(-near * near), exp(-far * far) * 0.7);\n' +
+        '}\n' +
+        'vec3 palette(float x) {\n' +
+        '  x = fract(x) * 3.0;\n' +
+        '  if (x < 1.0) return mix(uColor1, uColor2, smoothstep(0.0, 1.0, x));\n' +
+        '  if (x < 2.0) return mix(uColor2, uColor3, smoothstep(1.0, 2.0, x));\n' +
+        '  return mix(uColor3, uColor1, smoothstep(2.0, 3.0, x));\n' +
+        '}\n' +
+        'void main() {\n' +
+        '  float aspect = uResolution.x / uResolution.y;\n' +
+        '  vec2 uv = gl_FragCoord.xy / uResolution;\n' +
+        '  vec2 p = rotate((gl_FragCoord.xy - 0.5 * uResolution) / uResolution.y, uRotation);\n' +
+        '  float t = uTime;\n' +
+        '  vec2 mouse = rotate(uMouse.xy, uRotation);\n' +
+        '  vec2 toMouse = p - mouse;\n' +
+        '  float lens = exp(-dot(toMouse, toMouse) / (uMouse.w * uMouse.w));\n' +
+        '  p.y -= (p.y - mouse.y) * lens * uMouse.z;\n' +
+        '  float ring = 0.0;\n' +
+        '  for (int i = 0; i < ' + MAX_RIPPLES + '; i++) {\n' +
+        '    vec4 ripple = uRipples[i];\n' +
+        '    if (ripple.w <= 0.0) continue;\n' +
+        '    float x = (length(p - rotate(ripple.xy, uRotation)) - ripple.z * 0.6) / 0.08;\n' +
+        '    float fade = exp(-ripple.z * 1.3) * smoothstep(0.0, 0.12, ripple.z);\n' +
+        '    float bump = exp(-x * x);\n' +
+        '    p.y -= x * bump * 0.07 * fade;\n' +
+        '    ring += bump * fade;\n' +
+        '  }\n' +
+        '  float w = bend(p, t);\n' +
+        '  float y = p.y + w;\n' +
+        '  float phi = y * uLines;\n' +
+        '  float fw = max(fwidth(phi), 1e-5);\n' +
+        '  float crowd = smoothstep(0.18, 0.5, fw);\n' +
+        '  float fold = smoothstep(1.3, 2.2, fw * uResolution.y / uLines);\n' +
+        '  float shimmer = mix(1.0, smoothstep(0.15, 0.85, noise(vec2(y * 1.6 + t * 0.07, p.x * 0.55 - t * 0.22))), 0.5);\n' +
+        '  float lit = max(river(p, y, t), fold * 0.9) * shimmer;\n' +
+        '  float light = mix(1.0, 0.07 + 0.93 * lit, uHighlight);\n' +
+        '  light += (1.0 - light) * min(lens * step(0.0001, uMouse.z) * 0.9 + ring * 0.6, 1.0);\n' +
+        '  float dist = abs(fract(phi + 0.5) - 0.5) / fw;\n' +
+        '  float width = uWidth * uPixel * (1.0 + mix(1.5, 0.6, uLight) * lit * uHighlight);\n' +
+        '  float cover = clamp(min(dist + width * 0.5, 0.5) - max(dist - width * 0.5, -0.5), 0.0, 1.0);\n' +
+        '  cover = mix(cover, min(width * fw, 1.0), crowd);\n' +
+        '  float halo = exp(-dist / (2.2 * uPixel)) * (1.0 - crowd) * uGlow;\n' +
+        '  float thread = mix(1.0, 0.55 + 0.45 * hash(vec2(floor(phi + 0.5), 7.3)), 0.45 * (1.0 - crowd));\n' +
+        '  float span = 0.5 * sqrt(aspect * aspect + 1.0);\n' +
+        '  float sweep = -span + (2.0 * span + 0.6) * uReveal;\n' +
+        '  float reveal = 1.0 - smoothstep(sweep - 0.6, sweep, p.x);\n' +
+        '  float edge = 1.0;\n' +
+        '  if (uEdge > 0.0) {\n' +
+        '    float ex = min(uv.x, 1.0 - uv.x) * aspect;\n' +
+        '    float ey = min(uv.y, 1.0 - uv.y);\n' +
+        '    edge = smootherstep(0.0, uEdge * 0.5, ex) * smootherstep(0.0, uEdge * 0.5, ey);\n' +
+        '  }\n' +
+        '  vec3 tint = palette(y * 0.3 + p.x * 0.2 + uCycle);\n' +
+        '  float grain = (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5) / 255.0;\n' +
+        '  if (uLight > 0.5) {\n' +
+        '    float low = min(tint.r, min(tint.g, tint.b));\n' +
+        '    float chroma = max(tint.r, max(tint.g, tint.b)) - low;\n' +
+        '    vec3 hue = (tint - low) / max(chroma, 1e-3);\n' +
+        '    vec3 ink = mix(vec3(0.08), hue * 0.56 + 0.06, smoothstep(0.04, 0.2, chroma));\n' +
+        '    float alpha = (cover + halo * 0.35) * thread * light * uBrightness * reveal * edge * 0.78 * uOpacity;\n' +
+        '    alpha = clamp(alpha + grain, 0.0, 1.0);\n' +
+        '    fragColor = vec4(ink * alpha, alpha);\n' +
+        '    return;\n' +
+        '  }\n' +
+        '  float strength = (cover + halo) * thread * light * uBrightness * reveal * edge;\n' +
+        '  vec3 color = clamp(tint * strength * uOpacity, 0.0, 1.0);\n' +
+        '  float alpha = max(color.r, max(color.g, color.b));\n' +
+        '  color = clamp(color + grain, 0.0, 1.0);\n' +
+        '  fragColor = vec4(min(color, vec3(alpha)), alpha);\n' +
+        '}';
+      function clamp(v, min, max) { return Math.min(max, Math.max(min, v)); }
+      function parseColor(hex) {
+        var clean = String(hex).replace('#', '');
+        return [0, 2, 4].map(function (i) { return parseInt(clean.slice(i, i + 2), 16) / 255; });
+      }
+      function compile(gl, type, src) {
+        var s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { gl.deleteShader(s); return null; }
+        return s;
+      }
+      var gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+      if (!gl) return;
+      var vs = compile(gl, gl.VERTEX_SHADER, VERTEX);
+      var fs = compile(gl, gl.FRAGMENT_SHADER, FRAGMENT);
+      if (!vs || !fs) return;
+      var program = gl.createProgram();
+      gl.attachShader(program, vs);
+      gl.attachShader(program, fs);
+      gl.linkProgram(program);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+      var u = {};
+      var count = gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS);
+      for (var i = 0; i < count; i++) {
+        var info = gl.getActiveUniform(program, i);
+        if (info) u[info.name.replace(/\[0\]$/, '')] = gl.getUniformLocation(program, info.name);
+      }
+      var c1 = parseColor('#0047FF');
+      var c2 = parseColor('#2563EB');
+      var c3 = parseColor('#D4E800');
+      var vao = gl.createVertexArray();
+      var size = { width: 1, height: 1, ratio: 1 };
+      var pointer = { x: 0, y: 0, inside: false };
+      var lens = { x: 0, y: 0, presence: 0, ready: false };
+      var ripples = [];
+      var rippleData = new Float32Array(MAX_RIPPLES * 4);
+      var time = 18.4;
+      var cycle = 0;
+      var raf = 0;
+      var last = 0;
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function applyResize() {
+        var rect = container.getBoundingClientRect();
+        var cw = Math.max(1, rect.width);
+        var ch = Math.max(1, rect.height);
+        var ratio = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(PIXEL_BUDGET / (cw * ch)));
+        var w = Math.max(1, Math.round(cw * ratio));
+        var h = Math.max(1, Math.round(ch * ratio));
+        if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+        size.width = cw; size.height = ch; size.ratio = w / cw;
+      }
+      function toField(x, y) { return [(x - size.width / 2) / size.height, (size.height / 2 - y) / size.height]; }
+      function frame(now) {
+        raf = 0;
+        var dt = clamp((now - last) / 1000 || 0.016, 0, 0.05);
+        last = Math.max(last, now);
+        time += dt * 0.25 * 2.5 * (reduced ? 0.25 : 1);
+        cycle += dt * 0.25 * 0.05;
+        if (pointer.inside && !reduced) {
+          var pt = toField(pointer.x, pointer.y);
+          if (!lens.ready) { lens.x = pt[0]; lens.y = pt[1]; lens.ready = true; }
+          var follow = 1 - Math.exp(-dt * 10);
+          lens.x += (pt[0] - lens.x) * follow;
+          lens.y += (pt[1] - lens.y) * follow;
+        }
+        var presence = pointer.inside && !reduced ? 1 : 0;
+        lens.presence += (presence - lens.presence) * (1 - Math.exp(-dt * 5));
+        if (lens.presence < 0.002 && !pointer.inside) lens.ready = false;
+        for (var idx = ripples.length - 1; idx >= 0; idx--) {
+          ripples[idx].age += dt;
+          if (ripples[idx].age > 2.6) ripples.splice(idx, 1);
+        }
+        rippleData.fill(0);
+        ripples.forEach(function (r, idx) {
+          rippleData[idx * 4] = r.x; rippleData[idx * 4 + 1] = r.y; rippleData[idx * 4 + 2] = r.age; rippleData[idx * 4 + 3] = 1;
+        });
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.useProgram(program);
+        gl.bindVertexArray(vao);
+        gl.uniform2f(u.uResolution, canvas.width, canvas.height);
+        gl.uniform1f(u.uPixel, size.ratio);
+        gl.uniform1f(u.uTime, time);
+        gl.uniform1f(u.uLines, 64);
+        gl.uniform1f(u.uWidth, 1.25);
+        gl.uniform1f(u.uGlow, 0.55);
+        gl.uniform1f(u.uBrightness, 1.0);
+        gl.uniform1f(u.uHighlight, 1.0);
+        gl.uniform1f(u.uHighlightWidth, 1.15);
+        gl.uniform1f(u.uWarp, 1.0);
+        gl.uniform1f(u.uScale, 1.0);
+        gl.uniform1f(u.uRotation, (-33 * Math.PI) / 180);
+        gl.uniform3f(u.uColor1, c1[0], c1[1], c1[2]);
+        gl.uniform3f(u.uColor2, c2[0], c2[1], c2[2]);
+        gl.uniform3f(u.uColor3, c3[0], c3[1], c3[2]);
+        gl.uniform1f(u.uCycle, cycle);
+        gl.uniform1f(u.uEdge, 0.25);
+        gl.uniform4f(u.uMouse, lens.x, lens.y, lens.presence * 2 * 0.16, 0.2);
+        gl.uniform4fv(u.uRipples, rippleData);
+        gl.uniform1f(u.uReveal, 1.0);
+        gl.uniform1f(u.uLight, 1.0);
+        gl.uniform1f(u.uOpacity, 0.34);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        if (!reduced) raf = requestAnimationFrame(frame);
+      }
+      window.addEventListener('pointermove', function (e) {
+        var r = container.getBoundingClientRect();
+        pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top;
+        pointer.inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      }, { passive: true });
+      window.addEventListener('pointerdown', function (e) {
+        if (reduced) return;
+        var r = container.getBoundingClientRect();
+        var pt = toField(e.clientX - r.left, e.clientY - r.top);
+        ripples.push({ x: pt[0], y: pt[1], age: 0 });
+        if (ripples.length > MAX_RIPPLES) ripples.shift();
+      }, { passive: true });
+      window.addEventListener('resize', applyResize);
+      applyResize();
+      last = performance.now();
+      frame(last);
+    })();
+  </script>
+  <script>
+    (function () {
+      var root = document.getElementById('civic-card-nav');
+      if (!root) return;
+      var panel = root.querySelector('.card-nav__panel');
+      var content = root.querySelector('.card-nav__content');
+      var menuBtn = root.querySelector('.card-nav__menu');
+      var wordOpen = root.querySelector('.card-nav__word--open');
+      var wordClose = root.querySelector('.card-nav__word--close');
+      var cards = Array.prototype.slice.call(root.querySelectorAll('.card-nav__card'));
+      var links = Array.prototype.slice.call(root.querySelectorAll('.card-nav__link'));
+      var wideCta = root.querySelector('.card-nav__cta--wide');
+      if (!panel || !content || !menuBtn) return;
+
+      var open = false;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var state = { p: 0, v: 0, height: content.offsetHeight || 180, bar: 60 };
+      var raf = 0;
+      var last = 0;
+      var stagger = 0.12;
+      var bounce = 0.2;
+      var speed = 1;
+
+      function clamp(val, min, max) { return Math.min(max, Math.max(min, val)); }
+      function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+
+      function render() {
+        state.bar = parseFloat(getComputedStyle(panel).getPropertyValue('--cn-bar')) || 60;
+        panel.style.height = (state.bar + Math.max(0, state.p) * state.height) + 'px';
+        var count = cards.length;
+        var lag = count > 1 ? Math.min(stagger, 0.7 / (count - 1)) : 0;
+        var span = 1 - lag * (count - 1);
+        cards.forEach(function (card, index) {
+          var local = clamp((state.p - index * lag) / Math.max(span, 0.05), 0, 1);
+          var e = easeOut(local);
+          card.style.transform = 'translateY(' + ((1 - e) * 26) + 'px) scale(' + (0.97 + 0.03 * e) + ')';
+          card.style.opacity = String(e);
+        });
+      }
+
+      function tick(now) {
+        raf = 0;
+        var dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
+        last = now;
+        var target = open ? 1 : 0;
+        if (reduce) {
+          state.p = target;
+          state.v = 0;
+        } else {
+          var k = 160 * speed * speed;
+          var zeta = open ? 1 - 0.68 * bounce : 1;
+          var steps = Math.ceil(dt / (1 / 240));
+          var h = dt / steps;
+          for (var i = 0; i < steps; i++) {
+            state.v += (-k * (state.p - target) - 2 * zeta * Math.sqrt(k) * state.v) * h;
+            state.p += state.v * h;
+          }
+        }
+        var done = Math.abs(state.p - target) < 0.0005 && Math.abs(state.v) < 0.002;
+        if (done) {
+          state.p = target;
+          state.v = 0;
+        }
+        render();
+        if (done && target === 0) root.removeAttribute('data-shown');
+        if (!done) raf = requestAnimationFrame(tick);
+      }
+
+      function setOpen(next) {
+        if (next === open) return;
+        open = next;
+        if (open) {
+          root.setAttribute('data-open', '');
+          root.setAttribute('data-shown', '');
+        } else {
+          root.removeAttribute('data-open');
+        }
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        content.setAttribute('aria-hidden', open ? 'false' : 'true');
+        if (wordOpen) wordOpen.setAttribute('aria-hidden', open ? 'true' : 'false');
+        if (wordClose) wordClose.setAttribute('aria-hidden', open ? 'false' : 'true');
+        links.forEach(function (l) { l.tabIndex = open ? 0 : -1; });
+        if (wideCta) wideCta.tabIndex = open ? 0 : -1;
+        state.height = content.offsetHeight || 180;
+        if (!raf) { last = 0; raf = requestAnimationFrame(tick); }
+      }
+
+      function measureNarrow() {
+        if (root.offsetWidth < 560) root.setAttribute('data-narrow', '');
+        else root.removeAttribute('data-narrow');
+        state.height = content.offsetHeight || 180;
+        render();
+      }
+
+      menuBtn.addEventListener('click', function () { setOpen(!open); });
+      links.forEach(function (l) { l.addEventListener('click', function () { setOpen(false); }); });
+      document.addEventListener('pointerdown', function (e) {
+        if (open && !root.contains(e.target)) setOpen(false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (open && e.key === 'Escape') { setOpen(false); menuBtn.focus(); }
+      });
+
+      if (window.ResizeObserver) {
+        new ResizeObserver(measureNarrow).observe(root);
+        new ResizeObserver(function () { state.height = content.offsetHeight || 180; render(); }).observe(content);
+      }
+      measureNarrow();
+      links.forEach(function (l) { l.tabIndex = -1; });
+    })();
+  </script>
+
+
+</body></html>

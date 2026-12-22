@@ -1,44 +1,86 @@
 /*
- * CivicLens — Editorial Obsidian Design System Tokens (matched to manishsk.in)
+ * CivicLens — Liquid Glass Design System Tokens (Google Stitch Reference)
  */
 
 :root,
 [data-theme='light'],
 [data-theme='dark'] {
-  --cl-primary: #2563eb;
-  --cl-primary-hover: #3b82f6;
+  --cl-primary: #0047ff;
+  --cl-primary-hover: #0035c5;
   --cl-primary-fg: #ffffff;
-  --cl-secondary: #3b82f6;
-  --cl-coral: #ef4444;
-  --cl-success: #10b981;
-  --cl-success-ink: #34d399;
-  --cl-warning: #f59e0b;
-  --cl-critical: #ef4444;
+  --cl-secondary: #0047ff;
+  --cl-accent-yellow: #efff00;
+  --cl-navy: #0b1228;
+  --cl-coral: #ba1a1a;
+  --cl-success: #059669;
+  --cl-success-ink: #065f46;
+  --cl-warning: #d97706;
+  --cl-critical: #ba1a1a;
 
-  --cl-bg: #09090b;
-  --cl-bg-secondary: #111114;
-  --cl-surface: #141418;
-  --cl-surface-muted: #18181d;
-  --cl-surface-hover: #1c1c22;
-  --cl-border: rgba(255, 255, 255, 0.08);
-  --cl-border-medium: rgba(255, 255, 255, 0.16);
-  --cl-text: #fafafa;
-  --cl-text-muted: #a1a1aa;
-  --cl-text-subtle: #71717a;
+  --cl-bg: #f4f6fc;
+  --cl-bg-secondary: #fbf8ff;
+  --cl-surface: rgba(255, 255, 255, 0.58);
+  --cl-surface-muted: #f2effd;
+  --cl-surface-hover: rgba(255, 255, 255, 0.82);
+  --cl-border: #d5d7e6;
+  --cl-border-medium: rgba(213, 215, 230, 0.9);
+  --cl-text: #191b25;
+  --cl-text-muted: #434657;
+  --cl-text-subtle: #747688;
 
-  --cl-soft-purple: rgba(37, 99, 235, 0.14);
-  --cl-lavender-wash: #111114;
-  --cl-soft-blue: rgba(37, 99, 235, 0.12);
-  --cl-soft-green: rgba(16, 185, 129, 0.12);
-  --cl-soft-orange: rgba(245, 158, 11, 0.12);
-  --cl-soft-red: rgba(239, 68, 68, 0.12);
+  --cl-soft-purple: #e8edff;
+  --cl-lavender-wash: #f2effd;
+  --cl-soft-blue: #e8edff;
+  --cl-soft-green: #ecfdf5;
+  --cl-soft-orange: #fef3c7;
+  --cl-soft-red: #ffdad6;
 
-  --cl-focus-ring: #3b82f6;
-  --cl-radius: 12px;
-  --cl-font-display: var(--font-display), 'Syne', sans-serif;
-  --cl-font-sans: var(--font-sans), 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --cl-focus-ring: #0047ff;
+  --cl-radius: 16px;
+  --cl-font-display: var(--font-display), 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --cl-font-sans: var(--font-sans), 'DM Sans', ui-sans-serif, system-ui, sans-serif;
   --cl-font-mono: var(--font-mono), 'JetBrains Mono', ui-monospace, monospace;
-  --cl-transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  --cl-transition: 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-canvas {
+  background-color: #f4f6fc;
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(0, 71, 255, 0.1) 0%, transparent 44%),
+    radial-gradient(circle at 86% 22%, rgba(239, 255, 0, 0.24) 0%, transparent 42%),
+    radial-gradient(circle at 65% 84%, rgba(0, 71, 255, 0.07) 0%, transparent 48%),
+    radial-gradient(circle at 18% 80%, rgba(239, 255, 0, 0.14) 0%, transparent 40%);
+  background-attachment: fixed;
+}
+
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 12px 32px -12px rgba(11, 18, 40, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.liquid-glass-strong {
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 20px 44px -16px rgba(11, 18, 40, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.liquid-glass-dark {
+  background: rgba(11, 18, 40, 0.88);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(239, 255, 0, 0.22);
+  box-shadow:
+    0 24px 48px -18px rgba(11, 18, 40, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .cl-focusable:focus-visible {
@@ -48,7 +90,7 @@
 
 .cl-mechanical {
   transition-property: background-color, color, border-color, box-shadow, transform;
-  transition-duration: 180ms;
+  transition-duration: 200ms;
   transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 

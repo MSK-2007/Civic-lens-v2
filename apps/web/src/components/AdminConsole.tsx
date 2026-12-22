@@ -205,7 +205,7 @@ export function AdminUsersList() {
                     <TableCell>
                       <Link
                         href={`/admin/users/${user.id}`}
-                        className="cl-focusable text-xs font-semibold text-[#3B82F6] hover:underline"
+                        className="cl-focusable text-xs font-semibold text-[#0047FF] hover:underline"
                       >
                         Manage →
                       </Link>
@@ -784,14 +784,14 @@ export function AdminDepartmentsView() {
                 {officers.map((officer) => (
                   <li
                     key={officer.assignmentId}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#09090B] px-3.5 py-2.5 text-xs"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#D5D7E6] bg-white/75 px-3.5 py-2.5 text-xs"
                   >
                     <span>
                       <strong>{officer.fullName}</strong> ({officer.email})
                     </span>
                     <Link
                       href={`/admin/users/${officer.userId}`}
-                      className="cl-focusable text-xs font-semibold text-[#3B82F6] hover:underline"
+                      className="cl-focusable text-xs font-semibold text-[#0047FF] hover:underline"
                     >
                       Manage →
                     </Link>
@@ -868,7 +868,7 @@ export function AdminOfficersView() {
             To promote a citizen or reassign departments, open any user from{' '}
             <Link
               href="/admin/users"
-              className="cl-focusable font-semibold text-[#3B82F6] hover:underline"
+              className="cl-focusable font-semibold text-[#0047FF] hover:underline"
             >
               User Management
             </Link>
@@ -910,7 +910,7 @@ export function AdminOfficersView() {
                     <TableCell>
                       <Link
                         href={`/admin/users/${user.id}`}
-                        className="cl-focusable text-xs font-semibold text-[#3B82F6] hover:underline"
+                        className="cl-focusable text-xs font-semibold text-[#0047FF] hover:underline"
                       >
                         Manage →
                       </Link>

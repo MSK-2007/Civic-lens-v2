@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { RegisterForm } from '@/components/AuthForms';
+import { CardNav } from '@/components/landing/CardNav';
 import { createPrivateRouteMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = createPrivateRouteMetadata(
@@ -10,49 +11,32 @@ export const metadata: Metadata = createPrivateRouteMetadata(
 
 export default function RegisterPage() {
   return (
-    <div className="min-h-screen bg-[#09090B] text-[#FAFAFA]">
-      <header className="border-b border-white/[0.08] bg-[#141418]">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
-          <Link href="/" className="flex items-center gap-2.5">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#141418] to-[#1D2440] text-sm font-bold text-white shadow-xs">
-              C
-            </span>
-            <span className="text-lg font-bold tracking-tight text-[#FAFAFA]">CivicLens</span>
-          </Link>
-          <div className="flex items-center gap-2.5">
-            <Link
-              href="/login"
-              className="cl-focusable inline-flex min-h-10 items-center rounded-xl bg-[#2563EB]/15 px-4 py-2 text-sm font-semibold text-[#3B82F6] transition-colors hover:bg-[#2563EB]/20"
-            >
-              Sign In
-            </Link>
-            <Link
-              href="/"
-              className="cl-focusable inline-flex min-h-10 items-center rounded-xl border border-white/[0.08] bg-[#141418] px-4 py-2 text-sm font-semibold text-[#FAFAFA] transition-colors hover:bg-[#09090B]"
-            >
-              Home
-            </Link>
-          </div>
-        </div>
-      </header>
+    <div className="glass-canvas flex min-h-screen flex-col text-[#191B25]">
+      <CardNav activePath="/register" />
 
-      <main id="main-content" className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
-        <div className="grid gap-8 lg:grid-cols-12">
-          <aside className="flex flex-col justify-between gap-6 rounded-2xl bg-gradient-to-br from-[#141418] to-[#1D2440] p-8 text-white shadow-sm lg:col-span-5">
+      <main id="main-content" className="mx-auto w-full max-w-6xl flex-1 px-5 py-10 sm:px-8">
+        <div className="grid items-start gap-8 lg:grid-cols-12">
+          <aside className="liquid-glass-dark flex flex-col justify-between gap-6 rounded-[24px] p-8 text-white lg:col-span-5">
             <div>
-              <span className="inline-flex items-center rounded-full bg-[#141418]/15 px-3 py-1 text-xs font-semibold text-white">
+              <span className="inline-flex items-center rounded-full bg-[#EFFF00] px-3 py-1 font-mono text-[11px] font-bold tracking-[0.06em] text-[#191B25] uppercase">
                 Citizen Account
               </span>
-              <h1 className="mt-5 text-3xl font-bold tracking-tight sm:text-4xl">
+              <h1 className="mt-5 font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
                 Create your CivicLens account
               </h1>
-              <p className="mt-4 text-sm leading-relaxed text-white/85">
+              <p className="mt-4 text-sm leading-relaxed text-white/80">
                 Register to report neighborhood issues, attach photos, and follow real-time
                 resolution updates from city departments.
               </p>
             </div>
-            <div className="rounded-xl bg-[#141418]/10 p-4 text-xs leading-relaxed text-white/90">
+            <div className="rounded-2xl border border-white/15 bg-white/5 p-4 text-xs leading-relaxed text-white/90">
               Email verification is required before submitting new complaints.
+            </div>
+            <div className="flex items-center justify-between border-t border-white/15 pt-4 text-xs text-white/75">
+              <span>Already registered?</span>
+              <Link href="/login" className="font-semibold text-[#EFFF00] hover:underline">
+                Sign In →
+              </Link>
             </div>
           </aside>
 

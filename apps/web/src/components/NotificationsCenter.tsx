@@ -203,11 +203,11 @@ export function NotificationsBellButton({
       >
         <span>Alerts</span>
         {unreadCount > 0 ? (
-          <span className="rounded-full bg-[#2563EB] px-2 py-0.5 text-[11px] font-bold text-white">
+          <span className="rounded-full bg-[#0047FF] px-2 py-0.5 text-[11px] font-bold text-white">
             {unreadCount}
           </span>
         ) : (
-          <span className="rounded-full bg-[#09090B] px-2 py-0.5 text-[11px] font-semibold text-[#A1A1AA]">
+          <span className="rounded-full border border-[#D5D7E6] bg-white/80 px-2 py-0.5 text-[11px] font-semibold text-[#434657]">
             0
           </span>
         )}
@@ -251,22 +251,22 @@ export function NotificationsBellButton({
               <div
                 key={n.id}
                 className={`rounded-xl border p-3.5 text-sm transition-colors ${
-                  n.isRead ? 'border-white/[0.08] bg-[#141418]' : 'border-[#D9D1FF] bg-[#2563EB]/15/50'
+                  n.isRead ? 'border-[#D5D7E6] bg-white/75' : 'border-[#0047FF]/25 bg-[#E8EDFF]/70'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
-                  <div className="font-bold text-[#FAFAFA]">{n.title}</div>
+                  <div className="font-bold text-[#191B25]">{n.title}</div>
                   {!n.isRead ? <Badge variant="purple">Unread</Badge> : null}
                 </div>
-                <p className="mt-1 text-xs leading-relaxed text-[#A1A1AA]">{n.body}</p>
-                <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] pt-2 text-xs text-[#A1A1AA]">
+                <p className="mt-1 text-xs leading-relaxed text-[#434657]">{n.body}</p>
+                <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#D5D7E6]/60 pt-2 text-xs text-[#434657]">
                   <span>{formatTimestamp(n.createdAt)}</span>
                   <div className="flex items-center gap-3">
                     {n.complaintId ? (
                       <Link
                         href={getComplaintHrefForRole(role, n.complaintId)}
                         onClick={() => setOpen(false)}
-                        className="font-semibold text-[#3B82F6] hover:underline"
+                        className="font-semibold text-[#0047FF] hover:underline"
                       >
                         Open complaint →
                       </Link>

@@ -5,13 +5,13 @@
     "scheme": "civiclens",
     "version": "0.1.0",
     "orientation": "portrait",
-    "userInterfaceStyle": "dark",
+    "userInterfaceStyle": "light",
     "platforms": ["android"],
     "android": {
       "package": "com.civiclens.app",
       "permissions": ["ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION", "CAMERA"],
       "adaptiveIcon": {
-        "backgroundColor": "#09090B"
+        "backgroundColor": "#F4F6FC"
       }
     },
     "plugins": ["expo-router", "expo-secure-store"],

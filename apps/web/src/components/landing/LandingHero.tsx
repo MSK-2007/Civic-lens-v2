@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { gsap } from 'gsap';
-import { GradientASCII } from './GradientASCII';
+import { LineWaves } from './LineWaves';
 import { LandingHeroVisual } from './LandingHeroVisual';
 
 const HEADLINE_LINES = [
@@ -85,70 +85,57 @@ export function LandingHero() {
     };
   }, []);
 
+  let wordIndex = 0;
+
   return (
     <section
       ref={sectionRef}
       aria-labelledby="hero-headline"
-      className="relative overflow-hidden border-b border-white/[0.08] bg-[#09090B] pt-10 pb-20 text-[#FAFAFA] sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28"
+      className="relative overflow-hidden border-b border-[#D5D7E6]/60 pt-10 pb-20 text-[#191B25] sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28"
     >
-      {/* Immersive WebGL2 GradientASCII hero backdrop with graceful CSS fallback */}
-      <div aria-hidden="true" className="absolute inset-0">
-        <GradientASCII
-          shape="horizon"
-          cellSize={18}
-          density={0.8}
-          glow={0.3}
-          flow={0.5}
-          speed={0.5}
-          mouseInteraction
-          clickEffect="wave"
-          colors={['#09090B', '#2563EB', '#3B82F6', '#A1A1AA', '#FFFFFF']}
+      {/* Subtle WebGL2 LineWaves ambient backdrop with graceful CSS fallback */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <LineWaves brightness={0.22} color1="#0047ff" color2="#efff00" color3="#8da5ff" />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 85% 68% at 50% 42%, transparent 32%, rgba(244, 246, 252, 0.85) 100%)',
+          }}
         />
       </div>
 
-      {/* Subtle architectural corner ticks */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-10 left-8 hidden h-3 w-3 border-t border-l border-white/25 lg:block"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-10 right-8 hidden h-3 w-3 border-t border-r border-white/25 lg:block"
-      />
-
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10 xl:gap-14">
-          {/* Left editorial column */}
-          <div className="lg:col-span-5">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-6">
             <div
               ref={eyebrowRef}
-              className="inline-flex items-center gap-2 rounded-full border border-white/[0.14] bg-[#141418]/85 px-3.5 py-1.5 backdrop-blur-md"
+              className="liquid-glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.06em] text-[#00228A]"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" aria-hidden="true" />
-              <span className="font-mono text-[10px] font-medium tracking-[0.14em] text-[#A1A1AA] uppercase">
-                SMARTER CITIES. BETTER COMMUNITIES.
-              </span>
+              <span
+                className="h-2 w-2 rounded-full bg-[#0047FF] shadow-[0_0_8px_rgba(0,71,255,0.55)]"
+                aria-hidden="true"
+              />
+              <span>SMARTER CITIES. BETTER COMMUNITIES.</span>
             </div>
 
             <h1
               id="hero-headline"
-              className="font-display mt-6 text-[clamp(2.85rem,5.6vw,4.6rem)] leading-[0.96] font-extrabold tracking-[-0.04em] text-[#FAFAFA]"
+              className="cl-display mt-5 font-display text-[clamp(2.45rem,5.2vw,4.25rem)] leading-[1.03] font-bold tracking-[-0.03em] text-[#191B25]"
             >
               {HEADLINE_LINES.map((line, lineIdx) => (
-                <span key={lineIdx} className="block overflow-hidden pb-1">
-                  {line.map((word, idx) => {
-                    const currentRefIdx = lineIdx * 2 + idx;
+                <span key={lineIdx} className="block overflow-hidden pb-[0.04em]">
+                  {line.map((word, wIdx) => {
+                    const currentIdx = wordIndex++;
                     const isAccentLine = lineIdx === 2;
                     return (
                       <span
-                        key={`${lineIdx}-${idx}`}
+                        key={word}
                         ref={(el) => {
-                          wordRefs.current[currentRefIdx] = el;
+                          wordRefs.current[currentIdx] = el;
                         }}
-                        className={`inline-block ${idx > 0 ? 'ml-[0.22em]' : ''} ${
-                          isAccentLine
-                            ? 'bg-gradient-to-r from-[#FFFFFF] via-[#93C5FD] to-[#3B82F6] bg-clip-text text-transparent'
-                            : ''
+                        className={`inline-block ${wIdx < line.length - 1 ? 'mr-[0.22em]' : ''} ${
+                          isAccentLine ? 'text-[#0047FF]' : 'text-[#191B25]'
                         }`}
                       >
                         {word}
@@ -161,49 +148,54 @@ export function LandingHero() {
 
             <p
               ref={descRef}
-              className="mt-6 max-w-[44ch] text-[17px] leading-[1.65] font-normal text-[#A1A1AA]"
+              className="mt-5 max-w-xl text-[16px] leading-[1.7] text-[#434657] sm:text-[17px]"
             >
               A smarter way to report civic issues, track their progress and help build cleaner,
               safer and better-connected communities.
             </p>
 
-            <div
-              ref={ctaRef}
-              className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-3.5"
-            >
+            <div ref={ctaRef} className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link
                 href="/citizen/complaints/new"
-                className="cl-focusable group inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#FFFFFF] px-6 text-[14px] font-semibold text-[#09090B] shadow-[0_0_24px_rgba(255,255,255,0.18)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#E4E4E7] active:translate-y-0"
+                className="cl-focusable inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#0047FF] px-6 py-3 text-[15px] font-semibold text-[#FFFFFF] shadow-[0_12px_28px_-8px_rgba(0,71,255,0.5)] transition-all duration-150 hover:bg-[#0035C5]"
               >
                 <span>Report an Issue</span>
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  aria-hidden="true"
-                  className="transition-transform duration-150 group-hover:translate-x-0.5"
-                >
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path
-                    d="M5 12h14m-6-6 6 6-6 6"
+                    d="M3.5 8h9m0 0L8.75 4.25M12.5 8l-3.75 3.75"
                     stroke="currentColor"
-                    strokeWidth="2"
+                    strokeWidth="1.75"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
                 </svg>
               </Link>
+
               <Link
-                href="/about"
-                className="cl-focusable inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-white/[0.16] bg-[#141418]/80 px-6 text-[14px] font-semibold text-[#FAFAFA] backdrop-blur-md transition-all duration-150 hover:-translate-y-0.5 hover:border-white/40 hover:bg-[#1C1C22] active:translate-y-0"
+                href="#how-it-works"
+                className="cl-focusable liquid-glass inline-flex min-h-12 items-center justify-center rounded-full px-6 py-3 text-[15px] font-semibold text-[#191B25] transition-all duration-150 hover:bg-white/85"
               >
-                <span>Explore CivicLens</span>
+                Explore CivicLens
               </Link>
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#D5D7E6]/70 pt-5 font-mono text-[11px] font-medium text-[#434657]">
+              <span className="inline-flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#059669]" aria-hidden="true" />
+                Live Status Tracking
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#0047FF]" aria-hidden="true" />
+                Direct Department Routing
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#D97706]" aria-hidden="true" />
+                Verified Resolution Timeline
+              </span>
             </div>
           </div>
 
-          {/* Right centerpiece city map column */}
-          <div ref={visualRef} className="lg:col-span-7">
+          <div ref={visualRef} className="lg:col-span-6">
             <LandingHeroVisual />
           </div>
         </div>

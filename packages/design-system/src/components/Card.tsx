@@ -10,8 +10,8 @@ export function Card({ className, muted = false, ...props }: CardProps) {
   return (
     <div
       className={cn(
-        'rounded-2xl border border-white/[0.08] text-left text-[#FAFAFA] shadow-[0_20px_50px_-24px_rgba(0,0,0,0.8)]',
-        muted ? 'bg-[#111114]' : 'bg-[#141418]',
+        'rounded-2xl text-left text-[#191B25]',
+        muted ? 'liquid-glass' : 'liquid-glass-strong',
         className,
       )}
       {...props}
@@ -22,7 +22,7 @@ export function Card({ className, muted = false, ...props }: CardProps) {
 export function CardHeader({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn('flex flex-col gap-1 border-b border-white/[0.08] px-6 py-4', className)}
+      className={cn('flex flex-col gap-1 border-b border-[#D5D7E6]/60 px-6 py-4', className)}
       {...props}
     />
   );
@@ -31,14 +31,14 @@ export function CardHeader({ className, ...props }: HTMLAttributes<HTMLDivElemen
 export function CardTitle({ className, ...props }: HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
-      className={cn('font-display text-base font-bold tracking-[-0.02em] text-[#FAFAFA]', className)}
+      className={cn('font-display text-base font-bold tracking-[-0.02em] text-[#191B25]', className)}
       {...props}
     />
   );
 }
 
 export function CardDescription({ className, ...props }: HTMLAttributes<HTMLParagraphElement>) {
-  return <p className={cn('text-sm font-normal text-[#A1A1AA]', className)} {...props} />;
+  return <p className={cn('text-sm font-normal text-[#434657]', className)} {...props} />;
 }
 
 export function CardContent({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
@@ -49,7 +49,7 @@ export function CardFooter({ className, ...props }: HTMLAttributes<HTMLDivElemen
   return (
     <div
       className={cn(
-        'flex flex-wrap items-center gap-3 rounded-b-2xl border-t border-white/[0.08] bg-[#111114] px-6 py-4',
+        'flex flex-wrap items-center gap-3 rounded-b-2xl border-t border-[#D5D7E6]/60 bg-white/40 px-6 py-4',
         className,
       )}
       {...props}

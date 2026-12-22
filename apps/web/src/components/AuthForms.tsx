@@ -42,7 +42,7 @@ function PasswordVisibilityToggle({
     <button
       type="button"
       onClick={onToggle}
-      className="cl-focusable cursor-pointer rounded-lg border border-white/[0.08] bg-[#09090B] px-3 py-1.5 text-xs font-semibold text-[#FAFAFA] transition-colors hover:bg-[#2563EB]/15 hover:text-[#3B82F6]"
+      className="cl-focusable cursor-pointer rounded-full border border-[#D5D7E6] bg-white/80 px-3 py-1.5 text-xs font-semibold text-[#191B25] transition-colors hover:border-[#0047FF]/40 hover:bg-[#E8EDFF]/60 hover:text-[#0047FF]"
     >
       {visible ? 'Hide password' : 'Show password'}
     </button>
@@ -53,7 +53,7 @@ function SwissStatusNotice({ message, children }: { message: string; children?: 
   return (
     <div
       role="status"
-      className="space-y-2 rounded-xl border border-[#10B981]/30 bg-[#10B981]/15 p-3.5 text-sm font-medium text-[#6EE7B7]"
+      className="space-y-2 rounded-xl border border-[#059669]/30 bg-[#ECFDF5] p-3.5 text-sm font-medium text-[#065F46]"
     >
       <p>{message}</p>
       {children}
@@ -264,7 +264,7 @@ export function LoginForm() {
               />
               <Link
                 href="/forgot-password"
-                className="cl-focusable text-xs font-semibold text-[#3B82F6] hover:underline"
+                className="cl-focusable text-xs font-semibold text-[#0047FF] hover:underline"
               >
                 Forgot password?
               </Link>
@@ -276,9 +276,9 @@ export function LoginForm() {
           </Button>
 
           <div className="flex items-center gap-3 py-1">
-            <div className="h-px flex-1 bg-[#27272A]" />
-            <span className="text-xs font-semibold text-[#A1A1AA]">OR</span>
-            <div className="h-px flex-1 bg-[#27272A]" />
+            <div className="h-px flex-1 bg-[#D5D7E6]" />
+            <span className="text-xs font-semibold text-[#747688]">OR</span>
+            <div className="h-px flex-1 bg-[#D5D7E6]" />
           </div>
 
           <Button
@@ -294,10 +294,10 @@ export function LoginForm() {
         </CardContent>
       </form>
       <CardFooter className="justify-between text-xs">
-        <span className="font-medium text-[#A1A1AA]">New to CivicLens?</span>
+        <span className="font-medium text-[#434657]">New to CivicLens?</span>
         <Link
           href="/register"
-          className="cl-focusable font-semibold text-[#3B82F6] hover:underline"
+          className="cl-focusable font-semibold text-[#0047FF] hover:underline"
         >
           Create citizen account →
         </Link>
@@ -486,7 +486,7 @@ export function RegisterForm() {
             />
           </div>
 
-          <div className="rounded-xl border border-white/[0.08] bg-[#09090B] px-3.5 py-2.5">
+          <div className="rounded-xl border border-[#D5D7E6] bg-white/70 px-3.5 py-2.5">
             <Checkbox
               label="I accept the CivicLens Terms of Service and Privacy Policy for civic issue reporting."
               checked={acceptTerms}
@@ -506,8 +506,8 @@ export function RegisterForm() {
         </CardContent>
       </form>
       <CardFooter className="justify-between text-xs">
-        <span className="font-medium text-[#A1A1AA]">Already registered?</span>
-        <Link href="/login" className="cl-focusable font-semibold text-[#3B82F6] hover:underline">
+        <span className="font-medium text-[#434657]">Already registered?</span>
+        <Link href="/login" className="cl-focusable font-semibold text-[#0047FF] hover:underline">
           Sign in →
         </Link>
       </CardFooter>
@@ -584,7 +584,7 @@ export function ForgotPasswordForm() {
         </CardContent>
       </form>
       <CardFooter className="text-xs">
-        <Link href="/login" className="cl-focusable font-semibold text-[#3B82F6] hover:underline">
+        <Link href="/login" className="cl-focusable font-semibold text-[#0047FF] hover:underline">
           ← Return to Sign In
         </Link>
       </CardFooter>
@@ -680,7 +680,7 @@ export function ResetPasswordForm() {
             />
             <Link
               href="/forgot-password"
-              className="cl-focusable inline-flex min-h-10 items-center rounded-xl bg-[#2563EB] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#3B82F6]"
+              className="cl-focusable inline-flex min-h-10 items-center rounded-full bg-[#0047FF] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0035C5]"
             >
               Request new recovery email →
             </Link>
@@ -795,7 +795,7 @@ export function VerifyEmailCard() {
         </CardContent>
       </form>
       <CardFooter className="text-xs">
-        <Link href="/login" className="cl-focusable font-semibold text-[#3B82F6] hover:underline">
+        <Link href="/login" className="cl-focusable font-semibold text-[#0047FF] hover:underline">
           ← Back to Sign In
         </Link>
       </CardFooter>

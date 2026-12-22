@@ -15,15 +15,15 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
       <div className="flex flex-col gap-1.5">
         <label
           htmlFor={inputId}
-          className="inline-flex cursor-pointer items-start gap-2.5 text-sm font-medium text-[#FAFAFA]"
+          className="inline-flex cursor-pointer items-start gap-2.5 text-sm font-medium text-[#191B25]"
         >
           <input
             ref={ref}
             id={inputId}
             type="checkbox"
             className={cn(
-              'mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border border-white/20 bg-[#09090B] accent-[#2563EB] transition-colors focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/30 disabled:cursor-not-allowed disabled:opacity-50',
-              error && 'border-[#EF4444]',
+              'mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border border-[#D5D7E6] bg-white accent-[#0047FF] transition-colors focus:outline-none focus:ring-2 focus:ring-[#0047FF]/25 disabled:cursor-not-allowed disabled:opacity-50',
+              error && 'border-[#BA1A1A]',
               className,
             )}
             {...props}
@@ -31,7 +31,7 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
           {label ? <span className="leading-snug">{label}</span> : null}
         </label>
         {error ? (
-          <p role="alert" className="text-xs font-medium text-[#FCA5A5]">
+          <p role="alert" className="text-xs font-medium text-[#BA1A1A]">
             {error}
           </p>
         ) : null}

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { ForgotPasswordForm } from '@/components/AuthForms';
+import { CardNav } from '@/components/landing/CardNav';
 import { createPrivateRouteMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = createPrivateRouteMetadata(
@@ -10,34 +10,19 @@ export const metadata: Metadata = createPrivateRouteMetadata(
 
 export default function ForgotPasswordPage() {
   return (
-    <div className="min-h-screen bg-[#09090B] text-[#FAFAFA]">
-      <header className="border-b border-white/[0.08] bg-[#141418]">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
-          <Link href="/" className="flex items-center gap-2.5">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#141418] to-[#1D2440] text-sm font-bold text-white shadow-xs">
-              C
-            </span>
-            <span className="text-lg font-bold tracking-tight text-[#FAFAFA]">CivicLens</span>
-          </Link>
-          <Link
-            href="/login"
-            className="cl-focusable inline-flex min-h-10 items-center rounded-xl border border-white/[0.08] bg-[#141418] px-4 py-2 text-sm font-semibold text-[#FAFAFA] transition-colors hover:bg-[#09090B]"
-          >
-            Back to Sign In
-          </Link>
-        </div>
-      </header>
+    <div className="glass-canvas flex min-h-screen flex-col text-[#191B25]">
+      <CardNav />
 
-      <main id="main-content" className="mx-auto max-w-5xl px-5 py-12 sm:px-8">
-        <div className="grid gap-8 lg:grid-cols-12">
-          <div className="rounded-2xl border border-white/[0.08] bg-[#141418] p-7 shadow-xs lg:col-span-5">
-            <span className="inline-flex items-center rounded-full bg-[#2563EB]/15 px-3 py-1 text-xs font-semibold text-[#3B82F6]">
+      <main id="main-content" className="mx-auto w-full max-w-5xl flex-1 px-5 py-12 sm:px-8">
+        <div className="grid items-start gap-8 lg:grid-cols-12">
+          <div className="liquid-glass-strong rounded-[24px] p-7 lg:col-span-5">
+            <span className="inline-flex items-center rounded-full bg-[#E8EDFF] px-3 py-1 font-mono text-[11px] font-semibold tracking-[0.06em] text-[#00228A] uppercase">
               Password Recovery
             </span>
-            <h1 className="mt-4 text-2xl font-bold tracking-tight text-[#FAFAFA]">
+            <h1 className="mt-4 font-display text-2xl font-bold tracking-[-0.02em] text-[#191B25]">
               Reset your password
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA]">
+            <p className="mt-3 text-sm leading-relaxed text-[#434657]">
               Enter your registered email address and we&apos;ll send you a secure, time-limited
               link to choose a new password.
             </p>

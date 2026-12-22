@@ -14,19 +14,19 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-[#FFFFFF] text-[#09090B] border border-[#FFFFFF] shadow-[0_0_24px_rgba(255,255,255,0.14)] hover:bg-[#E4E4E7] hover:border-[#E4E4E7]',
+    'bg-[#0047FF] text-[#FFFFFF] border border-[#0047FF] shadow-[0_10px_24px_-8px_rgba(0,71,255,0.45)] hover:bg-[#0035C5] hover:border-[#0035C5]',
   secondary:
-    'bg-[#2563EB] text-[#FFFFFF] border border-[#2563EB] shadow-[0_0_20px_rgba(37,99,235,0.3)] hover:bg-[#3B82F6] hover:border-[#3B82F6]',
+    'liquid-glass text-[#191B25] hover:bg-white/80',
   outline:
-    'bg-[#141418] text-[#FAFAFA] border border-white/15 hover:border-white/35 hover:bg-[#1C1C22]',
+    'bg-white/75 text-[#191B25] border border-[#D5D7E6] hover:border-[#0047FF]/40 hover:bg-white',
   ghost:
-    'bg-transparent text-[#A1A1AA] border border-transparent hover:bg-white/[0.06] hover:text-[#FAFAFA]',
+    'bg-transparent text-[#434657] border border-transparent hover:bg-white/60 hover:text-[#191B25]',
   danger:
-    'bg-[#EF4444]/15 text-[#FCA5A5] border border-[#EF4444]/35 hover:bg-[#EF4444] hover:text-[#FFFFFF]',
+    'bg-[#FFDAD6] text-[#93000A] border border-[#BA1A1A]/30 hover:bg-[#BA1A1A] hover:text-[#FFFFFF]',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: 'min-h-10 px-3.5 py-2 text-xs',
+  sm: 'min-h-10 px-4 py-2 text-xs',
   md: 'min-h-11 px-5 py-2.5 text-sm',
   lg: 'min-h-12 px-6 py-3 text-sm',
 };
@@ -54,7 +54,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         disabled={disabled || isLoading}
         aria-busy={isLoading || undefined}
         className={cn(
-          'cl-focusable cl-mechanical inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl font-semibold whitespace-nowrap select-none',
+          'cl-focusable cl-mechanical inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap select-none',
           'disabled:cursor-not-allowed disabled:opacity-55',
           variantClasses[variant],
           sizeClasses[size],

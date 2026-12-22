@@ -25,7 +25,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
     return (
       <div className="flex w-full flex-col gap-1.5 text-left">
         {label ? (
-          <label htmlFor={selectId} className="text-sm font-semibold text-[#FAFAFA]">
+          <label htmlFor={selectId} className="text-sm font-semibold text-[#191B25]">
             {label}
           </label>
         ) : null}
@@ -35,10 +35,10 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : helperText ? helperId : undefined}
           className={cn(
-            'cl-mechanical min-h-11 w-full rounded-xl border bg-[#09090B] px-3.5 py-2.5 text-sm font-normal text-[#FAFAFA]',
-            'focus:border-[#3B82F6] focus:ring-2 focus:ring-[#3B82F6]/20 focus:outline-none',
-            error ? 'border-[#EF4444]/60' : 'border-white/[0.12]',
-            'disabled:cursor-not-allowed disabled:bg-[#111114] disabled:text-[#71717A]',
+            'cl-mechanical min-h-11 w-full rounded-xl border bg-white/80 px-3.5 py-2.5 text-sm font-normal text-[#191B25]',
+            'focus:border-[#0047FF] focus:bg-white focus:ring-2 focus:ring-[#0047FF]/15 focus:outline-none',
+            error ? 'border-[#BA1A1A] bg-[#FFDAD6]/30' : 'border-[#D5D7E6]',
+            'disabled:cursor-not-allowed disabled:bg-[#F4F6FC] disabled:text-[#747688]',
             className,
           )}
           {...props}
@@ -55,11 +55,11 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           ))}
         </select>
         {error ? (
-          <p id={errorId} role="alert" className="text-xs font-medium text-[#FCA5A5]">
+          <p id={errorId} role="alert" className="text-xs font-medium text-[#BA1A1A]">
             {error}
           </p>
         ) : helperText ? (
-          <p id={helperId} className="text-xs text-[#71717A]">
+          <p id={helperId} className="text-xs text-[#747688]">
             {helperText}
           </p>
         ) : null}

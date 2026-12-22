@@ -3,17 +3,17 @@ import { CivicLensMark } from './CivicLensMark';
 
 export function LandingFooter() {
   return (
-    <footer className="border-t border-white/[0.08] bg-[#09090B]">
+    <footer className="border-t border-[#D5D7E6]/70 bg-white/55 backdrop-blur-xl">
       <div className="mx-auto max-w-7xl px-5 py-12 sm:px-6 lg:px-10 lg:py-14">
         <div className="flex flex-col justify-between gap-10 md:flex-row md:items-start">
           <div className="max-w-xs">
-            <Link href="/" className="cl-focusable inline-flex items-center gap-2.5 rounded-lg">
+            <Link href="/" className="cl-focusable inline-flex items-center gap-2.5 rounded-full">
               <CivicLensMark size={28} />
-              <span className="font-display text-[16px] font-bold tracking-[-0.02em] text-[#FAFAFA]">
+              <span className="font-display text-[16px] font-bold tracking-[-0.02em] text-[#191B25]">
                 CivicLens
               </span>
             </Link>
-            <p className="mt-3 text-[13px] leading-[1.65] text-[#A1A1AA]">
+            <p className="mt-3 text-[13px] leading-[1.65] text-[#434657]">
               Smart civic issue reporting and transparent complaint tracking connecting residents
               with municipal departments.
             </p>
@@ -21,14 +21,14 @@ export function LandingFooter() {
 
           <nav aria-label="Footer Navigation" className="grid grid-cols-2 gap-10 sm:gap-16">
             <div>
-              <h3 className="font-mono text-[10px] font-semibold tracking-[0.15em] text-[#71717A] uppercase">
+              <h3 className="font-mono text-[10px] font-semibold tracking-[0.15em] text-[#747688] uppercase">
                 Platform
               </h3>
-              <ul className="mt-3.5 space-y-2.5 text-[13px] font-medium text-[#A1A1AA]">
+              <ul className="mt-3.5 space-y-2.5 text-[13px] font-medium text-[#434657]">
                 <li>
                   <Link
                     href="#how-it-works"
-                    className="cl-focusable rounded transition-colors hover:text-[#FAFAFA]"
+                    className="cl-focusable rounded transition-colors hover:text-[#0047FF]"
                   >
                     How it works
                   </Link>
@@ -36,7 +36,7 @@ export function LandingFooter() {
                 <li>
                   <Link
                     href="#categories"
-                    className="cl-focusable rounded transition-colors hover:text-[#FAFAFA]"
+                    className="cl-focusable rounded transition-colors hover:text-[#0047FF]"
                   >
                     Categories
                   </Link>
@@ -44,7 +44,7 @@ export function LandingFooter() {
                 <li>
                   <Link
                     href="#features"
-                    className="cl-focusable rounded transition-colors hover:text-[#FAFAFA]"
+                    className="cl-focusable rounded transition-colors hover:text-[#0047FF]"
                   >
                     Features
                   </Link>
@@ -52,7 +52,7 @@ export function LandingFooter() {
                 <li>
                   <Link
                     href="/about"
-                    className="cl-focusable rounded transition-colors hover:text-[#FAFAFA]"
+                    className="cl-focusable rounded transition-colors hover:text-[#0047FF]"
                   >
                     About Us
                   </Link>
@@ -61,14 +61,14 @@ export function LandingFooter() {
             </div>
 
             <div>
-              <h3 className="font-mono text-[10px] font-semibold tracking-[0.15em] text-[#71717A] uppercase">
+              <h3 className="font-mono text-[10px] font-semibold tracking-[0.15em] text-[#747688] uppercase">
                 Account
               </h3>
-              <ul className="mt-3.5 space-y-2.5 text-[13px] font-medium text-[#A1A1AA]">
+              <ul className="mt-3.5 space-y-2.5 text-[13px] font-medium text-[#434657]">
                 <li>
                   <Link
                     href="/citizen/complaints/new"
-                    className="cl-focusable rounded transition-colors hover:text-[#FAFAFA]"
+                    className="cl-focusable rounded transition-colors hover:text-[#0047FF]"
                   >
                     Report an Issue
                   </Link>
@@ -76,7 +76,7 @@ export function LandingFooter() {
                 <li>
                   <Link
                     href="/login"
-                    className="cl-focusable rounded transition-colors hover:text-[#FAFAFA]"
+                    className="cl-focusable rounded transition-colors hover:text-[#0047FF]"
                   >
                     Sign In
                   </Link>
@@ -84,7 +84,7 @@ export function LandingFooter() {
                 <li>
                   <Link
                     href="/register"
-                    className="cl-focusable rounded transition-colors hover:text-[#FAFAFA]"
+                    className="cl-focusable rounded transition-colors hover:text-[#0047FF]"
                   >
                     Register
                   </Link>
@@ -94,12 +94,12 @@ export function LandingFooter() {
           </nav>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-white/[0.08] pt-6 font-mono text-[11px] text-[#71717A] sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-[#D5D7E6]/60 pt-6 font-mono text-[11px] text-[#747688] sm:flex-row sm:items-center">
           <div className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" aria-hidden="true" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#059669]" aria-hidden="true" />
             <span>CivicLens — Smart Civic Issue Reporting</span>
           </div>
-          <span>Designed for cleaner, safer, better-connected communities.</span>
+          <span>Transparent public infrastructure accountability</span>
         </div>
       </div>
     </footer>

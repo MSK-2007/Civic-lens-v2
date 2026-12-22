@@ -8,12 +8,12 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const variantStyles: Record<BadgeVariant, string> = {
-  neutral: 'bg-white/[0.05] text-[#A1A1AA] border border-white/[0.1]',
-  info: 'bg-[#2563EB]/15 text-[#93C5FD] border border-[#3B82F6]/30',
-  success: 'bg-[#10B981]/15 text-[#6EE7B7] border border-[#10B981]/30',
-  warning: 'bg-[#F59E0B]/15 text-[#FCD34D] border border-[#F59E0B]/30',
-  urgent: 'bg-[#EF4444]/15 text-[#FCA5A5] border border-[#EF4444]/30',
-  purple: 'bg-[#2563EB]/15 text-[#93C5FD] border border-[#3B82F6]/30',
+  neutral: 'bg-white/75 text-[#434657] border border-[#D5D7E6]',
+  info: 'bg-[#E8EDFF] text-[#00228A] border border-[#0047FF]/20',
+  success: 'bg-[#ECFDF5] text-[#065F46] border border-[#059669]/25',
+  warning: 'bg-[#FEF3C7] text-[#92400E] border border-[#D97706]/25',
+  urgent: 'bg-[#FFDAD6] text-[#93000A] border border-[#BA1A1A]/25',
+  purple: 'bg-[#F2EFFD] text-[#0047FF] border border-[#0047FF]/20',
 };
 
 export function Badge({ className, variant = 'neutral', ...props }: BadgeProps) {

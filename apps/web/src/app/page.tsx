@@ -24,7 +24,7 @@ export default function HomePage() {
   const jsonLd = buildPublicJsonLdGraph();
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#09090B] text-[#FAFAFA]">
+    <div className="glass-canvas flex min-h-screen flex-col text-[#191B25]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

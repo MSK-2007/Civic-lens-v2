@@ -39,21 +39,23 @@ export default async function SettingsPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-5 text-sm">
-          <div className="rounded-xl border border-white/[0.08] bg-[#09090B] p-4">
-            <div className="text-xs font-semibold text-[#A1A1AA]">Email Address</div>
-            <div className="mt-1 font-semibold text-[#FAFAFA]">{session.user.email}</div>
+          <div className="rounded-xl border border-[#D5D7E6] bg-white/75 p-4">
+            <div className="font-mono text-[11px] font-semibold text-[#747688] uppercase">
+              Email Address
+            </div>
+            <div className="mt-1 font-semibold text-[#191B25]">{session.user.email}</div>
           </div>
 
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link
               href="/profile"
-              className="cl-focusable inline-flex min-h-11 items-center justify-center rounded-xl bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#3B82F6]"
+              className="cl-focusable inline-flex min-h-11 items-center justify-center rounded-full bg-[#0047FF] px-6 py-2.5 text-sm font-semibold text-white shadow-[0_10px_24px_-8px_rgba(0,71,255,0.45)] transition-colors hover:bg-[#0035C5]"
             >
               Edit Profile Details →
             </Link>
             <Link
               href="/forgot-password"
-              className="cl-focusable inline-flex min-h-11 items-center justify-center rounded-xl border border-white/[0.08] bg-[#141418] px-5 py-2.5 text-sm font-semibold text-[#FAFAFA] transition-colors hover:bg-[#09090B]"
+              className="cl-focusable inline-flex min-h-11 items-center justify-center rounded-full border border-[#D5D7E6] bg-white/80 px-6 py-2.5 text-sm font-semibold text-[#191B25] transition-colors hover:border-[#0047FF]/40 hover:bg-white"
             >
               Reset Password via Email
             </Link>
