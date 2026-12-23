@@ -20,6 +20,7 @@
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,mjs,cjs,json,md,css,yml,yaml}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,mjs,cjs,json,md,css,yml,yaml}\"",
     "bootstrap:admin": "node tooling/scripts/bootstrap-admin.mjs",
+    "seed:demo": "node tooling/scripts/seed-demo.mjs",
     "clean": "turbo run clean"
   },
   "devDependencies": {

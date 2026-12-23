@@ -1,4 +1,4 @@
-import type { Department } from '@civiclens/types';
+import type { Department, UserRole } from '@civiclens/types';
 import { AppApiError } from '@civiclens/shared';
 import { createAdminSupabaseClient } from '@civiclens/shared/supabase-server';
 import { assertPermission, requireAuthenticatedUser, withApiHandler } from '@/lib/api-handler';
@@ -30,18 +30,26 @@ export const GET = withApiHandler(async ({ request }) => {
   }
 
   const userIds = [...new Set((assignments ?? []).map((a) => a.user_id))];
-  const profileMap = new Map<string, { full_name: string; email: string; is_active: boolean }>();
+  const profileMap = new Map<
+    string,
+    { full_name: string; email: string; role: UserRole; is_active: boolean }
+  >();
 
   if (userIds.length > 0) {
-    const { data: profiles } = await admin
+    const { data: profiles, error: profileError } = await admin
       .from('profiles')
-      .select('id, full_name, email, is_active')
+      .select('id, full_name, email, role, is_active')
       .in('id', userIds);
+
+    if (profileError) {
+      throw new AppApiError('INTERNAL_ERROR', 'Failed to load assigned officer profiles.');
+    }
 
     for (const p of profiles ?? []) {
       profileMap.set(p.id, {
         full_name: p.full_name,
         email: p.email,
+        role: p.role as UserRole,
         is_active: p.is_active,
       });
     }
@@ -61,18 +69,38 @@ export const GET = withApiHandler(async ({ request }) => {
       updatedAt: d.updated_at,
     };
 
-    const deptAssignments = (assignments ?? []).filter((a) => a.department_id === d.id);
-    const officers = deptAssignments.map((a) => {
+    const seenUserIds = new Set<string>();
+    const officers: Array<{
+      assignmentId: string;
+      userId: string;
+      fullName: string;
+      email: string;
+      isPrimary: boolean;
+      isUserActive: boolean;
+    }> = [];
+
+    for (const a of assignments ?? []) {
+      if (a.department_id !== d.id || !a.is_active) {
+        continue;
+      }
+      if (seenUserIds.has(a.user_id)) {
+        continue;
+      }
       const profile = profileMap.get(a.user_id);
-      return {
+      if (!profile || !profile.is_active || profile.role !== 'department_officer') {
+        continue;
+      }
+
+      seenUserIds.add(a.user_id);
+      officers.push({
         assignmentId: a.id,
         userId: a.user_id,
-        fullName: profile?.full_name ?? 'Unknown Officer',
-        email: profile?.email ?? '',
+        fullName: profile.full_name,
+        email: profile.email,
         isPrimary: a.is_primary,
-        isUserActive: profile?.is_active ?? false,
-      };
-    });
+        isUserActive: profile.is_active,
+      });
+    }
 
     return {
       department,

@@ -762,46 +762,73 @@ export function AdminDepartmentsView() {
     );
   }
 
+  const totalActiveOfficers = new Set(
+    departments.flatMap((entry) => entry.officers.map((officer) => officer.userId)),
+  ).size;
+  const totalActiveAssignments = departments.reduce(
+    (sum, entry) => sum + entry.activeOfficerCount,
+    0,
+  );
+
   return (
-    <div className="mx-auto max-w-6xl grid gap-4 md:grid-cols-2">
-      {departments.map(({ department, activeOfficerCount, officers }) => (
-        <Card key={department.id}>
-          <CardHeader>
-            <div className="flex items-center justify-between gap-2">
-              <CardTitle>{department.name}</CardTitle>
-              <Badge variant="info">{department.code}</Badge>
-            </div>
-            <CardDescription>
-              SLA: {department.slaTargetHours}h • Active Officers: {activeOfficerCount}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3 text-sm">
-            <p className="text-[var(--cl-text-muted)]">{department.description}</p>
-            {officers.length === 0 ? (
-              <p className="text-xs text-[var(--cl-text-muted)]">No officers assigned yet.</p>
-            ) : (
-              <ul className="space-y-1.5">
-                {officers.map((officer) => (
-                  <li
-                    key={officer.assignmentId}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#D5D7E6] bg-white/75 px-3.5 py-2.5 text-xs"
-                  >
-                    <span>
-                      <strong>{officer.fullName}</strong> ({officer.email})
-                    </span>
-                    <Link
-                      href={`/admin/users/${officer.userId}`}
-                      className="cl-focusable text-xs font-semibold text-[#0047FF] hover:underline"
+    <div className="mx-auto max-w-6xl space-y-5">
+      <Card muted>
+        <CardContent className="flex flex-wrap items-center justify-between gap-4 py-4">
+          <div>
+            <p className="font-mono text-[11px] font-semibold tracking-[0.06em] text-[#747688] uppercase">
+              Active Department Staffing
+            </p>
+            <p className="mt-1 text-sm text-[#434657]">
+              Live count of active department officers with active department assignments.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <Badge variant="info">Total Active Officers: {totalActiveOfficers}</Badge>
+            <Badge variant="purple">Active Assignments: {totalActiveAssignments}</Badge>
+          </div>
+        </CardContent>
+      </Card>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        {departments.map(({ department, activeOfficerCount, officers }) => (
+          <Card key={department.id}>
+            <CardHeader>
+              <div className="flex items-center justify-between gap-2">
+                <CardTitle>{department.name}</CardTitle>
+                <Badge variant="info">{department.code}</Badge>
+              </div>
+              <CardDescription>
+                SLA: {department.slaTargetHours}h • Active Officers: {activeOfficerCount}
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-3 text-sm">
+              <p className="text-[var(--cl-text-muted)]">{department.description}</p>
+              {officers.length === 0 ? (
+                <p className="text-xs text-[var(--cl-text-muted)]">No officers assigned yet.</p>
+              ) : (
+                <ul className="space-y-1.5">
+                  {officers.map((officer) => (
+                    <li
+                      key={officer.assignmentId}
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#D5D7E6] bg-white/75 px-3.5 py-2.5 text-xs"
                     >
-                      Manage →
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </CardContent>
-        </Card>
-      ))}
+                      <span>
+                        <strong>{officer.fullName}</strong> ({officer.email})
+                      </span>
+                      <Link
+                        href={`/admin/users/${officer.userId}`}
+                        className="cl-focusable text-xs font-semibold text-[#0047FF] hover:underline"
+                      >
+                        Manage →
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </CardContent>
+          </Card>
+        ))}
+      </div>
     </div>
   );
 }

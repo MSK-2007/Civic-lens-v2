@@ -6,6 +6,7 @@ node_modules/
 .env
 .env.*
 !.env.example
+.demo-credentials.local.json
 
 # Build & Cache Outputs
 .next/
